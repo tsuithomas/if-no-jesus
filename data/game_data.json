@@ -52,7 +52,69 @@
       "enQuestion": "Why does the scoreboard never feel enough?",
       "zhSub": "（留意「內心盼望」進度條：在這個沒有恩典的世界，最後 20% 永遠無法靠自己填滿。）",
       "enSub": "(Look at the Hope bar: in a world without grace, the final 20% can never be filled by human effort alone.)"
-    }
+    },
+    "prologue": [
+      {
+        "slide": 1,
+        "image": "assets/images/prologue_room.png",
+        "effect": "snow_lights",
+        "sfx": "chime",
+        "cueZh": "平安夜・客廳佈置",
+        "cueEn": "Christmas Eve · Decorating Home",
+        "headlineZh": "爸爸帶回了聖誕樹、聖誕老人公仔與聖誕襪",
+        "headlineEn": "Dad brings home a Christmas tree, a Santa toy, and stockings."
+      },
+      {
+        "slide": 2,
+        "image": "assets/images/prologue_santa.png",
+        "effect": "santa_pop",
+        "sfx": "pop",
+        "cueZh": "弟弟 × 爸爸",
+        "cueEn": "Younger Son × Dad",
+        "headlineZh": "「為什麼買聖誕老人？」——「聖誕節當然買聖誕老人！」",
+        "headlineEn": "\"Why buy Santa?\" — \"It's Christmas, of course we buy Santa!\""
+      },
+      {
+        "slide": 3,
+        "image": "assets/images/prologue_room.png",
+        "effect": "warm_glow",
+        "sfx": "warm",
+        "cueZh": "弟弟的堅持",
+        "cueEn": "Younger Son's Reply",
+        "headlineZh": "「不，一切都源於耶穌。沒有耶穌，我們連聖誕節都不會有。」",
+        "headlineEn": "\"No, it's all because of Jesus. Without Jesus, there is no Christmas.\""
+      },
+      {
+        "slide": 4,
+        "image": "assets/images/prologue_santa.png",
+        "effect": "stocking_swing",
+        "sfx": "boing",
+        "cueZh": "哥哥掛起聖誕襪",
+        "cueEn": "Elder Son Hangs the Stocking",
+        "headlineZh": "「只要有得玩、有禮物收就夠了！」",
+        "headlineEn": "\"As long as I have fun and get gifts, that's all that matters!\""
+      },
+      {
+        "slide": 5,
+        "image": "assets/images/prologue_room.png",
+        "effect": "lights_flicker",
+        "sfx": "hum",
+        "cueZh": "哥哥的最後一句",
+        "cueEn": "The Fatal Line",
+        "headlineZh": "「不管耶穌存不存在，這個世界還不是一模一樣？」",
+        "headlineEn": "\"The world is the exact same whether Jesus exists or not!\""
+      },
+      {
+        "slide": 6,
+        "image": "assets/images/prologue_drop.png",
+        "effect": "portal_drop",
+        "sfx": "shatter_drop",
+        "cueZh": "⚠️ TIMELINE ALTERED // 墜入平行宇宙",
+        "cueEn": "⚠️ TIMELINE ALTERED // PARALLEL UNIVERSE",
+        "headlineZh": "他突然墜進沒有耶穌的世界……一起幫他活下去！",
+        "headlineEn": "Suddenly, he drops into a world without Jesus… Let's help him survive!"
+      }
+    ]
   },
   "versions": {
     "local_zh": {

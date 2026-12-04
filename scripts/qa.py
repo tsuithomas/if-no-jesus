@@ -20,7 +20,7 @@ CHECK_JS = r"""
   if (de.scrollWidth > W || de.scrollHeight > H || document.body.scrollHeight > H) issues.push(`page scroll ${de.scrollWidth}x${de.scrollHeight}`);
   const vis = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && el.offsetParent !== null; };
-  const sel = '.t-line,.ver-card,.resume-btn,.start-btn,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.jesus-note,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap';
+  const sel = '.entry-kicker,.entry-title,.lang-btn,.resume-btn,.entry-pill,.pro-cue,.pro-btn,.pro-caption,.pro-next,.santa-spot,.stocking-prop,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.jesus-note,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap';
   const els = [...document.querySelectorAll(sel)].filter(vis).filter(el => !el.closest('.hidden'));
   for (const el of els) {
     const r = el.getBoundingClientRect(), name = el.className.split(' ')[0] + (el.id ? '#'+el.id : '');
@@ -34,6 +34,17 @@ CHECK_JS = r"""
     const a = blocks[i].getBoundingClientRect(), b = blocks[j].getBoundingClientRect();
     const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (ox > 4 && oy > 4) issues.push(`overlap ${blocks[i].id} / ${blocks[j].id} (${Math.round(ox)}x${Math.round(oy)})`);
+  }
+  const proCap = document.querySelector('#proCaption'), proHl = document.querySelector('.pro-hl .zh');
+  if (proCap && vis(proCap) && (!proHl || proHl.textContent.trim().length < 5)) issues.push('empty prologue headline');
+  const stocking = document.querySelector('.stocking-prop');
+  if (stocking && vis(stocking)) {
+    for (const btn of document.querySelectorAll('.pro-btn')) {
+      if (!vis(btn)) continue;
+      const a = stocking.getBoundingClientRect(), b = btn.getBoundingClientRect();
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 4 && oy > 4) issues.push(`stocking overlap ${btn.id}`);
+    }
   }
   const noteEl = document.querySelector('#jesusNote');
   const noteImg = document.querySelector('#jesusNote .jphoto img');
@@ -74,7 +85,7 @@ def check(page, tag, shot=False):
 
 
 def state(page):
-    return page.evaluate("() => ({screen: __game.S.screen, round: __game.S.round, phase: __game.S.phase, peeking: __game.S.peeking, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver})")
+    return page.evaluate("() => ({screen: __game.S.screen, slide: __game.S.prologueSlide, dropBusy: __game.S.dropBusy, round: __game.S.round, phase: __game.S.phase, peeking: __game.S.peeking, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver})")
 
 
 def run(p, w, h):
@@ -89,15 +100,49 @@ def run(p, w, h):
     page.wait_for_timeout(400)
     for ver_key, vtag in (("1", "v1"), ("2", "v2")):
         page.evaluate("() => __game.restart()")
-        page.wait_for_timeout(200)
-        page.keyboard.press(ver_key)
-        page.wait_for_timeout(300)
-        check(page, f"{w}_{vtag}_0title", shot=True)
-        page.keyboard.press("Space"); page.wait_for_timeout(700)
-        check(page, f"{w}_{vtag}_1intro", shot=True)
+        page.wait_for_timeout(250)
+        assert page.evaluate("() => document.body.classList.contains('cozy')"), "Entry screen should boot in cozy Christmas mode"
+        check(page, f"{w}_{vtag}_0title", shot=(vtag == "v1"))
+        # Pressing 1 or 2 on the cozy entry screen immediately selects version and starts Prologue Slide 1
+        page.keyboard.press(ver_key); page.wait_for_timeout(550)
+        assert state(page)["screen"] == "prologue" and state(page)["slide"] == 0 and state(page)["ver"] == ("local_zh" if vtag == "v1" else "bilingual_inclusive")
+        assert not page.evaluate("() => document.body.classList.contains('cozy')"), "Cozy blur class should clear in prologue"
+        for sidx in range(5):
+            check(page, f"{w}_{vtag}_p{sidx+1}", shot=(sidx in (0, 1, 3, 4)))
+            if sidx == 2:  # Test Z and ArrowLeft/ArrowRight navigation in prologue
+                page.keyboard.press("z"); page.wait_for_timeout(300)
+                assert state(page)["slide"] == 1, "Z should step back to slide 2"
+                page.keyboard.press("ArrowRight"); page.wait_for_timeout(400)
+                assert state(page)["slide"] == 2, "ArrowRight should return to slide 3"
+                page.keyboard.press("ArrowLeft"); page.wait_for_timeout(300)
+                assert state(page)["slide"] == 1, "ArrowLeft should step back to slide 2"
+                page.keyboard.press("Space"); page.wait_for_timeout(400)
+                assert state(page)["slide"] == 2, "Space should return to slide 3"
+            page.keyboard.press("Space")
+            if sidx < 4:
+                page.wait_for_timeout(450)
+            else:
+                # Portal drop from Slide 5 -> Slide 6 (~2.25s)
+                page.wait_for_timeout(450)
+                assert state(page)["dropBusy"] is True and page.evaluate("() => document.querySelector('#portalFx').classList.contains('go')"), "Portal FX should run"
+                if w == 1920 and vtag == "v1":
+                    page.screenshot(path=os.path.join(SHOTS, f"{w}_{vtag}_p5_portal_fx.png"))
+                page.wait_for_timeout(2000)
+                assert state(page)["slide"] == 5 and state(page)["dropBusy"] is False
+                check(page, f"{w}_{vtag}_p6_drop", shot=True)
 
-        # Enter Round 1 -> verify 1s unblurred full photo hold first
+        # Slide 6 -> Vortex Black-Hole Suction Cutscene (~3.45s) -> Parallel Universe Landing (cover.png) -> Round 1
         page.keyboard.press("Enter")
+        page.wait_for_timeout(1200)
+        assert state(page)["dropBusy"] is True and page.evaluate("() => document.querySelector('#vortexLayer').classList.contains('on')"), "Vortex canvas cutscene should run"
+        if w == 1920 and vtag == "v1":
+            page.screenshot(path=os.path.join(SHOTS, f"{w}_{vtag}_vortex_suction.png"))
+        page.wait_for_timeout(2600)
+        assert state(page)["screen"] == "landing" and state(page)["dropBusy"] is False, f"Expected landing screen after vortex: {state(page)}"
+        check(page, f"{w}_{vtag}_p7_landing", shot=True)
+
+        # Landing (cover.png) -> Round 1 (1s unblurred full photo hold first)
+        page.keyboard.press("Space")
         page.wait_for_timeout(350)
         peek_info = page.evaluate("() => ({peek: document.body.classList.contains('peek'), filter: getComputedStyle(document.querySelector('#bgImg')).filter})")
         assert peek_info["peek"] is True, f"Expected peek mode during 1s reveal: {peek_info}"
@@ -153,9 +198,15 @@ def run(p, w, h):
                 assert snap_after["screen"] == "game" and snap_after["round"] == 2 and snap_after["phase"] == "result" and snap_after["stats"] == snap_before["stats"], f"Resume mismatch: {snap_after}"
                 assert page.evaluate("() => !!document.querySelector('#jesusNote')"), "Resumed R3 result should still show jesusNote"
 
-            page.keyboard.press("Space")
+            page.keyboard.press("ArrowRight" if rnd == 1 else "Space")
             page.wait_for_timeout(1250 if rnd < 6 else 700)
             assert page.evaluate("() => document.querySelectorAll('#stats .floater').length === 0"), "Floaters should clear after Space/Next"
+            if rnd == 1:  # Test ArrowLeft goes back to Round 2 from Round 3
+                page.keyboard.press("ArrowLeft"); page.wait_for_timeout(350)
+                assert state(page)["round"] == 1 and state(page)["phase"] == "choose", "ArrowLeft should return to Round 2"
+                page.keyboard.press(key); page.wait_for_timeout(1200)
+                page.keyboard.press("ArrowRight"); page.wait_for_timeout(1250)
+                assert state(page)["round"] == 2, "ArrowRight should advance back to Round 3"
 
         s = state(page); assert s["screen"] == "ending", s
         page.wait_for_timeout(1900)
@@ -164,8 +215,16 @@ def run(p, w, h):
         check(page, f"{w}_{vtag}_9dark", shot=True)
         print(f"  {w}x{h} {vtag}: final stats {s['stats']} ending {page.evaluate('() => __game.evalEnding().id')}")
 
+    # Click language button -> Prologue Slide 1, and Skip Intro (S) from cozy entry screen -> Round 1
+    page.evaluate("() => __game.restart()"); page.wait_for_timeout(200)
+    page.click("#langBiBtn"); page.wait_for_timeout(550)
+    assert state(page)["screen"] == "prologue" and state(page)["slide"] == 0 and state(page)["ver"] == "bilingual_inclusive"
+    page.evaluate("() => __game.restart()"); page.wait_for_timeout(200)
+    page.keyboard.press("s"); page.wait_for_timeout(1250)
+    assert state(page)["screen"] == "game" and state(page)["round"] == 0, f"S from entry should skip prologue to Round 1: {state(page)}"
+
     # hope cap test: force hope near cap and pick +8 option
-    page.evaluate("() => __game.restart()"); page.keyboard.press("1"); page.keyboard.press("Space"); page.wait_for_timeout(300); page.keyboard.press("Space"); page.wait_for_timeout(1250)
+    page.evaluate("() => __game.restart()"); page.wait_for_timeout(150); page.keyboard.press("s"); page.wait_for_timeout(1250)
     page.evaluate("() => { __game.S.stats.hope = 78; }")
     page.keyboard.press("2"); page.wait_for_timeout(1500)
     hv = state(page)["stats"]["hope"]; assert hv == 80, f"hope cap failed: {hv}"

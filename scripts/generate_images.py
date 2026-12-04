@@ -42,6 +42,7 @@ def gen(item, style, aspect):
 batches = [
     (cfg.get("images", []), cfg.get("styleGuide", ""), cfg.get("aspect", "16:9")),
     (cfg.get("realityNoteImages", []), cfg.get("realityNoteStyleGuide", ""), cfg.get("realityNoteAspect", "4:3")),
+    (cfg.get("prologueImages", []), cfg.get("prologueStyleGuide", ""), cfg.get("prologueAspect", "16:9")),
 ]
 
 failed = []

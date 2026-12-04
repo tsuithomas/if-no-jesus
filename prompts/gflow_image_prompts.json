@@ -99,5 +99,21 @@
       "filename": "assets/images/note_v2_r7.png",
       "prompt": "Warm cinematic real-life photograph strictly from behind (back-view silhouette only, no face visible), a solitary person standing peacefully on a quiet hill overlooking a glowing golden sunrise breaking through clouds, warm radiant light welcoming them forward, serene atmosphere of grace and relief, 35mm photography, no text."
     }
+  ],
+  "prologueStyleGuide": "Warm cozy Japanese slice-of-life anime background art inspired by Makoto Shinkai and Kyoto Animation, rich glowing Christmas fairy lights, warm amber/crimson/emerald festive palette, cinematic 16:9 widescreen, NO TEXT, NO SPEECH BUBBLES, NO WATERMARKS.",
+  "prologueAspect": "16:9",
+  "prologueImages": [
+    {
+      "filename": "assets/images/prologue_room.png",
+      "prompt": "Warm cozy Japanese slice-of-life anime background illustration of a Hong Kong apartment living room on Christmas Eve, a glowing decorated Christmas tree with warm golden fairy lights and red ornaments, gentle snow falling outside the window overlooking warm city lights, Makoto Shinkai warm lighting, 16:9 widescreen, no text."
+    },
+    {
+      "filename": "assets/images/prologue_santa.png",
+      "prompt": "Warm cozy Japanese anime close-up illustration of a cute plush Santa Claus toy and a red-and-white knit Christmas stocking resting beside glowing golden fairy lights and wrapped gift boxes on a wooden living room table, soft dreamy festive bokeh, Kyoto Animation warmth, 16:9 widescreen, no text."
+    },
+    {
+      "filename": "assets/images/prologue_drop.png",
+      "prompt": "Dramatic high-contrast Japanese anime dimensional rift illustration, warm golden Christmas fairy lights and festive ornaments shattering like glass and getting pulled into a swirling crimson-and-black Persona 5 style comic vortex with jagged electric-yellow lightning cracks, intense falling motion, 16:9 widescreen, no text."
+    }
   ]
 }
