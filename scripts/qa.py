@@ -1,6 +1,7 @@
 """QA: open dist HTML offline at 1280x720 & 1920x1080, walk every screen in both versions,
-check no scrollbars / clipping / overlap, exercise shortcuts, capture screenshots."""
-import json, os, sys, time
+check no scrollbars / clipping / overlap, jesusNote presence/absence, 1s unblur photo reveal,
+Exit + Resume session, exercise shortcuts, capture screenshots."""
+import os, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -8,13 +9,18 @@ URL = "file://" + os.path.join(ROOT, "dist", "if-no-jesus-game.html")
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "qa_shots")
 os.makedirs(SHOTS, exist_ok=True)
 
+NOTE_ROUNDS = {
+    "v1": {1, 3, 4, 7},
+    "v2": {1, 3, 5, 7},
+}
+
 CHECK_JS = r"""
 () => {
   const W = innerWidth, H = innerHeight, de = document.documentElement, issues = [];
   if (de.scrollWidth > W || de.scrollHeight > H || document.body.scrollHeight > H) issues.push(`page scroll ${de.scrollWidth}x${de.scrollHeight}`);
   const vis = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && el.offsetParent !== null; };
-  const sel = '.t-line,.ver-card,.start-btn,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap';
+  const sel = '.t-line,.ver-card,.resume-btn,.start-btn,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.jesus-note,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap';
   const els = [...document.querySelectorAll(sel)].filter(vis).filter(el => !el.closest('.hidden'));
   for (const el of els) {
     const r = el.getBoundingClientRect(), name = el.className.split(' ')[0] + (el.id ? '#'+el.id : '');
@@ -22,17 +28,36 @@ CHECK_JS = r"""
     if (el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflow !== 'visible') issues.push(`clipped-y ${name} ${el.scrollHeight}>${el.clientHeight}`);
     if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') issues.push(`clipped-x ${name} ${el.scrollWidth}>${el.clientWidth}`);
   }
-  // text ellipsis in stat labels
   document.querySelectorAll('#stats .lbl').forEach(l => { if (l.scrollWidth > l.clientWidth + 1) issues.push('stat label truncated: ' + l.textContent); });
-  // overlap between main blocks (game screen)
   const blocks = ['#themeBox','#promptBox','#optA','#optB','#feedback','#topbar'].map(s => document.querySelector(s)).filter(e => e && vis(e) && !e.closest('.hidden'));
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
     const a = blocks[i].getBoundingClientRect(), b = blocks[j].getBoundingClientRect();
     const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (ox > 4 && oy > 4) issues.push(`overlap ${blocks[i].id} / ${blocks[j].id} (${Math.round(ox)}x${Math.round(oy)})`);
   }
+  const noteEl = document.querySelector('#jesusNote');
+  const noteImg = document.querySelector('#jesusNote .jphoto img');
+  const noteImgOk = !!(noteImg && noteImg.complete && noteImg.naturalWidth > 0);
+  if (noteEl && vis(noteEl)) {
+    if (!noteImgOk) issues.push('missing or unloaded reality note photo');
+    for (const guard of ['#topbar', '#bottomPanel', ...document.querySelectorAll('#stats .floater')]) {
+      const el = typeof guard === 'string' ? document.querySelector(guard) : guard;
+      if (!el || !vis(el) || el.closest('.hidden')) continue;
+      const a = noteEl.getBoundingClientRect(), b = el.getBoundingClientRect();
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > 4 && oy > 4) issues.push(`note overlap ${el.id || el.className} (${Math.round(ox)}x${Math.round(oy)})`);
+    }
+  }
   const fs = s => { const e = document.querySelector(s); return e && vis(e) ? parseFloat(getComputedStyle(e).fontSize) : null; };
-  return { issues, font: { prompt: fs('#promptBox .zh'), promptEn: fs('#promptBox .en'), opt: fs('#optAtxt .zh'), optEn: fs('#optAtxt .en'), fb: fs('#feedback .ftxt .zh') } };
+  const floaters = [...document.querySelectorAll('#stats .floater')].map(f => ({ text: f.textContent, opacity: parseFloat(getComputedStyle(f).opacity) }));
+  return {
+    issues,
+    hasNote: !!(noteEl && vis(noteEl)),
+    noteImgOk,
+    noteText: noteEl ? noteEl.textContent.trim() : "",
+    floaters,
+    font: { prompt: fs('#promptBox .zh'), promptEn: fs('#promptBox .en'), opt: fs('#optAtxt .zh'), optEn: fs('#optAtxt .en'), fb: fs('#feedback .ftxt .zh'), noteZh: fs('#jesusNote .jtxt .zh'), noteEn: fs('#jesusNote .jtxt .en') }
+  };
 }
 """
 
@@ -49,7 +74,7 @@ def check(page, tag, shot=False):
 
 
 def state(page):
-    return page.evaluate("() => ({screen: __game.S.screen, round: __game.S.round, phase: __game.S.phase, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver})")
+    return page.evaluate("() => ({screen: __game.S.screen, round: __game.S.round, phase: __game.S.phase, peeking: __game.S.peeking, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver})")
 
 
 def run(p, w, h):
@@ -70,40 +95,80 @@ def run(p, w, h):
         check(page, f"{w}_{vtag}_0title", shot=True)
         page.keyboard.press("Space"); page.wait_for_timeout(700)
         check(page, f"{w}_{vtag}_1intro", shot=True)
-        page.keyboard.press("Enter"); page.wait_for_timeout(800)
-        assert state(page)["screen"] == "game", "Enter should enter round 1"
+
+        # Enter Round 1 -> verify 1s unblurred full photo hold first
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(350)
+        peek_info = page.evaluate("() => ({peek: document.body.classList.contains('peek'), filter: getComputedStyle(document.querySelector('#bgImg')).filter})")
+        assert peek_info["peek"] is True, f"Expected peek mode during 1s reveal: {peek_info}"
+        assert "blur(0px)" in peek_info["filter"] or "blur(" not in peek_info["filter"], f"Expected unblurred bg during peek: {peek_info}"
+        if w == 1920 and vtag == "v1":
+            page.screenshot(path=os.path.join(SHOTS, f"{w}_{vtag}_r1_peek.png"))
+        page.wait_for_timeout(950)
+        assert state(page)["peeking"] is False and state(page)["screen"] == "game", "Peek should finish after 1s"
+
         for rnd in range(7):
-            check(page, f"{w}_{vtag}_r{rnd+1}_choose", shot=(rnd in (0, 2)))
+            rnum = rnd + 1
+            check(page, f"{w}_{vtag}_r{rnum}_choose", shot=(rnd in (0, 2)))
             key = "1" if rnd % 2 == 0 else "2"
-            if rnd == 1:  # undo test: choose, Z, then re-choose
+
+            # Undo test on Round 1 (WITH jesusNote) and Round 2 (WITHOUT jesusNote)
+            if rnd in (0, 1):
                 before = state(page)["stats"]
                 page.keyboard.press("1"); page.wait_for_timeout(500)
-                page.keyboard.press("z"); page.wait_for_timeout(300)
-                s = state(page); assert s["phase"] == "choose" and s["stats"] == before and s["round"] == 1, f"undo failed {s}"
+                if rnum in NOTE_ROUNDS[vtag]:
+                    assert page.evaluate("() => !!document.querySelector('#jesusNote')"), f"Note should appear before undo on R{rnum}"
+                page.keyboard.press("z"); page.wait_for_timeout(350)
+                s = state(page)
+                assert s["phase"] == "choose" and s["stats"] == before and s["round"] == rnd, f"undo failed {s}"
+                assert page.evaluate("() => document.querySelector('#jesusNote') === null"), f"Note should be cleared after undo on R{rnum}"
+                assert page.evaluate("() => document.querySelector('#feedback').classList.contains('hint')"), "Vote hint should return after undo"
+
             if rnd == 0:  # timer + mute tests
                 page.keyboard.press("t"); page.wait_for_timeout(1200)
                 assert state(page)["timer"] == "run", "T should start timer"
                 page.keyboard.press("t"); assert state(page)["timer"] == "pause", "T should pause"
                 page.keyboard.press("m"); assert state(page)["muted"] is True
                 page.keyboard.press("m"); assert state(page)["muted"] is False
-            page.keyboard.press(key); page.wait_for_timeout(1500)
+
+            page.keyboard.press(key); page.wait_for_timeout(2500 if rnd == 0 else 1200)
             s = state(page); assert s["phase"] == "result", f"key {key} should choose"
-            check(page, f"{w}_{vtag}_r{rnd+1}_result", shot=(rnd in (0, 2, 6)))
-            page.keyboard.press("Space"); page.wait_for_timeout(700)
+            r = check(page, f"{w}_{vtag}_r{rnum}_result", shot=(rnum in (1, 2, 3, 7)))
+            assert len(r["floaters"]) >= 1 and all(f["opacity"] > 0.99 for f in r["floaters"]), f"Floaters should remain visible until Next on R{rnum}: {r['floaters']}"
+            expect_note = rnum in NOTE_ROUNDS[vtag]
+            assert r["hasNote"] is expect_note, f"{w} {vtag} R{rnum}: expected hasNote={expect_note}, got {r['hasNote']}"
+            if expect_note:
+                assert len(r["noteText"]) > 10, f"Empty note text on {vtag} R{rnum}"
+                assert r["noteImgOk"], f"Missing Reality Note photo on {vtag} R{rnum}"
+
+            # Exit + Resume test on Round 3 result (which has jesusNote in both V1 & V2)
+            if rnd == 2:
+                snap_before = state(page)
+                page.click("#exitBtn"); page.wait_for_timeout(350)
+                assert state(page)["screen"] == "title", "Exit should return to title"
+                assert page.evaluate("() => !document.querySelector('#resumeBtn').classList.contains('hidden')"), "Resume button should be visible"
+                check(page, f"{w}_{vtag}_resume_title", shot=(vtag == "v1"))
+                page.click("#resumeBtn"); page.wait_for_timeout(450)
+                snap_after = state(page)
+                assert snap_after["screen"] == "game" and snap_after["round"] == 2 and snap_after["phase"] == "result" and snap_after["stats"] == snap_before["stats"], f"Resume mismatch: {snap_after}"
+                assert page.evaluate("() => !!document.querySelector('#jesusNote')"), "Resumed R3 result should still show jesusNote"
+
+            page.keyboard.press("Space")
+            page.wait_for_timeout(1250 if rnd < 6 else 700)
+            assert page.evaluate("() => document.querySelectorAll('#stats .floater').length === 0"), "Floaters should clear after Space/Next"
+
         s = state(page); assert s["screen"] == "ending", s
         page.wait_for_timeout(1900)
         check(page, f"{w}_{vtag}_8ending", shot=True)
-        page.click("#darkBtn"); page.wait_for_timeout(1000)
-        page.screenshot(path=os.path.join(SHOTS, f"{w}_{vtag}_9dark_mid.png"))
-        page.wait_for_timeout(4500)
+        page.click("#darkBtn"); page.wait_for_timeout(5500)
         check(page, f"{w}_{vtag}_9dark", shot=True)
         print(f"  {w}x{h} {vtag}: final stats {s['stats']} ending {page.evaluate('() => __game.evalEnding().id')}")
+
     # hope cap test: force hope near cap and pick +8 option
-    page.evaluate("() => __game.restart()"); page.keyboard.press("1"); page.keyboard.press("Space"); page.wait_for_timeout(300); page.keyboard.press("Space"); page.wait_for_timeout(300)
+    page.evaluate("() => __game.restart()"); page.keyboard.press("1"); page.keyboard.press("Space"); page.wait_for_timeout(300); page.keyboard.press("Space"); page.wait_for_timeout(1250)
     page.evaluate("() => { __game.S.stats.hope = 78; }")
     page.keyboard.press("2"); page.wait_for_timeout(1500)
     hv = state(page)["stats"]["hope"]; assert hv == 80, f"hope cap failed: {hv}"
-    page.screenshot(path=os.path.join(SHOTS, f"{w}_hopecap.png"))
     browser.close()
     return errors
 
@@ -114,12 +179,9 @@ with sync_playwright() as p:
         all_err += run(p, w, h)
 
 bad = [(t, i) for t, i, f in results if i]
-for t, i, f in results:
-    if "choose" in t or "result" in t:
-        pass
 print("FONT SAMPLES:")
 for t, i, f in results:
-    if t.endswith(("r1_choose", "r3_result")):
+    if t.endswith(("r1_result", "r3_result", "r1_choose")):
         print("  ", t, f)
 print("JS errors:", all_err or "none")
 print("External requests:", external or "none")

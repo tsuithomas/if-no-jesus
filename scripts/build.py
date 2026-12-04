@@ -6,7 +6,9 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 NAMES = ["cover"] + [f"v{v}_r{r}" for v in (1, 2) for r in range(1, 8)]
-TARGET = 82 * 1024          # per-image ceiling (bytes)
+NOTE_NAMES = ["note_v1_r1", "note_v1_r3", "note_v1_r4", "note_v1_r7", "note_v2_r1", "note_v2_r3", "note_v2_r5", "note_v2_r7"]
+TARGET = 82 * 1024          # per-scene ceiling (bytes)
+NOTE_TARGET = 24 * 1024     # per-note thumbnail ceiling (bytes)
 
 
 def find(stem):
@@ -17,18 +19,17 @@ def find(stem):
     return None
 
 
-def compress(path):
+def compress(path, widths=(1600, 1440, 1280, 1152, 1024, 960), target=TARGET, min_q=42):
     src = Image.open(path).convert("RGB")
     best = None
-    widths = (1600, 1440, 1280, 1152, 1024, 960)
     for width in widths:
         img = src.resize((width, round(width * src.height / src.width)), Image.LANCZOS)
-        for q in range(82, 39, -4):
+        for q in range(82, min_q - 1, -4):
             buf = io.BytesIO()
             img.save(buf, "WEBP", quality=q, method=6)
             data = buf.getvalue()
             best = (data, width, q)
-            if len(data) <= TARGET:
+            if len(data) <= target:
                 if q >= 50 or width == widths[-1]:
                     return best
                 break  # quality too low at this width -> try smaller width
@@ -37,16 +38,19 @@ def compress(path):
 
 def main():
     images, total, missing = {}, 0, []
-    for n in NAMES:
+    all_specs = [(n, (1600, 1440, 1280, 1152, 1024, 960), TARGET) for n in NAMES] + [
+        (n, (480, 420), NOTE_TARGET) for n in NOTE_NAMES
+    ]
+    for n, widths, target in all_specs:
         p = find(n)
         if not p:
             missing.append(n)
             continue
-        data, w, q = compress(p)
+        data, w, q = compress(p, widths=widths, target=target)
         images[n] = "data:image/webp;base64," + base64.b64encode(data).decode()
         total += len(data)
-        print(f"  {n:7s} {w}px q{q:<3d} {len(data)/1024:6.1f} KB")
-    print(f"images: {len(images)}/15, raw {total/1024:.0f} KB")
+        print(f"  {n:11s} {w}px q{q:<3d} {len(data)/1024:6.1f} KB")
+    print(f"images: {len(images)}/{len(all_specs)}, raw {total/1024:.0f} KB")
     if missing:
         print("WARNING missing images:", missing)
 
@@ -60,8 +64,8 @@ def main():
     open(dst, "w", encoding="utf-8").write(out)
     size = os.path.getsize(dst)
     print(f"wrote {dst}: {size/1024/1024:.2f} MB")
-    if size > 2 * 1024 * 1024:
-        print("WARNING: exceeds 2 MB budget")
+    if size > 2.2 * 1024 * 1024:
+        print("WARNING: exceeds 2.2 MB budget")
         sys.exit(2)
 
 

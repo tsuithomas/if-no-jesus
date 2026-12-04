@@ -63,5 +63,41 @@
       "filename": "assets/images/v2_r7.png",
       "prompt": "High-contrast Japanese anime finale scene, a solitary figure standing on a quiet starry horizon before a colossal glowing scoreboard whose final 20 percent at the top is shattered into a luminous empty void, breathtaking emotional cel-shading, 16:9, no text."
     }
+  ],
+  "realityNoteStyleGuide": "Warm, authentic documentary-style real-life photograph, golden-hour natural sunlight, shallow depth of field, 35mm film warmth, genuine human emotion, comforting contrast against dark anime graphics. STRICT RULE: NEVER show Jesus's front face; if a robed figure appears, ONLY from behind (back-view silhouette). NO TEXT, NO WATERMARKS.",
+  "realityNoteAspect": "4:3",
+  "realityNoteImages": [
+    {
+      "filename": "assets/images/note_v1_r1.png",
+      "prompt": "Warm candid real-life documentary photograph of a sunlit Sunday afternoon in a Hong Kong neighbourhood park, a smiling local Hong Kong family and teenagers relaxing on a wooden bench sharing snacks under dappled golden-hour sunlight through lush green trees, 35mm photography, warm natural tones, no text."
+    },
+    {
+      "filename": "assets/images/note_v1_r3.png",
+      "prompt": "Warm authentic documentary photograph inside a bright modern Hong Kong charity hospital ward, a gentle compassionate nurse smiling and holding the hand of a grateful elderly patient beside a sunlit window, soft warm morning sunlight, genuine human care and dignity, 35mm natural light photography, no text."
+    },
+    {
+      "filename": "assets/images/note_v1_r4.png",
+      "prompt": "Warm golden-hour candid real-life photograph on a quiet Hong Kong harbourfront promenade, two young adults reconciling after a hard moment, one gently placing a reassuring hand on the other's shoulder with warm soft sunset bokeh in the background, 35mm film warmth, no text."
+    },
+    {
+      "filename": "assets/images/note_v1_r7.png",
+      "prompt": "Warm cinematic real-life photograph strictly from behind (back-view only, no faces visible), a serene figure in a simple linen robe walking peacefully beside a weary modern person along a quiet golden sunrise shore, warm morning sunbeams illuminating the path ahead, peaceful hopeful atmosphere, 35mm photography, no text."
+    },
+    {
+      "filename": "assets/images/note_v2_r1.png",
+      "prompt": "Warm candid documentary photograph of a diverse group of Hong Kong secondary school students including local Chinese and South Asian teens laughing together outside school in warm golden afternoon sunlight, genuine friendship and equal dignity, natural 35mm photography, no text."
+    },
+    {
+      "filename": "assets/images/note_v2_r3.png",
+      "prompt": "Warm golden-hour close-up real-life photograph of a clean fresh blank notebook opening beside a warm cup of tea on a sunlit wooden desk, with a mentor's comforting hand resting gently on a student's shoulder in soft warm background bokeh, symbolizing a fresh start and second chance, 35mm photography, no text."
+    },
+    {
+      "filename": "assets/images/note_v2_r5.png",
+      "prompt": "Warm candid documentary photograph of two old friends sharing a hot meal together at a cozy Hong Kong cafe at dusk, genuine warm smiles and reconciliation across the wooden table, glowing amber pendant light, 35mm film warmth, no text."
+    },
+    {
+      "filename": "assets/images/note_v2_r7.png",
+      "prompt": "Warm cinematic real-life photograph strictly from behind (back-view silhouette only, no face visible), a solitary person standing peacefully on a quiet hill overlooking a glowing golden sunrise breaking through clouds, warm radiant light welcoming them forward, serene atmosphere of grace and relief, 35mm photography, no text."
+    }
   ]
 }

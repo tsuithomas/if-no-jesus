@@ -83,7 +83,9 @@
             "text": "偷溜一天去球場陪朋友放鬆",
             "effects": { "worth": 12, "survival": -12, "hope": 8 },
             "feedback": "球場的笑聲很真實，代價是下星期只能啃麵包，還被工頭痛罵一頓。"
-          }
+          },
+          "jesusNote": "香港人每逢星期日放假，正源於基督信仰紀念耶穌在星期日復活，並將安息與休息權帶入現代社會制度。",
+          "jesusNoteImage": "assets/images/note_v1_r1.png"
         },
         {
           "round": 2,
@@ -117,7 +119,9 @@
             "text": "冷靜止損，保住自己的前途要緊",
             "effects": { "worth": -22, "survival": 16, "hope": -14 },
             "feedback": "你保住了大學入場券，卻在醫院走廊的長椅上，第一次覺得自己冷血得可怕。"
-          }
+          },
+          "jesusNote": "現代第一批免費平民醫院與大量香港慈善醫療、社福機構（如明愛、聖公會、播道醫院等），皆源於耶穌「關愛弱小與病人」的教導。",
+          "jesusNoteImage": "assets/images/note_v1_r3.png"
         },
         {
           "round": 4,
@@ -134,7 +138,9 @@
             "text": "低頭認錯賠償，背負永久污點",
             "effects": { "worth": 8, "survival": -18, "hope": -6 },
             "feedback": "你真誠道歉並賠償了所有積蓄，可惜演算法不會忘記，那條黑歷史永遠置頂。"
-          }
+          },
+          "jesusNote": "「寬恕」與「給人第二次機會」並非自然法則；耶穌教導饒恕並親自承擔代價，才讓社會看見定罪以外的出路。",
+          "jesusNoteImage": "assets/images/note_v1_r4.png"
         },
         {
           "round": 5,
@@ -185,7 +191,9 @@
             "text": "坦白承認心底有個永遠填不滿的空洞",
             "effects": { "worth": 12, "survival": -6, "hope": 6 },
             "feedback": "你終於不再假裝堅強，卻也發現——這個世界根本沒有人能替你填滿它。"
-          }
+          },
+          "jesusNote": "世界常以成績、金錢與能力衡量人的價值，但耶穌帶來「無條件的愛與接納」——這正是填滿心底最後 20% 空洞的答案。",
+          "jesusNoteImage": "assets/images/note_v1_r7.png"
         }
       ]
     },
@@ -227,7 +235,10 @@
             "effects": { "worth": 12, "survival": -12, "hope": 8 },
             "feedbackEn": "Classmates laughed at your score, but your conscience slept in peace.",
             "feedbackZh": "同學嘲笑你的分數，但至少這晚你的良心睡得安穩。"
-          }
+          },
+          "jesusNoteEn": "Jesus taught that every person has priceless dignity—not because of exam scores or status, but simply because we are loved by God.",
+          "jesusNoteZh": "耶穌教導每個人的尊嚴都無可取代，並非取決於成績或地位，而是源於被神所愛。",
+          "jesusNoteImage": "assets/images/note_v2_r1.png"
         },
         {
           "round": 2,
@@ -275,7 +286,10 @@
             "effects": { "worth": 12, "survival": -22, "hope": -6 },
             "feedbackEn": "You owned the truth, but in a zero-grace world, the mark never fades.",
             "feedbackZh": "你誠實認錯，但在沒有恩典的世界裡，污點永遠無法洗去。"
-          }
+          },
+          "jesusNoteEn": "In a world that cancels mistakes forever, Jesus' message of grace and forgiveness introduced the radical idea of a true second chance.",
+          "jesusNoteZh": "在一個將過錯永久定罪的世界裡，耶穌所帶來的恩典與饒恕，讓人看見真正重新開始的可能。",
+          "jesusNoteImage": "assets/images/note_v2_r3.png"
         },
         {
           "round": 4,
@@ -323,7 +337,10 @@
             "effects": { "worth": 16, "survival": -16, "hope": 8 },
             "feedbackEn": "Everyone called you foolish, yet letting go of hatred felt like breathing again.",
             "feedbackZh": "旁人都笑你愚蠢，但放下仇恨的那一刻，你彷彿重新呼吸。"
-          }
+          },
+          "jesusNoteEn": "Jesus challenged transactional love by teaching people to love and forgive even those who cannot repay them.",
+          "jesusNoteZh": "耶穌打破了只講回報的功利關係，教導人去愛、去原諒那些無法回報自己的人。",
+          "jesusNoteImage": "assets/images/note_v2_r5.png"
         },
         {
           "round": 6,
@@ -371,7 +388,10 @@
             "effects": { "worth": 12, "survival": -4, "hope": 6 },
             "feedbackEn": "You realize no human effort can clear the slate—only unconditional grace could.",
             "feedbackZh": "你終於明白，靠自己永遠無法清零重來——除非有無條件的恩典。"
-          }
+          },
+          "jesusNoteEn": "For Christians, Jesus is the answer to the exhausting scoreboard—offering unconditional grace that human effort alone can never earn.",
+          "jesusNoteZh": "對基督徒而言，耶穌正是計分板人生的出路——賜下單靠人類努力永遠賺不到的無條件恩典。",
+          "jesusNoteImage": "assets/images/note_v2_r7.png"
         }
       ]
     }
