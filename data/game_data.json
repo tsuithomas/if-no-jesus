@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "project": "假如沒有耶穌 — 7 回合人生模擬遊戲",
+    "startingStats": {
+      "worth": 50,
+      "survival": 50,
+      "hope": 50
+    },
+    "hopeHardCap": 80,
+    "timerDefaultSeconds": 15,
+    "timerBonusSeconds": 10,
+    "endingRules": [
+      {
+        "id": "A",
+        "condition": "survival >= 65 && worth <= 40",
+        "rank": "S-RANK / COLD WINNER",
+        "zhTitle": "冷血贏家",
+        "enTitle": "The Cold-Blooded Winner",
+        "zhDesc": "你成功在這套殘酷制度裡活下來並累積了財富，卻把身邊所有真心愛你的人都推開了。",
+        "enDesc": "You beat the system and secured wealth, yet pushed away everyone who could ever truly love you."
+      },
+      {
+        "id": "B",
+        "condition": "worth >= 65 && survival <= 40",
+        "rank": "A-RANK / SCARRED SAINT",
+        "zhTitle": "傷痕好人",
+        "enTitle": "The Scarred Good Person",
+        "zhDesc": "你拼盡全力守住了良心與情義，但在沒有恩典與安全網的現實裡，被制度徹底榨乾。",
+        "enDesc": "You protected your conscience and loved others, yet a merciless system drained you dry."
+      },
+      {
+        "id": "C",
+        "condition": "hope <= 25",
+        "rank": "D-RANK / HOLLOW",
+        "zhTitle": "空心掙扎",
+        "enTitle": "The Hollow Struggle",
+        "zhDesc": "無論怎麼努力都看不見出路，在永無止境的壓力與比較中，內心漸漸失去光芒。",
+        "enDesc": "No matter how hard you fought, the endless pressure left you numb with no way out."
+      },
+      {
+        "id": "D",
+        "condition": "default",
+        "rank": "B-RANK / SURVIVOR",
+        "zhTitle": "拉鋸求存",
+        "enTitle": "The Tug-of-War Survivor",
+        "zhDesc": "你在冷漠與良心之間勉力支撐了一生，看似撐過去了，心底卻始終覺得不夠。",
+        "enDesc": "You survived by balancing between cold survival and conscience—yet deep down, it still feels incomplete."
+      }
+    ],
+    "darkModeReflection": {
+      "zhQuestion": "無論怎麼選擇，為什麼心底總有一個填不滿的空洞？",
+      "enQuestion": "Why does the scoreboard never feel enough?",
+      "zhSub": "（留意「內心盼望」進度條：在這個沒有恩典的世界，最後 20% 永遠無法靠自己填滿。）",
+      "enSub": "(Look at the Hope bar: in a world without grace, the final 20% can never be filled by human effort alone.)"
+    }
+  },
+  "versions": {
+    "local_zh": {
+      "id": "local_zh",
+      "mode": "monolingual",
+      "label": "版本一：平行香港版",
+      "title": "平行香港：如果耶穌從未出現，阿明的一生",
+      "subtitle": "7 回合人生模擬遊戲",
+      "worldIntro": "歡迎來到平行香港：在這裡，歷史上從未出現過耶穌——因此沒有星期日公眾假期、沒有慈善醫院與社福安全網，社會亦沒有「寬恕」的概念。你將扮演 12 歲的阿明，走過這一生。",
+      "statLabels": {
+        "worth": "尊嚴與被愛",
+        "survival": "現實生存",
+        "hope": "內心盼望"
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "age": "12 歲・中一",
+          "image": "assets/images/v1_r1.png",
+          "theme": "消失的星期日與假期",
+          "prompt": "這個世界沒有星期日公眾假期，一星期七天都要上學或打工。今天難得有半天空檔，你決定：",
+          "optionA": {
+            "text": "趁年輕瘋狂打散工賺錢",
+            "effects": { "worth": -8, "survival": 16, "hope": -6 },
+            "feedback": "存摺多了幾張鈔票，但連星期日都要洗碗，朋友聚會的合照從此少了你。"
+          },
+          "optionB": {
+            "text": "偷溜一天去球場陪朋友放鬆",
+            "effects": { "worth": 12, "survival": -12, "hope": 8 },
+            "feedback": "球場的笑聲很真實，代價是下星期只能啃麵包，還被工頭痛罵一頓。"
+          }
+        },
+        {
+          "round": 2,
+          "age": "14 歲・中三",
+          "image": "assets/images/v1_r2.png",
+          "theme": "淘汰制校園：成績差＝沒價值？",
+          "prompt": "學校只看分數淘汰弱者。期終試上，成績墊底的死黨偷偷向你打暗號求救，想抄你的試卷：",
+          "optionA": {
+            "text": "拒絕幫死黨作弊，保住自己的名次",
+            "effects": { "worth": -14, "survival": 14, "hope": -8 },
+            "feedback": "你守住了全級前十的名次，卻在放學走廊上，看著昔日死黨頭也不回地走遠。"
+          },
+          "optionB": {
+            "text": "冒險幫死黨作弊，不想見他被淘汰",
+            "effects": { "worth": 14, "survival": -16, "hope": -4 },
+            "feedback": "死黨感動得差點落淚，但監考老師的眼神已經鎖定你，操行分瞬間蒸發。"
+          }
+        },
+        {
+          "round": 3,
+          "age": "17 歲・中六",
+          "image": "assets/images/v1_r3.png",
+          "theme": "家人重病，沒有慈善醫院安全網",
+          "prompt": "文憑試前夕，家人突然重病入院。這裡沒有慈善醫院與醫療資助，高昂手術費必須立刻繳清：",
+          "optionA": {
+            "text": "向財務公司借高利貸也要救家人",
+            "effects": { "worth": 16, "survival": -24, "hope": 6 },
+            "feedback": "家人成功度過危險期，但財務公司的追債短訊從此每天準時向你問安。"
+          },
+          "optionB": {
+            "text": "冷靜止損，保住自己的前途要緊",
+            "effects": { "worth": -22, "survival": 16, "hope": -14 },
+            "feedback": "你保住了大學入場券，卻在醫院走廊的長椅上，第一次覺得自己冷血得可怕。"
+          }
+        },
+        {
+          "round": 4,
+          "age": "20 歲・青年",
+          "image": "assets/images/v1_r4.png",
+          "theme": "犯下大錯被公審：零寬恕社會",
+          "prompt": "你因一時衝動犯下大錯，影片在網上瘋傳，全城公審。在一個沒有寬恕的社會裡，你選擇：",
+          "optionA": {
+            "text": "起底反擊，以牙還牙比誰更狠",
+            "effects": { "worth": -16, "survival": 12, "hope": -10 },
+            "feedback": "你在網上大獲全勝，把對方逼到退網，但身邊的朋友從此都對你退避三舍。"
+          },
+          "optionB": {
+            "text": "低頭認錯賠償，背負永久污點",
+            "effects": { "worth": 8, "survival": -18, "hope": -6 },
+            "feedback": "你真誠道歉並賠償了所有積蓄，可惜演算法不會忘記，那條黑歷史永遠置頂。"
+          }
+        },
+        {
+          "round": 5,
+          "age": "28 歲・職場",
+          "image": "assets/images/v1_r5.png",
+          "theme": "沒有勞工保障：踩人上位還是當傻瓜？",
+          "prompt": "公司大裁員，老闆暗示只要你把項目出錯的責任推給剛入職的新人，就能升職加薪：",
+          "optionA": {
+            "text": "當冷血上司壓榨新人，薪金翻倍",
+            "effects": { "worth": -20, "survival": 22, "hope": -8 },
+            "feedback": "薪金如願翻倍，你買了人生第一隻名錶，但整個部門沒有人敢跟你吃午飯。"
+          },
+          "optionB": {
+            "text": "替新人承擔過失，結果慘遭解僱",
+            "effects": { "worth": 18, "survival": -22, "hope": 6 },
+            "feedback": "新人含淚向你道謝，而你抱著紙箱走出大廈，銀行戶口只夠撐兩個月。"
+          }
+        },
+        {
+          "round": 6,
+          "age": "55 歲・中年",
+          "image": "assets/images/v1_r6.png",
+          "theme": "工傷失業：沒有生產力就沒有價值？",
+          "prompt": "你因工傷失去工作能力，在只講求生產力的社會裡被視為負資產。面對孤獨的下半生：",
+          "optionA": {
+            "text": "靠積蓄冷漠度日，不再信任任何人",
+            "effects": { "worth": -16, "survival": 8, "hope": -14 },
+            "feedback": "存款夠你安穩度日，屋內一塵不染，只是手機裡已沒有一個能打通的號碼。"
+          },
+          "optionB": {
+            "text": "放下自尊求助，在冷眼中尋找溫暖",
+            "effects": { "worth": 10, "survival": -12, "hope": 6 },
+            "feedback": "你忍受了不少白眼與冷言，卻意外遇見一位願意遞上熱茶的陌生人。"
+          }
+        },
+        {
+          "round": 7,
+          "age": "人生終點",
+          "image": "assets/images/v1_r7.png",
+          "theme": "走到盡頭：誰會無條件接納你？",
+          "prompt": "人生來到最後一頁。回望這一生所有的掙扎、成就與傷痕，你最後的念頭是：",
+          "optionA": {
+            "text": "細數賺過的錢與成就，強迫自己滿足",
+            "effects": { "worth": -10, "survival": 10, "hope": -12 },
+            "feedback": "你把履歷和存摺翻了一遍又一遍，明明數字很漂亮，心底卻空得發慌。"
+          },
+          "optionB": {
+            "text": "坦白承認心底有個永遠填不滿的空洞",
+            "effects": { "worth": 12, "survival": -6, "hope": 6 },
+            "feedback": "你終於不再假裝堅強，卻也發現——這個世界根本沒有人能替你填滿它。"
+          }
+        }
+      ]
+    },
+    "bilingual_inclusive": {
+      "id": "bilingual_inclusive",
+      "mode": "bilingual",
+      "label": "Version 2: Bilingual / 中英雙語共融版",
+      "titleEn": "Zero Second Chances",
+      "titleZh": "沒有恩典與饒恕的世界",
+      "subtitleEn": "7-Round Life Simulation",
+      "subtitleZh": "7 回合人生模擬遊戲",
+      "worldIntroEn": "Imagine a world with zero grace and zero second chances—your worth is measured only by your scoreboard. Every mistake stays forever.",
+      "worldIntroZh": "想像一個沒有恩典、沒有第二次機會的世界——你的價值只取決於計分板，每個錯誤都會留下永久污點。",
+      "statLabels": {
+        "worth": { "en": "Worth & Love", "zh": "尊嚴與被愛" },
+        "survival": { "en": "Survival & Status", "zh": "現實生存" },
+        "hope": { "en": "Inner Hope", "zh": "內心盼望" }
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "ageEn": "Age 12",
+          "ageZh": "12 歲",
+          "image": "assets/images/v2_r1.png",
+          "themeEn": "Score-Only Value",
+          "themeZh": "分數決定你的價值",
+          "promptEn": "Only top scores earn respect. Before a major test, you find a shortcut:",
+          "promptZh": "只有高分才能贏得尊重。大考前，你發現一個走捷徑的機會：",
+          "optionA": {
+            "textEn": "Cut corners for top rank",
+            "textZh": "走捷徑爭取高分",
+            "effects": { "worth": -10, "survival": 16, "hope": -6 },
+            "feedbackEn": "Top of the leaderboard—yet you can't even look yourself in the mirror.",
+            "feedbackZh": "你站上了排行榜首位，卻連鏡中的自己都不敢直視。"
+          },
+          "optionB": {
+            "textEn": "Stay honest despite mockery",
+            "textZh": "保持誠實，即使遭嘲笑",
+            "effects": { "worth": 12, "survival": -12, "hope": 8 },
+            "feedbackEn": "Classmates laughed at your score, but your conscience slept in peace.",
+            "feedbackZh": "同學嘲笑你的分數，但至少這晚你的良心睡得安穩。"
+          }
+        },
+        {
+          "round": 2,
+          "ageEn": "Age 14",
+          "ageZh": "14 歲",
+          "image": "assets/images/v2_r2.png",
+          "themeEn": "Eye for an Eye",
+          "themeZh": "以牙還牙的校園",
+          "promptEn": "A bully humiliates you and targets a weaker classmate. How do you respond?",
+          "promptZh": "校園惡霸羞辱了你，還盯上一名弱小同學。你會如何回應？",
+          "optionA": {
+            "textEn": "Hit back twice as hard",
+            "textZh": "雙倍報復欺凌者",
+            "effects": { "worth": -14, "survival": 14, "hope": -8 },
+            "feedbackEn": "Nobody dares mess with you now—and nobody dares sit next to you either.",
+            "feedbackZh": "從此沒人敢再欺負你——但也沒人敢坐在你身邊。"
+          },
+          "optionB": {
+            "textEn": "Refuse revenge, defend the weak",
+            "textZh": "拒絕報復，保護弱小同學",
+            "effects": { "worth": 14, "survival": -14, "hope": 8 },
+            "feedbackEn": "You took the bruises for a classmate; it hurt, yet you gained a real ally.",
+            "feedbackZh": "你替同學扛下了傷痕，雖然很痛，卻換來一位真正的戰友。"
+          }
+        },
+        {
+          "round": 3,
+          "ageEn": "Age 17",
+          "ageZh": "17 歲",
+          "image": "assets/images/v2_r3.png",
+          "themeEn": "Zero Second Chances",
+          "themeZh": "一錯就永久黑名單",
+          "promptEn": "You caused a serious mistake. One mark on your record ruins your future:",
+          "promptZh": "你釀成了一場大錯。檔案只要留下一條紀錄，前途便會盡毀：",
+          "optionA": {
+            "textEn": "Cover up & blame others",
+            "textZh": "隱瞞真相，推卸責任",
+            "effects": { "worth": -20, "survival": 18, "hope": -12 },
+            "feedbackEn": "Your record stayed spotless, while an innocent classmate paid the price.",
+            "feedbackZh": "你的紀錄一塵不染，代價是一位無辜的同學替你背了黑鍋。"
+          },
+          "optionB": {
+            "textEn": "Confess & keep a permanent scar",
+            "textZh": "坦白認錯，背負永久污點",
+            "effects": { "worth": 12, "survival": -22, "hope": -6 },
+            "feedbackEn": "You owned the truth, but in a zero-grace world, the mark never fades.",
+            "feedbackZh": "你誠實認錯，但在沒有恩典的世界裡，污點永遠無法洗去。"
+          }
+        },
+        {
+          "round": 4,
+          "ageEn": "Age 22",
+          "ageZh": "22 歲",
+          "image": "assets/images/v2_r4.png",
+          "themeEn": "Unpayable Debt",
+          "themeZh": "靠自己還不清的債",
+          "promptEn": "Your family is struggling financially while you are desperate to climb up:",
+          "promptZh": "家人陷入經濟困境，而你正拼命想靠自己翻身：",
+          "optionA": {
+            "textEn": "Grind 18 hrs/day for status",
+            "textZh": "每天苦幹 18 小時力爭上游",
+            "effects": { "worth": -10, "survival": 14, "hope": -12 },
+            "feedbackEn": "Exhaustion became your fuel; your wallet grew while your soul went numb.",
+            "feedbackZh": "疲憊成了日常燃料，銀行數字上升了，靈魂卻漸漸麻木。"
+          },
+          "optionB": {
+            "textEn": "Share last savings with family",
+            "textZh": "傾盡微薄積蓄幫助家人",
+            "effects": { "worth": 16, "survival": -20, "hope": 6 },
+            "feedbackEn": "Your bank balance hit zero, yet the warmth at your family table felt priceless.",
+            "feedbackZh": "你的存款幾乎歸零，但家人餐桌上的溫暖卻無法用金錢衡量。"
+          }
+        },
+        {
+          "round": 5,
+          "ageEn": "Age 30",
+          "ageZh": "30 歲",
+          "image": "assets/images/v2_r5.png",
+          "themeEn": "Conditional Love",
+          "themeZh": "只愛有用的人",
+          "promptEn": "In a world of transactions, an old friend who once betrayed you asks for mercy:",
+          "promptZh": "在只講利益的世界裡，一位曾出賣你的舊友向你請求原諒：",
+          "optionA": {
+            "textEn": "Befriend only the rich & useful",
+            "textZh": "只結交有利用價值的人",
+            "effects": { "worth": -18, "survival": 20, "hope": -8 },
+            "feedbackEn": "Your phone is full of VIPs—none of whom would pick up at 3 a.m.",
+            "feedbackZh": "你的電話簿滿是權貴，卻沒有一個會在凌晨三點接你電話。"
+          },
+          "optionB": {
+            "textEn": "Forgive a friend who betrayed you",
+            "textZh": "選擇原諒曾出賣你的朋友",
+            "effects": { "worth": 16, "survival": -16, "hope": 8 },
+            "feedbackEn": "Everyone called you foolish, yet letting go of hatred felt like breathing again.",
+            "feedbackZh": "旁人都笑你愚蠢，但放下仇恨的那一刻，你彷彿重新呼吸。"
+          }
+        },
+        {
+          "round": 6,
+          "ageEn": "Age 50",
+          "ageZh": "50 歲",
+          "image": "assets/images/v2_r6.png",
+          "themeEn": "Exhausting Scoreboard",
+          "themeZh": "永遠不夠好的計分板",
+          "promptEn": "Everyone expects you to look strong and successful, even as you break inside:",
+          "promptZh": "所有人都期待你表現得強大成功，即使你的內心早已快撐不住：",
+          "optionA": {
+            "textEn": "Keep wearing a perfect mask",
+            "textZh": "繼續戴上面具偽裝成功",
+            "effects": { "worth": -14, "survival": 12, "hope": -14 },
+            "feedbackEn": "Applause filled the room, while behind the smile you were falling apart.",
+            "feedbackZh": "掌聲響徹全場，但完美笑容背後，你的內心早已支離破碎。"
+          },
+          "optionB": {
+            "textEn": "Admit you're tired & not enough",
+            "textZh": "坦承疲憊，靠自己並不夠",
+            "effects": { "worth": 10, "survival": -10, "hope": 4 },
+            "feedbackEn": "Dropping the mask cost you status, yet for the first time you felt human.",
+            "feedbackZh": "摘下面具讓你失去了光環，卻讓你第一次感覺自己像個真實的人。"
+          }
+        },
+        {
+          "round": 7,
+          "ageEn": "Finale",
+          "ageZh": "最後一條問題",
+          "image": "assets/images/v2_r7.png",
+          "themeEn": "The Final Question",
+          "themeZh": "人生的最後結算",
+          "promptEn": "At the very end of the road, you stand before your life's scoreboard:",
+          "promptZh": "走到人生盡頭，你站在自己一生的計分板前：",
+          "optionA": {
+            "textEn": "Count my own earned achievements",
+            "textZh": "細數靠自己努力賺取的分數",
+            "effects": { "worth": -8, "survival": 8, "hope": -10 },
+            "feedbackEn": "You tallied every trophy—somehow the scoreboard still reads 'Not Enough.'",
+            "feedbackZh": "你細數所有獎盃與善行，計分板卻依然冰冷地顯示「還不夠」。"
+          },
+          "optionB": {
+            "textEn": "Long for unconditional grace",
+            "textZh": "渴望無條件的接納與重新開始",
+            "effects": { "worth": 12, "survival": -4, "hope": 6 },
+            "feedbackEn": "You realize no human effort can clear the slate—only unconditional grace could.",
+            "feedbackZh": "你終於明白，靠自己永遠無法清零重來——除非有無條件的恩典。"
+          }
+        }
+      ]
+    }
+  }
+}

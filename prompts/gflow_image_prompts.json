@@ -1,0 +1,67 @@
+{
+  "styleGuide": "High-contrast Japanese anime visual novel illustration, inspired by Persona 5 and Makoto Shinkai dramatic lighting, bold cel-shading, sharp ink lines, vivid crimson/electric-yellow/deep-indigo accents, cinematic 16:9 widescreen composition, NO TEXT, NO SPEECH BUBBLES, NO WATERMARKS.",
+  "model": "nano2",
+  "aspect": "16:9",
+  "images": [
+    {
+      "filename": "assets/images/cover.png",
+      "prompt": "High-contrast Japanese anime key visual, a Hong Kong junior high student standing at a dramatic neon crossroads at twilight, giant glowing golden scoreboard floating ominously in the dark stormy sky, bold Persona 5 style cel-shading, dynamic diagonal composition, dramatic rim lighting, no text, no letters."
+    },
+    {
+      "filename": "assets/images/v1_r1.png",
+      "prompt": "High-contrast Japanese anime scene, split mood of a rainy Hong Kong street restaurant kitchen with steam and dishes on one side and a sunlit concrete basketball court with friends laughing on the other, bold cel-shading, expressive lighting, 16:9 widescreen, no text."
+    },
+    {
+      "filename": "assets/images/v1_r2.png",
+      "prompt": "High-contrast Japanese anime Hong Kong classroom exam scene, intense dramatic shadows across desks, a nervous teenage student glancing sideways at a struggling best friend's blank exam paper, sharp speedlines in background, Persona 5 inspired lighting, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v1_r3.png",
+      "prompt": "High-contrast Japanese anime hospital corridor at night, harsh cold fluorescent lighting, a distressed teenager holding a thick medical bill envelope beside a closed ICU door, rain streaking down the window, emotional cel-shaded art, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v1_r4.png",
+      "prompt": "High-contrast Japanese anime scene, a young adult standing in the center of a dark Hong Kong alley surrounded by dozens of glowing floating smartphone screens and harsh red spotlight beams, dramatic manga halftone shadows, cyber-noir mood, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v1_r5.png",
+      "prompt": "High-contrast Japanese anime modern Hong Kong office skyscraper at night, dramatic perspective looking up at a cold glass conference table, a stressed office worker standing between a ruthless boss in shadow and a scared young intern holding a cardboard box, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v1_r6.png",
+      "prompt": "High-contrast Japanese anime scene, a weary 55-year-old worker with a bandaged arm sitting alone on a bench overlooking a foggy Hong Kong harbour at dusk, cold blue tones with a single warm distant streetlamp glow, cel-shaded, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v1_r7.png",
+      "prompt": "High-contrast Japanese anime finale scene, an elderly silhouette in a quiet apartment beside a window overlooking Hong Kong city lights, looking up at a massive glowing bar in the night sky that stops at 80 percent with a cracked void at the top, emotional cel-shaded art, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r1.png",
+      "prompt": "High-contrast Japanese anime school hallway scene, a giant looming glowing leaderboard wall casting cold shadows over diverse secondary school students, one student looking conflicted beside a gleaming shortcut door, Persona 5 bold cel-shading, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r2.png",
+      "prompt": "High-contrast Japanese anime school courtyard scene, dramatic diagonal tension between a fierce shadowy bully and a brave student stepping forward to shield a smaller classmate, dynamic manga speedlines and crimson-gold lighting, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r3.png",
+      "prompt": "High-contrast Japanese anime dramatic courtroom-like principal office scene, harsh single spotlight beam on a heavy dark dossier folder stamped with a glowing red seal, chains of shadow in the background, Persona 5 aesthetic, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r4.png",
+      "prompt": "High-contrast Japanese anime split scene, on the left an exhausted young adult working at 3 a.m. under harsh neon lamp light surrounded by clocks and gears, on the right a warm modest family dinner table with a small glowing lantern, bold cel-shading, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r5.png",
+      "prompt": "High-contrast Japanese anime scene, a glittering rooftop VIP party with cold golden silhouettes on one side, and a rainy quiet bridge where an estranged former friend reaches out a hand in regret on the other side, dramatic lighting, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r6.png",
+      "prompt": "High-contrast Japanese anime dramatic close-up, a 50-year-old person standing under bright stage applause holding a cracked porcelain smiling mask slightly away from their exhausted face, stark Persona 5 red and black shadows, 16:9, no text."
+    },
+    {
+      "filename": "assets/images/v2_r7.png",
+      "prompt": "High-contrast Japanese anime finale scene, a solitary figure standing on a quiet starry horizon before a colossal glowing scoreboard whose final 20 percent at the top is shattered into a luminous empty void, breathtaking emotional cel-shading, 16:9, no text."
+    }
+  ]
+}
