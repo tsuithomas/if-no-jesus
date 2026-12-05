@@ -20,14 +20,20 @@ CHECK_JS = r"""
   if (de.scrollWidth > W || de.scrollHeight > H || document.body.scrollHeight > H) issues.push(`page scroll ${de.scrollWidth}x${de.scrollHeight}`);
   const vis = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && el.offsetParent !== null; };
-  const sel = '.entry-kicker,.entry-title,.lang-btn,.resume-btn,.entry-pill,.pro-cue,.pro-btn,.pro-caption,.pro-next,.santa-spot,.stocking-prop,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.jesus-note,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap';
+  const sel = '.entry-kicker,.entry-title,.lang-btn,.resume-btn,.entry-pill,.pro-cue,.pro-btn,.pro-caption,.pro-next,.santa-spot,.stocking-prop,.intro-card,.stat,.tbtn,.theme,.prompt,.opt,.feedback,.jesus-note,.next-btn,.age-strip,.round-badge,.stamp,.end-title,.end-desc,.end-final,.dark-btn,.restart-mini,.dk-q,.dk-sub,.dk-stats,.dk-restart,.imgwrap,.ret-card,.phone,.ph-screen,.call-head,.test-who,.polaroid,.test-foot,.cb-wrap,.oc-top,.oc-story-photo,.oc-story-title,.oc-story-body,.oc-cap';
   const els = [...document.querySelectorAll(sel)].filter(vis).filter(el => !el.closest('.hidden'));
   for (const el of els) {
     const r = el.getBoundingClientRect(), name = el.className.split(' ')[0] + (el.id ? '#'+el.id : '');
     if (r.left < -2 || r.top < -2 || r.right > W + 2 || r.bottom > H + 2) issues.push(`offscreen ${name} ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
-    if (el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflow !== 'visible') issues.push(`clipped-y ${name} ${el.scrollHeight}>${el.clientHeight}`);
+    if (!el.classList.contains('oc-story-body') && el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflow !== 'visible') issues.push(`clipped-y ${name} ${el.scrollHeight}>${el.clientHeight}`);
     if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') issues.push(`clipped-x ${name} ${el.scrollWidth}>${el.clientWidth}`);
   }
+  document.querySelectorAll('#scr-testimony .polaroid img, #ocPaneStory img').forEach(im => {
+    if (!vis(im) || im.closest('.hidden')) return;
+    const r = im.getBoundingClientRect();
+    if (!im.complete || im.naturalWidth === 0) issues.push('unloaded img: ' + im.id);
+    if (r.left < -1 || r.top < -1 || r.right > W + 1 || r.bottom > H + 1) issues.push(`img offscreen ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)}`);
+  });
   document.querySelectorAll('#stats .lbl').forEach(l => { if (l.scrollWidth > l.clientWidth + 1) issues.push('stat label truncated: ' + l.textContent); });
   const blocks = ['#themeBox','#promptBox','#optA','#optB','#feedback','#topbar'].map(s => document.querySelector(s)).filter(e => e && vis(e) && !e.closest('.hidden'));
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
@@ -85,7 +91,7 @@ def check(page, tag, shot=False):
 
 
 def state(page):
-    return page.evaluate("() => ({screen: __game.S.screen, slide: __game.S.prologueSlide, dropBusy: __game.S.dropBusy, round: __game.S.round, phase: __game.S.phase, peeking: __game.S.peeking, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver})")
+    return page.evaluate("() => ({screen: __game.S.screen, slide: __game.S.prologueSlide, dropBusy: __game.S.dropBusy, dropMode: __game.S.dropMode, round: __game.S.round, phase: __game.S.phase, peeking: __game.S.peeking, stats: {...__game.S.stats}, muted: __game.S.muted, timer: __game.S.timer.state, ver: __game.S.ver, caller: __game.S.curCaller, testSlide: __game.S.testSlide, oc: __game.ocState()})")
 
 
 def run(p, w, h):
@@ -214,6 +220,73 @@ def run(p, w, h):
         page.click("#darkBtn"); page.wait_for_timeout(5500)
         check(page, f"{w}_{vtag}_9dark", shot=True)
         print(f"  {w}x{h} {vtag}: final stats {s['stats']} ending {page.evaluate('() => __game.evalEnding().id')}")
+
+        # Reverse-Vortex Return -> Mystery Call -> Billy & Thomas Testimonies -> Cross Bridge -> One-Cut Cross (3 tabs)
+        page.click("#dkNextBtn"); page.wait_for_timeout(750)
+        assert state(page)["dropBusy"] is True and state(page)["dropMode"] == "reverse", f"Expected reverse vortex: {state(page)}"
+        assert page.evaluate("() => document.querySelector('#vortexLayer').classList.contains('on')"), "Reverse vortex canvas should be active"
+        if w == 1920 and vtag == "v1":
+            page.screenshot(path=os.path.join(SHOTS, f"{w}_{vtag}_vortex_reverse.png"))
+        page.wait_for_timeout(1650)
+        assert state(page)["screen"] == "return" and state(page)["dropBusy"] is False, f"Expected return screen: {state(page)}"
+        check(page, f"{w}_{vtag}_10return", shot=(vtag == "v1"))
+
+        page.click("#retOpenCallBtn"); page.wait_for_timeout(300)
+        assert state(page)["screen"] == "call"
+        check(page, f"{w}_{vtag}_11call", shot=(vtag == "v1"))
+
+        page.keyboard.press("1"); page.wait_for_timeout(900)
+        assert state(page)["screen"] == "testimony" and state(page)["caller"] == "billy"
+        assert page.evaluate("() => document.querySelectorAll('#testStage .polaroid').length") == 2
+        check(page, f"{w}_{vtag}_12billy", shot=(vtag == "v1"))
+
+        page.keyboard.press("Space"); page.wait_for_timeout(300)
+        assert state(page)["screen"] == "call"
+        page.keyboard.press("2"); page.wait_for_timeout(900)
+        assert state(page)["screen"] == "testimony" and state(page)["caller"] == "thomas" and state(page)["testSlide"] == 0
+        assert page.evaluate("() => document.querySelectorAll('#testStage .polaroid').length") == 3
+        assert page.evaluate("() => document.querySelectorAll('#testStage .pcap').length") == 1, "Only the main Thomas photo keeps a caption"
+        assert page.evaluate("() => !!document.querySelector('#testTimer')"), "Live call timer should show"
+        check(page, f"{w}_{vtag}_13thomas_s1", shot=True)
+
+        page.keyboard.press("Space"); page.wait_for_timeout(300)
+        assert state(page)["testSlide"] == 1
+        check(page, f"{w}_{vtag}_14thomas_s2", shot=(vtag == "v1"))
+        page.keyboard.press("Space"); page.wait_for_timeout(300)
+        assert state(page)["testSlide"] == 2
+        check(page, f"{w}_{vtag}_15thomas_s3", shot=(vtag == "v1"))
+
+        page.keyboard.press("Space"); page.wait_for_timeout(300)
+        assert state(page)["screen"] == "cross_bridge"
+        assert ("一刀剪出十字架" in page.text_content("#cbLaunchBtn")) or ("One-Cut Cross" in page.text_content("#cbLaunchBtn"))
+        check(page, f"{w}_{vtag}_16bridge", shot=(vtag == "v1"))
+
+        page.click("#cbLaunchBtn"); page.wait_for_timeout(550)
+        assert state(page)["screen"] == "cross" and state(page)["oc"]["tab"] == "story" and state(page)["oc"]["beat"] == 0
+        assert page.evaluate("() => document.querySelectorAll('.oc-tab').length") == 3
+        assert page.evaluate("() => document.querySelector('#ocPanePuzzle') === null")
+        assert page.text_content("#ocBrandTitle").strip() == "一刀剪出十字架"
+        check(page, f"{w}_{vtag}_17cross_story1", shot=(vtag == "v1"))
+        page.click("#ocStoryNext"); page.wait_for_timeout(200)
+        assert state(page)["oc"]["beat"] == 1
+        page.click("#ocStoryNext"); page.wait_for_timeout(200)
+        assert state(page)["oc"]["beat"] == 2
+        check(page, f"{w}_{vtag}_18cross_story3", shot=(vtag == "v1"))
+        page.click("#ocStartFoldBtn"); page.wait_for_timeout(1200)
+        oc = state(page)["oc"]
+        assert oc["tab"] == "fold" and oc["step"] == 1 and oc["played"] is False and oc["foldT"] == 0, f"Fold step 1 must wait for Space: {oc}"
+        assert page.evaluate("() => !document.querySelector('#ocFoldHint').classList.contains('hidden')"), "Start hint should show"
+        check(page, f"{w}_{vtag}_19cross_fold_ready", shot=(vtag == "v1"))
+        page.keyboard.press("Space"); page.wait_for_timeout(1200)
+        oc = state(page)["oc"]
+        assert oc["step"] == 1 and oc["played"] is True and oc["foldT"] > 0.9, f"Space should play fold step 1: {oc}"
+        page.keyboard.press("Space"); page.wait_for_timeout(300)
+        assert state(page)["oc"]["step"] == 2
+        check(page, f"{w}_{vtag}_19cross_fold", shot=(vtag == "v1"))
+        page.click('[data-octab="morph"]'); page.wait_for_timeout(300)
+        assert state(page)["oc"]["tab"] == "morph"
+        page.click('[data-ocm="eternal"]'); page.wait_for_timeout(500)
+        check(page, f"{w}_{vtag}_20cross_morph", shot=(vtag == "v1"))
 
     # Click language button -> Prologue Slide 1, and Skip Intro (S) from cozy entry screen -> Round 1
     page.evaluate("() => __game.restart()"); page.wait_for_timeout(200)

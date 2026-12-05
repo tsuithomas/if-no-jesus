@@ -521,6 +521,255 @@ body.bi .dk-q .main{font-size:calc(var(--u)*4.3);line-height:1.2}
 .dk-restart{position:absolute;left:calc(var(--u)*2);bottom:calc(var(--u)*1.8);font:600 calc(var(--u)*1)/1 var(--font);color:#fff;opacity:.22;border:1px solid #555;
   padding:calc(var(--u)*.5) calc(var(--u)*1);transition:opacity .3s}
 .dk-restart:hover{opacity:.7}
+
+/* ============ ACT 2 & 3: REALITY RETURN, MYSTERY CALL, TESTIMONY, ONE-CUT CROSS ============ */
+#wakeFlash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,#fffef5 0%,#ffe599 45%,rgba(255,190,60,.85) 100%)}
+#wakeFlash.go{animation:wakeBurst 1.35s ease-out forwards}
+@keyframes wakeBurst{0%{opacity:0}22%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+
+#slashWipe{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;overflow:hidden}
+#slashWipe.go{opacity:1;animation:slashFade 1.05s ease-out forwards}
+#slashWipe::before{content:"";position:absolute;left:-20%;top:48%;width:140%;height:calc(var(--u)*1.2);
+  background:linear-gradient(90deg,transparent,#fff,#ffe600,#e60012,transparent);transform:rotate(-16deg) scaleX(0);
+  box-shadow:0 0 calc(var(--u)*4) #ffe600,0 0 calc(var(--u)*8) #e60012}
+#slashWipe.go::before{animation:slashCut .75s cubic-bezier(.15,1,.3,1) forwards}
+@keyframes slashCut{0%{transform:rotate(-16deg) scaleX(0);opacity:1}45%{transform:rotate(-16deg) scaleX(1.1);opacity:1}100%{transform:rotate(-16deg) scaleX(1.2) scaleY(35);opacity:0}}
+@keyframes slashFade{0%{opacity:1}85%{opacity:1}100%{opacity:0}}
+
+.end-reality-btn{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*7.8);font:900 calc(var(--u)*1.45)/1 var(--font);
+  background:linear-gradient(135deg,#ffd166,#fb8500);color:#1a1004;border:calc(var(--u)*.28) solid #fff;padding:calc(var(--u)*.85) calc(var(--u)*1.7);
+  transform:skewX(-10deg);box-shadow:calc(var(--u)*.45) calc(var(--u)*.45) 0 #000,0 0 calc(var(--u)*2) rgba(255,209,102,.55);transition:transform .15s}
+.end-reality-btn > span{display:inline-block;transform:skewX(10deg)}
+.end-reality-btn:hover{transform:skewX(-10deg) scale(1.06)}
+.dk-next{position:absolute;right:calc(var(--u)*2.4);bottom:calc(var(--u)*1.8);font:800 calc(var(--u)*1.25)/1 var(--font);
+  color:#ffe699;background:rgba(255,209,102,.14);border:calc(var(--u)*.2) solid rgba(255,209,102,.65);border-radius:calc(var(--u)*.7);
+  padding:calc(var(--u)*.75) calc(var(--u)*1.5);opacity:.78;transition:opacity .2s,background .2s,transform .15s}
+.dk-next:hover{opacity:1;background:rgba(255,209,102,.92);color:#140c04;transform:translateY(-2px)}
+
+/* Return to reality screen */
+#scr-return{top:0;bottom:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ret-bg{position:absolute;inset:0;background:#1a1008 center/cover no-repeat;filter:brightness(.88) saturate(1.08)}
+.ret-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,214,102,.14),rgba(14,8,4,.72) 100%)}
+.ret-card{position:relative;z-index:4;width:calc(var(--u)*76);padding:calc(var(--u)*3) calc(var(--u)*3.8);
+  background:rgba(25,16,9,.9);border:calc(var(--u)*.35) solid #ffd166;border-radius:calc(var(--u)*1.8);
+  box-shadow:0 calc(var(--u)*1.2) calc(var(--u)*4) rgba(0,0,0,.65);text-align:center;animation:capIn .6s cubic-bezier(.2,1.3,.4,1) both}
+.ret-kicker{display:inline-block;background:rgba(255,209,102,.2);color:#ffe49e;border:1px solid rgba(255,209,102,.6);border-radius:999px;
+  padding:calc(var(--u)*.45) calc(var(--u)*1.4);font:900 calc(var(--u)*1.15)/1 var(--font);letter-spacing:.08em;margin-bottom:calc(var(--u)*1.4)}
+.ret-title .en{display:block;font:800 clamp(20px,calc(var(--u)*2.2),46px)/1.3 var(--font);color:#ffe49e;margin-bottom:calc(var(--u)*.5)}
+.ret-title .zh{display:block;font:900 clamp(22px,calc(var(--u)*2.7),56px)/1.38 var(--font);color:#fff}
+.ret-btn{margin-top:calc(var(--u)*2.2);font:900 calc(var(--u)*1.6)/1 var(--font);background:linear-gradient(135deg,#2ec4b6,#1b9aaa);color:#fff;
+  padding:calc(var(--u)*1.15) calc(var(--u)*2.4);border-radius:999px;border:calc(var(--u)*.25) solid #fff;
+  box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2) rgba(46,196,182,.5);transition:transform .15s}
+.ret-btn:hover{transform:scale(1.06)}
+
+/* Mystery Phone Call Screen — cinematic help-line */
+#scr-call{top:0;bottom:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*6.6) calc(var(--u)*4) calc(var(--u)*2.4)}
+.call-bg{position:absolute;inset:-3%;background:#121016 center/cover no-repeat;filter:blur(14px) brightness(.36) saturate(1.15)}
+.call-glow{position:absolute;inset:0;pointer-events:none;z-index:1;background:
+  radial-gradient(ellipse at 24% 62%,rgba(46,196,182,.24),transparent 52%),
+  radial-gradient(ellipse at 76% 62%,rgba(251,133,0,.24),transparent 52%),
+  linear-gradient(180deg,rgba(8,6,12,.6),rgba(8,6,12,.1) 38%,rgba(8,6,12,.72))}
+.call-glow::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px)}
+#scr-call .entry-bokeh,#scr-testimony .entry-bokeh{opacity:.55}
+.call-top{position:absolute;top:calc(var(--u)*2);left:calc(var(--u)*2.8);right:calc(var(--u)*2.8);z-index:5;display:flex;align-items:center;justify-content:space-between}
+.call-head{position:relative;z-index:4;flex:none;text-align:center;max-width:calc(var(--u)*92);margin-bottom:calc(var(--u)*1.8)}
+.call-pill{display:inline-flex;align-items:center;gap:.5em;background:rgba(46,196,182,.2);color:#7ef5e8;border:1px solid rgba(126,245,232,.55);
+  border-radius:999px;padding:calc(var(--u)*.45) calc(var(--u)*1.4);font:900 calc(var(--u)*1.15)/1 var(--font);margin-bottom:calc(var(--u)*1)}
+.call-head .en{display:block;font:800 clamp(14px,calc(var(--u)*1.6),32px)/1.3 var(--font);color:#ffe49e;margin-bottom:calc(var(--u)*.25)}
+.call-head .zh{display:block;font:900 clamp(18px,calc(var(--u)*2.5),50px)/1.3 var(--font);color:#fff;text-shadow:0 0 calc(var(--u)*2) rgba(255,209,102,.35)}
+.call-grid{position:relative;z-index:4;flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;gap:calc(var(--u)*2.6);perspective:1400px}
+.call-or{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);font:900 calc(var(--u)*2.3)/1 var(--impact);color:#fff;text-shadow:0 0 calc(var(--u)*1.6) rgba(255,209,102,.85)}
+.call-or small{font:800 calc(var(--u)*1.1)/1 var(--font);color:#ffd166;text-shadow:none}
+.call-or::before,.call-or::after{content:"";width:2px;height:calc(var(--u)*8);background:linear-gradient(transparent,rgba(255,209,102,.85),transparent)}
+.phone{--acc:#2ec4b6;--acc2:#1b9aaa;--ry:9deg;position:relative;display:flex;height:100%;max-height:calc(var(--u)*40);width:min(100%,calc(var(--u)*36));padding:calc(var(--u)*.7);
+  border-radius:calc(var(--u)*3.4);background:linear-gradient(145deg,#3d3c48,#121118 55%,#2a2833);color:#fff;text-align:center;
+  box-shadow:inset 0 0 0 calc(var(--u)*.18) rgba(255,255,255,.2),0 calc(var(--u)*1.6) calc(var(--u)*4) rgba(0,0,0,.72),0 0 calc(var(--u)*3.6) color-mix(in srgb,var(--acc) 40%,transparent);
+  transform:rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,1.4,.4,1),filter .3s}
+.phone.p-b{--acc:#fb8500;--acc2:#e11d48;--ry:-9deg}
+.phone:hover:not([disabled]),.phone:focus-visible{transform:rotateY(0deg) translateY(calc(var(--u)*-.8)) scale(1.03)}
+.phone:focus-visible{outline:calc(var(--u)*.3) solid #ffd166;outline-offset:calc(var(--u)*.4)}
+.ph-notch{position:absolute;top:calc(var(--u)*1.3);left:50%;transform:translateX(-50%);width:calc(var(--u)*7);height:calc(var(--u)*1.25);border-radius:999px;background:#000;z-index:3}
+.ph-screen{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;border-radius:calc(var(--u)*2.8);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);
+  padding:calc(var(--u)*3) calc(var(--u)*1.9) calc(var(--u)*1.5);
+  background:radial-gradient(ellipse at 50% 16%,color-mix(in srgb,var(--acc) 50%,transparent),transparent 58%),linear-gradient(180deg,#151a28,#0b0d14 68%,color-mix(in srgb,var(--acc2) 32%,#0b0d14))}
+.ph-status{position:absolute;top:calc(var(--u)*1.05);left:calc(var(--u)*2.2);right:calc(var(--u)*2.2);display:flex;justify-content:space-between;font:800 calc(var(--u)*.9)/1 var(--font);color:rgba(255,255,255,.72)}
+.ph-label{flex:none;font:900 calc(var(--u)*.95)/1 var(--impact);letter-spacing:.12em;color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);
+  border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);padding:calc(var(--u)*.42) calc(var(--u)*1);border-radius:999px;white-space:nowrap}
+.ph-avatar{position:relative;flex:none;width:calc(var(--u)*6.6);height:calc(var(--u)*6.6);display:grid;place-items:center}
+.ph-avatar .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:phRing 2.4s ease-out infinite}
+.ph-avatar .r2{animation-delay:.8s}.ph-avatar .r3{animation-delay:1.6s}
+@keyframes phRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.ph-face{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a3850,#15141d);border:calc(var(--u)*.28) solid var(--acc);
+  display:grid;place-items:center;box-shadow:0 0 calc(var(--u)*1.8) color-mix(in srgb,var(--acc) 60%,transparent)}
+.ph-face svg{width:62%;height:62%;fill:#a7abc9}
+.ph-face .caller-q{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);font-size:calc(var(--u)*1.5)}
+.ph-name{flex:none;font:900 clamp(15px,calc(var(--u)*1.95),40px)/1.2 var(--font);color:#fff}
+.ph-clue{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;font:800 clamp(13px,calc(var(--u)*1.7),34px)/1.5 var(--font);color:#f1f3fa;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.8) calc(var(--u)*1.1)}
+.ph-clue .en{display:block;color:color-mix(in srgb,var(--acc) 40%,#fff);font-size:clamp(11px,calc(var(--u)*1.3),26px);line-height:1.38;margin-bottom:calc(var(--u)*.4)}
+body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42}
+.ph-actions{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ph-call{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#15803d);
+  box-shadow:0 0 0 calc(var(--u)*.5) rgba(34,197,94,.22),0 0 calc(var(--u)*2) rgba(34,197,94,.6);animation:phCallPulse 1.4s ease-in-out infinite}
+.ph-call svg{width:48%;height:48%;fill:#fff}
+@keyframes phCallPulse{50%{box-shadow:0 0 0 calc(var(--u)*1) rgba(34,197,94,.12),0 0 calc(var(--u)*3) rgba(34,197,94,.85)}}
+.ph-cta{font:900 calc(var(--u)*1.25)/1.15 var(--font);color:#fff;text-align:left;white-space:nowrap}
+.ph-cta small{display:block;font:800 calc(var(--u)*.85)/1 var(--font);color:rgba(255,255,255,.6);margin-top:calc(var(--u)*.3);letter-spacing:.08em}
+.ph-key{position:absolute;top:calc(var(--u)*-1.1);left:calc(var(--u)*-1.1);z-index:5;width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:calc(var(--u)*.8);display:grid;place-items:center;
+  background:#ffd166;color:#140c04;font:900 calc(var(--u)*2)/1 var(--impact);border:calc(var(--u)*.22) solid #000;box-shadow:calc(var(--u)*.3) calc(var(--u)*.3) 0 #000;transform:rotate(-8deg)}
+.phone.done{filter:grayscale(.85) brightness(.62);cursor:default}
+.phone.done .ring,.phone.done .ph-call{animation:none}
+.phone.done .ph-call{background:#3a3a45;box-shadow:none}
+.phone.ringing{animation:phShake .12s linear infinite}
+.phone.ringing .ring{animation-duration:.75s}
+@keyframes phShake{0%,100%{transform:rotate(-1.4deg) scale(1.04)}50%{transform:rotate(1.4deg) scale(1.04)}}
+/* Return screen extras */
+.ret-vig::before,.ret-vig::after{content:"";position:absolute;left:0;right:0;height:calc(var(--u)*4.2);background:#000}
+.ret-vig::before{top:0}.ret-vig::after{bottom:0}
+.ret-phone{position:relative;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);margin:0 auto calc(var(--u)*1.2);display:grid;place-items:center;font-size:calc(var(--u)*3.4);animation:phBuzz 1.3s ease-in-out infinite}
+.ret-phone i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(46,196,182,.85);animation:phRing 1.8s ease-out infinite}
+.ret-phone i+i{animation-delay:.9s}
+@keyframes phBuzz{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-12deg)}69%{transform:rotate(12deg)}76%{transform:rotate(-9deg)}83%{transform:rotate(9deg)}90%{transform:rotate(0)}}
+/* Testimony live-call pill */
+.test-live{display:inline-flex;align-items:center;gap:.45em;margin-left:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*.9);border-radius:999px;background:rgba(34,197,94,.16);
+  border:1px solid rgba(34,197,94,.6);color:#86efac;font:800 calc(var(--u)*1)/1 var(--font);white-space:nowrap}
+.test-live i{width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:#22c55e;box-shadow:0 0 calc(var(--u)*.8) #22c55e;animation:blink 1.2s ease-in-out infinite}
+.test-live b{font-variant-numeric:tabular-nums;color:#fff}
+.oc-fold-hint{position:absolute;left:50%;bottom:calc(var(--u)*1.2);transform:translateX(-50%);z-index:3;background:rgba(15,18,26,.9);color:#ffe49e;border:2px solid #ffd166;border-radius:999px;
+  padding:calc(var(--u)*.65) calc(var(--u)*1.5);font:800 calc(var(--u)*1.2)/1 var(--font);white-space:nowrap;animation:hintPulse 1.6s ease-in-out infinite}
+@keyframes hintPulse{50%{box-shadow:0 0 calc(var(--u)*2) rgba(255,209,102,.7)}}
+.caller-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--u)*1.2);
+  padding:calc(var(--u)*2.4) calc(var(--u)*2.4) calc(var(--u)*2);background:rgba(24,22,30,.92);color:#fff;
+  border:calc(var(--u)*.35) solid rgba(255,209,102,.75);border-radius:calc(var(--u)*2);
+  box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.6);transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s,border-color .2s}
+.caller-card:hover:not([disabled]){transform:translateY(calc(var(--u)*-.6)) scale(1.03);border-color:#7ef5e8;
+  box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3.5) rgba(0,0,0,.7),0 0 calc(var(--u)*3) rgba(46,196,182,.45)}
+.caller-card.done{opacity:.42;filter:grayscale(.85);cursor:default;border-color:rgba(255,255,255,.25)}
+.caller-card.ringing{animation:ringPulse .45s ease-in-out infinite alternate;border-color:#7ef5e8}
+@keyframes ringPulse{0%{transform:scale(1.02) rotate(-1deg)}100%{transform:scale(1.05) rotate(1deg);box-shadow:0 0 calc(var(--u)*4) rgba(46,196,182,.75)}}
+.caller-avatar{position:relative;width:calc(var(--u)*11.5);height:calc(var(--u)*11.5);border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#35324a,#14131c);border:calc(var(--u)*.32) solid #ffd166;display:grid;place-items:center}
+.caller-avatar svg{width:64%;height:64%;fill:#9fa4c4}
+.caller-q{position:absolute;right:calc(var(--u)*-.3);bottom:calc(var(--u)*-.3);width:calc(var(--u)*3.6);height:calc(var(--u)*3.6);border-radius:50%;
+  background:linear-gradient(135deg,#ffd166,#fb8500);color:#140c04;font:900 calc(var(--u)*2.1)/1 var(--impact);display:grid;place-items:center;border:calc(var(--u)*.22) solid #fff}
+.caller-name{font:900 clamp(20px,calc(var(--u)*2.15),44px)/1.2 var(--font);color:#ffe49e}
+.caller-clue{font:700 clamp(14px,calc(var(--u)*1.42),28px)/1.45 var(--font);color:#eae8f0}
+.caller-clue .en{display:block;color:#b8f3eb;font-size:clamp(13px,calc(var(--u)*1.25),25px);margin-bottom:calc(var(--u)*.3)}
+.caller-cta{margin-top:auto;padding:calc(var(--u)*.75) calc(var(--u)*1.8);border-radius:999px;font:900 calc(var(--u)*1.3)/1 var(--font);
+  background:linear-gradient(135deg,#2ec4b6,#16a34a);color:#fff;box-shadow:0 0 calc(var(--u)*1.8) rgba(46,196,182,.5)}
+.caller-card.done .caller-cta{background:#3a3a45;color:#bbb;box-shadow:none}
+.caller-stamp{position:absolute;top:calc(var(--u)*1.3);right:calc(var(--u)*1.4);background:#16a34a;color:#fff;font:900 calc(var(--u)*1.05)/1 var(--font);
+  padding:calc(var(--u)*.42) calc(var(--u)*.95);border-radius:999px}
+
+/* Testimony Polaroid Scrapbook Screen */
+#scr-testimony{top:0;bottom:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--u)*2) calc(var(--u)*3.2) calc(var(--u)*2)}
+.test-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 0%,rgba(46,196,182,.14),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(251,133,0,.18),transparent 55%),radial-gradient(ellipse at 50% 20%,#2e241b,#120e0b 75%)}
+.test-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.5);margin-bottom:calc(var(--u)*1.4)}
+.test-who{display:inline-flex;align-items:center;gap:calc(var(--u)*1);background:rgba(255,209,102,.16);border:calc(var(--u)*.22) solid rgba(255,209,102,.75);
+  border-radius:calc(var(--u)*1);padding:calc(var(--u)*.55) calc(var(--u)*1.4)}
+.test-who b{background:#ffd166;color:#1a1004;font:900 calc(var(--u)*1.15)/1 var(--impact);padding:calc(var(--u)*.32) calc(var(--u)*.7);border-radius:calc(var(--u)*.45)}
+.test-who span{font:900 clamp(17px,calc(var(--u)*1.75),36px)/1.2 var(--font);color:#fff7e0}
+.test-stage{position:relative;z-index:4;flex:1;min-height:0;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2.4);padding:calc(var(--u)*.6) calc(var(--u)*.8)}
+.polaroid{position:relative;background:#fffdf8;padding:calc(var(--u)*.9) calc(var(--u)*.9) calc(var(--u)*1.3);border-radius:calc(var(--u)*.7);
+  box-shadow:0 calc(var(--u)*1) calc(var(--u)*2.6) rgba(0,0,0,.65);max-width:100%;max-height:100%;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;animation:capIn .5s cubic-bezier(.2,1.35,.4,1) both}
+.polaroid.tilt-l{transform:rotate(-1.2deg)}
+.polaroid.tilt-r{transform:rotate(1.2deg)}
+.polaroid .pframe{position:relative;overflow:hidden;border-radius:calc(var(--u)*.35);background:#f3eee4;flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.polaroid img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.polaroid img.cover{object-fit:cover}
+.polaroid .pcap{flex:none;margin-top:calc(var(--u)*.6);text-align:center;color:#3d2e1e;font:800 calc(var(--u)*1.12)/1.2 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.test-duo .polaroid{flex:1 1 0;max-width:47%;height:94%}
+.test-trio{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:calc(var(--u)*1.8);width:100%;height:100%;align-items:stretch}
+.test-trio .polaroid{width:100%;height:100%}
+.test-trio-r{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*1.4);min-height:0;min-width:0;height:100%;overflow:hidden}
+.test-single .polaroid{width:min(74%,calc(var(--u)*76));height:95%}
+.test-foot{position:relative;z-index:4;margin-top:calc(var(--u)*1.2);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2);
+  background:rgba(20,16,12,.92);border:calc(var(--u)*.28) solid rgba(255,209,102,.7);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.1) calc(var(--u)*1.8)}
+.test-cap{flex:1;min-width:0}
+.test-cap .en{display:block;font:700 clamp(14px,calc(var(--u)*1.45),30px)/1.3 var(--font);color:#ffe49e;margin-bottom:calc(var(--u)*.25)}
+.test-cap .zh{display:block;font:800 clamp(17px,calc(var(--u)*1.85),38px)/1.38 var(--font);color:#fff}
+
+/* Solemn Bridge to One-Cut Cross */
+#scr-cross-bridge{top:0;bottom:0;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 42%,rgba(190,22,34,.28),#0a080b 70%)}
+.cb-wrap{position:relative;z-index:4;max-width:calc(var(--u)*82);text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.8);padding:calc(var(--u)*2)}
+.cb-cross{width:calc(var(--u)*9.5);height:calc(var(--u)*12);filter:drop-shadow(0 0 calc(var(--u)*2.5) rgba(230,0,18,.85));animation:cbFloat 3s ease-in-out infinite}
+@keyframes cbFloat{50%{transform:translateY(calc(var(--u)*-.7))}}
+.cb-kicker{background:var(--red);color:#fff;font:900 calc(var(--u)*1.2)/1 var(--impact);padding:calc(var(--u)*.55) calc(var(--u)*1.6);transform:skewX(-12deg);letter-spacing:.1em}
+.cb-title .en{display:block;font:800 clamp(18px,calc(var(--u)*2.1),44px)/1.3 var(--font);color:#ffd166;margin-bottom:calc(var(--u)*.5)}
+.cb-title .zh{display:block;font:900 clamp(24px,calc(var(--u)*3.1),64px)/1.35 var(--font);color:#fff}
+.cb-sub{max-width:calc(var(--u)*72);color:#d6d0cc;font:700 clamp(15px,calc(var(--u)*1.6),34px)/1.5 var(--font)}
+.cb-sub .en{display:block;color:#ffe699;margin-bottom:calc(var(--u)*.3)}
+.cb-go{margin-top:calc(var(--u)*.8);font:900 calc(var(--u)*1.8)/1 var(--font);background:linear-gradient(135deg,#e60012,#f59e0b);color:#fff;
+  padding:calc(var(--u)*1.25) calc(var(--u)*2.8);border-radius:calc(var(--u)*1.1);border:calc(var(--u)*.3) solid #fff;
+  box-shadow:0 0 calc(var(--u)*3.2) rgba(245,158,11,.65);transition:transform .15s}
+.cb-go:hover{transform:scale(1.06)}
+
+/* Redesigned 100% Offline One-Cut Cross (16:9 zero-scroll) */
+#scr-cross{top:0;bottom:0;overflow:hidden;display:flex;flex-direction:column;padding:calc(var(--u)*1.4) calc(var(--u)*2.4) calc(var(--u)*1.6);
+  background:radial-gradient(ellipse at 50% 15%,rgba(245,158,11,.2),#0f121a 68%);transition:background .8s ease}
+#scr-cross.th-death{background:radial-gradient(ellipse at 50% 15%,rgba(225,29,72,.24),#0e0c12 68%)}
+#scr-cross.th-hell{background:radial-gradient(ellipse at 50% 15%,rgba(234,88,12,.28),#140a08 68%)}
+#scr-cross.th-eternal{background:radial-gradient(ellipse at 50% 25%,rgba(251,191,36,.36),#1a1408 72%)}
+.oc-top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.2);flex:none;margin-bottom:calc(var(--u)*1.1)}
+.oc-brand{display:flex;align-items:center;gap:calc(var(--u)*.9)}
+.oc-brand i{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:calc(var(--u)*.8);background:linear-gradient(135deg,#e60012,#f59e0b);display:grid;place-items:center;font-style:normal;font-size:calc(var(--u)*1.8)}
+.oc-brand b{font:900 calc(var(--u)*1.65)/1.1 var(--font);color:#fff}
+.oc-brand small{display:block;font:700 calc(var(--u)*.95)/1.1 var(--font);color:#ffd166}
+.oc-tabs{display:flex;gap:calc(var(--u)*.55);background:rgba(255,255,255,.08);padding:calc(var(--u)*.35);border-radius:calc(var(--u)*.9);border:1px solid rgba(255,255,255,.16)}
+.oc-tab{padding:calc(var(--u)*.6) calc(var(--u)*1.3);border-radius:calc(var(--u)*.65);font:800 calc(var(--u)*1.15)/1 var(--font);color:#d4d8e2;transition:background .15s,color .15s;white-space:nowrap}
+.oc-tab.active{background:linear-gradient(135deg,#ffd166,#fb8500);color:#140c04}
+.oc-main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.oc-pane{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.8)}
+.oc-pane.story-grid{grid-template-columns:56fr 44fr}
+.oc-story-photo{position:relative;flex:1;min-height:0;border-radius:calc(var(--u)*1.1);overflow:hidden;border:2px solid rgba(255,209,102,.55);background:#0c0f17;box-shadow:0 0 calc(var(--u)*2.4) rgba(251,191,36,.18)}
+.oc-story-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .4s ease}
+.oc-story-badge{position:absolute;left:calc(var(--u)*1.2);top:calc(var(--u)*1.1);background:rgba(15,18,26,.85);border:1.5px solid #ffd166;color:#ffe49e;border-radius:999px;padding:calc(var(--u)*.42) calc(var(--u)*1.1);font:900 calc(var(--u)*1.05)/1 var(--font)}
+.oc-story-kicker{display:inline-flex;align-items:center;align-self:flex-start;gap:.45em;background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.6);color:#ffd166;border-radius:999px;padding:calc(var(--u)*.45) calc(var(--u)*1.2);font:900 calc(var(--u)*1.1)/1 var(--font);margin-bottom:calc(var(--u)*1.4)}
+.oc-story-title{font:900 clamp(20px,calc(var(--u)*2.2),44px)/1.3 var(--font);color:#ffe49e;margin-bottom:calc(var(--u)*1.2)}
+.oc-story-body{font:700 clamp(17px,calc(var(--u)*1.75),36px)/1.65 var(--font);color:#f8fafc;margin-top:calc(var(--u)*.6)}
+.oc-story-body strong{color:#ffd166;font-weight:900;text-decoration:underline;text-decoration-color:rgba(230,0,18,.85);text-underline-offset:4px}
+.oc-story-dots{display:flex;align-items:center;gap:calc(var(--u)*.6)}
+.oc-story-dot{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#e2e8f0;font:900 calc(var(--u)*1.05)/1 var(--impact);transition:all .18s}
+.oc-story-dot.active{background:linear-gradient(135deg,#ffd166,#fb8500);color:#140c04;border-color:#fff;transform:scale(1.1)}
+.oc-pane.fold-grid{grid-template-columns:58fr 42fr}
+.oc-card{background:rgba(20,24,34,.86);border:calc(var(--u)*.22) solid rgba(255,255,255,.16);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.3) calc(var(--u)*1.6);display:flex;flex-direction:column;min-height:0}
+.oc-canvas-wrap{position:relative;flex:1;min-height:0;border-radius:calc(var(--u)*1);background:linear-gradient(180deg,#f8fafc,#e0f2fe);border:2px solid rgba(255,255,255,.25);overflow:hidden}
+#ocFoldCanvas{width:100%;height:100%;display:block}
+.oc-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1);margin-top:calc(var(--u)*.9)}
+.oc-btn{padding:calc(var(--u)*.65) calc(var(--u)*1.25);border-radius:calc(var(--u)*.7);background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);
+  font:800 calc(var(--u)*1.1)/1 var(--font);transition:background .15s,transform .15s;white-space:nowrap}
+.oc-btn:hover:not([disabled]){background:rgba(255,209,102,.95);color:#140c04;transform:translateY(-1px)}
+.oc-btn.pri{background:linear-gradient(135deg,#ffd166,#fb8500);color:#140c04;border-color:#fff}
+.oc-btn.red{background:linear-gradient(135deg,#e60012,#f59e0b);color:#fff;border-color:#fff}
+.oc-btn.active{background:#ffd166;color:#140c04;border-color:#fff}
+.oc-btn[disabled]{opacity:.35;cursor:default}
+.oc-step-list{display:flex;flex-direction:column;gap:calc(var(--u)*.65);margin-top:calc(var(--u)*.8)}
+.oc-step-item{text-align:left;padding:calc(var(--u)*.75) calc(var(--u)*1.1);border-radius:calc(var(--u)*.8);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:#e2e8f0;font:800 calc(var(--u)*1.15)/1.25 var(--font);display:flex;justify-content:space-between;transition:background .15s}
+.oc-step-item.active{background:rgba(255,209,102,.2);border-color:#ffd166;color:#ffe699}
+.oc-tip{margin-top:auto;padding:calc(var(--u)*1) calc(var(--u)*1.2);border-radius:calc(var(--u)*.9);background:rgba(255,209,102,.1);border-left:calc(var(--u)*.45) solid #ffd166;
+  color:#f8f5ec;font:700 calc(var(--u)*1.15)/1.45 var(--font)}
+.oc-cut-bar{position:absolute;left:calc(var(--u)*1.2);right:calc(var(--u)*1.2);bottom:calc(var(--u)*1);background:rgba(15,18,26,.92);border:2px solid #ffd166;
+  border-radius:calc(var(--u)*1);padding:calc(var(--u)*.75) calc(var(--u)*1.2);display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.oc-cut-bar input[type=range],.oc-scrub input[type=range]{flex:1;accent-color:#f59e0b;cursor:pointer}
+.oc-scrub{display:flex;align-items:center;gap:calc(var(--u)*1);margin-top:calc(var(--u)*.8);font:700 calc(var(--u)*1.05)/1 var(--font);color:#cbd5e1}
+
+/* Morph pane */
+.oc-pane.morph-wrap{grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--u)*.9)}
+.oc-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:calc(var(--u)*.7)}
+.oc-bar-g{display:flex;align-items:center;gap:calc(var(--u)*.6);flex-wrap:wrap}
+.oc-svg-stage{position:relative;border-radius:calc(var(--u)*1.2);background:linear-gradient(180deg,#fffdf8,#f0f7ff);border:2px solid rgba(255,209,102,.5);overflow:hidden;min-height:0}
+#ocMorphSvg{width:100%;height:100%;display:block}
+.oc-piece{transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .6s ease,filter .5s ease;transform-box:fill-box;transform-origin:center}
+.oc-piece.glow{filter:drop-shadow(0 0 18px rgba(251,191,36,.95)) drop-shadow(0 0 6px rgba(239,68,68,.95))}
+.oc-cap{background:rgba(15,18,26,.9);border:calc(var(--u)*.22) solid rgba(255,209,102,.65);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.85) calc(var(--u)*1.5);
+  display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.4)}
+.oc-cap b{font:900 clamp(16px,calc(var(--u)*1.65),34px)/1.35 var(--font);color:#fff}
+.oc-cap small{display:block;font:700 calc(var(--u)*1.15)/1.3 var(--font);color:#ffe49e}
+#ocConfetti{position:fixed;inset:0;z-index:65;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -648,7 +897,174 @@ body.bi .dk-q .main{font-size:calc(var(--u)*4.3);line-height:1.2}
     <div class="stamp-wrap"><div class="stamp" id="stamp"></div></div>
     <div class="end-info" id="endInfo"></div>
     <button class="restart-mini" id="restartEnd">↺ 重新開始</button>
+    <button class="end-reality-btn" id="endRealityBtn"><span>📱 回到現實：打電話求助 ▶</span></button>
     <button class="dark-btn" id="darkBtn"><span>🕯️ 進入見證暗場模式</span></button>
+  </section>
+
+  
+  <!-- RETURN TO REALITY -->
+  <section id="scr-return" class="screen hidden">
+    <div class="ret-bg" id="retBg"></div>
+    <div class="ret-vig"></div>
+    <div class="ret-card" id="retCard"></div>
+  </section>
+
+  <!-- MYSTERY PHONE CALL CHOICE -->
+  <section id="scr-call" class="screen hidden">
+    <div class="call-bg" id="callBg"></div>
+    <div class="call-glow"></div>
+    <div class="entry-bokeh"></div>
+    <div class="call-top">
+      <div class="pro-cue"><span class="pstep">CALL</span><span class="pcue-txt" id="callTopLbl">求助電話</span></div>
+      <div class="pro-tools">
+        <button class="pro-btn" id="callMuteBtn" title="M：靜音"><span id="callMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="callSkipCrossBtn" title="直接進入《一刀剪出十字架》"><span>✂️ 一刀剪出十字架</span></button>
+        <button class="pro-btn" id="callExitBtn" title="ESC：主頁"><span>🏠</span></button>
+      </div>
+    </div>
+    <div class="call-head" id="callHead"></div>
+    <div class="call-grid" id="callGrid"></div>
+  </section>
+
+  <!-- LIVE VOLUNTEER TESTIMONY SLIDES -->
+  <section id="scr-testimony" class="screen hidden">
+    <div class="test-bg"></div>
+    <div class="entry-bokeh"></div>
+    <div class="test-top">
+      <div class="test-who" id="testWho"></div>
+      <div class="pro-tools">
+        <button class="pro-btn" id="testBackBtn" title="Z：上一頁"><span>↶ 上一頁</span></button>
+        <button class="pro-btn" id="testMuteBtn" title="M：靜音"><span id="testMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="testExitBtn" title="ESC：主頁"><span>🏠</span></button>
+      </div>
+    </div>
+    <div class="test-stage" id="testStage"></div>
+    <div class="test-foot">
+      <div class="test-cap" id="testCap"></div>
+      <button class="pro-next" id="testNextBtn">下一頁 ▶<small>SPACE / ENTER</small></button>
+    </div>
+  </section>
+
+  <!-- SOLEMN BRIDGE TO ONE-CUT CROSS -->
+  <section id="scr-cross-bridge" class="screen hidden">
+    <div class="cb-wrap" id="cbWrap"></div>
+  </section>
+
+  <!-- REDESIGNED 100% OFFLINE ONE-CUT CROSS -->
+  <section id="scr-cross" class="screen hidden">
+    <div class="oc-top">
+      <div class="oc-brand"><i>✝️</i><div><b id="ocBrandTitle">一刀剪出十字架</b><small id="ocBrandSub">故事背景 · 摺剪示範 · 神奇拼字</small></div></div>
+      <div class="oc-tabs">
+        <button class="oc-tab active" data-octab="story">📖 1. 故事背景</button>
+        <button class="oc-tab" data-octab="fold">✂️ 2. 摺剪示範</button>
+        <button class="oc-tab" data-octab="morph">✨ 3. 神奇拼字</button>
+      </div>
+      <div class="pro-tools">
+        <button class="pro-btn" id="ocMuteBtn" title="M：靜音"><span id="ocMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="ocRestartBtn" title="返回主頁"><span>🏠 主頁</span></button>
+      </div>
+    </div>
+    <div class="oc-main">
+      <!-- TAB 1: STORY BACKGROUND -->
+      <div id="ocPaneStory" class="oc-pane story-grid">
+        <div class="oc-card">
+          <div class="oc-story-photo">
+            <img id="ocStoryPhoto" src="" alt="">
+            <div class="oc-story-badge" id="ocStoryBadge">故事 1 / 3</div>
+          </div>
+        </div>
+        <div class="oc-card">
+          <div class="oc-story-kicker" id="ocStoryKicker">📖 獄中的挑戰</div>
+          <div class="oc-story-title" id="ocStoryTitle">一刀的賭約</div>
+          <div class="oc-story-body" id="ocStoryBody"></div>
+          <div class="oc-ctrl-row">
+            <div class="oc-story-dots" id="ocStoryDots">
+              <button class="oc-story-dot active" data-ocs="0">1</button>
+              <button class="oc-story-dot" data-ocs="1">2</button>
+              <button class="oc-story-dot" data-ocs="2">3</button>
+            </div>
+            <div class="oc-bar-g">
+              <button class="oc-btn" id="ocStoryPrev">◀ 上一頁</button>
+              <button class="oc-btn pri" id="ocStoryNext">下一頁 ▶</button>
+              <button class="oc-btn red hidden" id="ocStartFoldBtn">✂️ 開始摺剪示範 ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 2.5D FOLD & CUT -->
+      <div id="ocPaneFold" class="oc-pane fold-grid hidden">
+        <div class="oc-card">
+          <div class="oc-bar" style="margin-bottom:calc(var(--u)*.7)">
+            <b id="ocFoldTitle" style="font:900 calc(var(--u)*1.45)/1.2 var(--font);color:#ffe49e">步驟 1 / 5：左上角向右下方摺</b>
+            <div class="oc-bar-g">
+              <button class="oc-btn pri" id="ocAutoFoldBtn">▶ 自動示範</button>
+              <button class="oc-btn" id="ocResetFoldBtn">↺ 重設</button>
+            </div>
+          </div>
+          <div class="oc-canvas-wrap">
+            <canvas id="ocFoldCanvas"></canvas>
+            <div id="ocFoldHint" class="oc-fold-hint hidden">⌨️ 按 SPACE / ENTER 開始第 1 步</div>
+            <div id="ocCutBar" class="oc-cut-bar hidden">
+              <span style="font-size:calc(var(--u)*1.5)">✂️</span>
+              <input id="ocCutSlider" type="range" min="0" max="100" value="0">
+              <button class="oc-btn red" id="ocQuickCutBtn">一刀剪下！</button>
+            </div>
+            <div id="ocUnfoldBar" class="oc-cut-bar hidden">
+              <span id="ocUnfoldMsg" style="flex:1;font:800 calc(var(--u)*1.15)/1.2 var(--font);color:#7ef5e8">成功剪開！點擊展開見證奇蹟</span>
+              <button class="oc-btn pri" id="ocUnfoldBtn">✨ 展開紙片</button>
+              <button class="oc-btn red hidden" id="ocGoMorphBtn">神奇拼字 ▶</button>
+            </div>
+          </div>
+          <div id="ocScrubRow" class="oc-scrub">
+            <span>拖曳檢視摺法</span><input id="ocFoldScrub" type="range" min="0" max="100" value="0"><span id="ocFoldPct">0%</span>
+          </div>
+          <div class="oc-ctrl-row">
+            <button class="oc-btn" id="ocFoldPrev">◀ 上一步</button>
+            <button class="oc-btn pri" id="ocFoldNext">下一步 ▶</button>
+          </div>
+        </div>
+        <div class="oc-card">
+          <b style="font:900 calc(var(--u)*1.25)/1.2 var(--font);color:#ffd166">摺剪步驟總覽（點擊跳轉）</b>
+          <div id="ocStepList" class="oc-step-list"></div>
+          <div id="ocFoldTip" class="oc-tip"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: KINETIC MORPHING -->
+      <div id="ocPaneMorph" class="oc-pane morph-wrap hidden">
+        <div class="oc-bar">
+          <div class="oc-bar-g">
+            <button class="oc-btn active" data-ocm="unfold">1️⃣ 9 塊原圖</button>
+            <button class="oc-btn" data-ocm="death">2️⃣ 沒有十字架 → 死亡</button>
+            <button class="oc-btn" data-ocm="hell">3️⃣ 沒有十字架 → HELL</button>
+            <button class="oc-btn" data-ocm="eternal">4️⃣ 放回十字架 → 永生 ✨</button>
+          </div>
+          <button class="oc-btn red" id="ocAutoMorphBtn">▶ 一鍵故事演繹</button>
+        </div>
+        <div class="oc-svg-stage">
+          <svg id="ocMorphSvg" viewBox="-340 -195 680 390">
+            <defs>
+              <radialGradient id="ocHaloGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity=".55"/><stop offset="65%" stop-color="#f59e0b" stop-opacity=".18"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="ocShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity=".22"/></filter>
+            </defs>
+            <circle id="ocHalo" cx="90" cy="0" r="195" fill="url(#ocHaloGrad)" opacity="0" style="transition:opacity 1s ease"/>
+            <g id="ocDock" opacity="0" style="transition:opacity .6s ease">
+              <rect x="-325" y="-145" width="96" height="260" rx="14" fill="rgba(148,163,184,.12)" stroke="rgba(148,163,184,.5)" stroke-dasharray="6 5"/>
+              <text x="-277" y="-120" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">擱置一旁</text>
+              <text x="-277" y="102" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="700">沒有十字架</text>
+            </g>
+            <g id="ocMorphPieces" filter="url(#ocShadow)"></g>
+          </svg>
+        </div>
+        <div class="oc-cap">
+          <div><b id="ocMorphHead">一刀展開：正中央出現紅色十字架！</b><small id="ocMorphCap">把剪開的紙片全部展開，正中央是一個完整的紅色十字架，周圍共有 8 塊碎紙。</small></div>
+          <button class="oc-btn" id="ocMorphBackFoldBtn">◀ 回摺剪示範</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div id="vortexLayer">
@@ -665,7 +1081,11 @@ body.bi .dk-q .main{font-size:calc(var(--u)*4.3);line-height:1.2}
   <div class="dk dk-q" id="dkQ"></div>
   <div class="dk dk-sub" id="dkSub"></div>
   <button class="dk-restart" id="dkRestart">重新開始</button>
+  <button class="dk-next" id="dkNextBtn">📱 回到現實：打電話求助 ▶</button>
 </div>
+<canvas id="ocConfetti"></canvas>
+<div id="wakeFlash"></div>
+<div id="slashWipe"></div>
 <div id="toast"></div>
 
 <script>
@@ -687,7 +1107,8 @@ const imgUrl = p => IMAGES[imgKey(p)] ? `url("${IMAGES[imgKey(p)]}")` : "none";
 const SAVE_KEY = "if_no_jesus_save_v1";
 const S = {
   ver: "local_zh", screen: "title", round: 0, phase: "choose", choice: null,
-  prologueSlide: 0, dropBusy: false, dropTimers: [], vortexRaf: null,
+  prologueSlide: 0, dropBusy: false, dropMode: null, dropTimers: [], vortexRaf: null,
+  called: { billy: false, thomas: false }, curCaller: null, testSlide: 0,
   stats: Object.assign({}, META.startingStats), history: [], muted: false,
   timer: { left: META.timerDefaultSeconds || 15, state: "idle", id: null },
   busy: false, peeking: false, peekId: null, saved: null
@@ -832,6 +1253,50 @@ const AU = {
     this.noise(boom, 0.28, 0.35, "highpass", 3600);
     [130.81, 196.0, 233.08, 293.66, 392.0].forEach(fr => this.tone(fr, "sawtooth", boom + 0.03, 1.9, 0.08, null, 0.02));
   },
+  wakeUp(){ if (!this.ok()) return; // warm sunrise wake-up shimmer
+    [261.63, 329.63, 392.0, 523.25, 659.25].forEach((f, i) => this.tone(f, "sine", i * 0.08, 1.35, 0.14, null, 0.08));
+  },
+  reverseVortex(){ if (!this.ok()) return; // rewind-whoosh eject -> warm Christmas sunrise chime
+    this.stopHum();
+    const c = this.ctx, now = c.currentTime;
+    const src = c.createBufferSource(); src.buffer = this.noiseBuf; src.loop = true;
+    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 2.6;
+    bp.frequency.setValueAtTime(160, now);
+    bp.frequency.exponentialRampToValueAtTime(2200, now + 0.72);
+    bp.frequency.exponentialRampToValueAtTime(420, now + 1.42);
+    const vg = c.createGain();
+    vg.gain.setValueAtTime(0.0001, now);
+    vg.gain.exponentialRampToValueAtTime(0.45, now + 0.5);
+    vg.gain.exponentialRampToValueAtTime(0.62, now + 1.25);
+    vg.gain.exponentialRampToValueAtTime(0.0001, now + 1.52);
+    src.connect(bp); bp.connect(vg); vg.connect(this.master);
+    src.start(now); src.stop(now + 1.56);
+    this.tone(110, "triangle", 0.05, 1.35, 0.22, 660, 0.18);
+    this.tone(165, "sine", 0.12, 1.28, 0.2, 880, 0.2);
+    [0.18, 0.42, 0.68, 0.94, 1.18].forEach((t0, i) => {
+      this.tone(330 + i * 160, "sine", t0, 0.25, 0.09, 520 + i * 210);
+    });
+    const boom = 1.42;
+    this.tone(196, "sine", boom, 0.95, 0.48, 98, 0.01);
+    [261.63, 329.63, 392.0, 493.88, 587.33, 783.99].forEach((f, i) => {
+      this.tone(f, "triangle", boom + i * 0.06, 1.4, 0.12, null, 0.03);
+    });
+  },
+  phoneRing(){ if (!this.ok()) return; // classic double smartphone ring + pickup click
+    [0, 0.28].forEach(t0 => {
+      this.tone(440, "sine", t0, 0.22, 0.16);
+      this.tone(480, "sine", t0, 0.22, 0.14);
+    });
+    this.tone(920, "triangle", 0.65, 0.08, 0.2, 1320, 0.005);
+  },
+  slashCross(){ if (!this.ok()) return; // crisp anime scissor slash + golden shimmer
+    this.noise(0, 0.22, 0.32, "highpass", 4200);
+    this.tone(1400, "sawtooth", 0, 0.18, 0.18, 320);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, "triangle", 0.18 + i * 0.07, 0.9, 0.14));
+  },
+  foldPaper(){ if (!this.ok()) return; this.noise(0, 0.16, 0.12, "bandpass", 1000, 1.5); this.tone(320, "sine", 0, 0.1, 0.08); },
+  snipPaper(){ if (!this.ok()) return; this.noise(0, 0.12, 0.2, "bandpass", 3400, 2); this.tone(1250, "sawtooth", 0, 0.06, 0.08); },
+  somber(){ if (!this.ok()) return; [220, 261.6, 311.1].forEach((f, i) => this.tone(f, "sine", i * 0.08, 0.85, 0.12)); },
   tone(f, type, t0, dur, vol, f2, attack){
     const c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
     o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
@@ -881,7 +1346,7 @@ function impact(text, cls){ const el = $("#impact"); el.className = ""; el.inner
 function show(id){
   $("#toast").classList.remove("show");
   document.body.classList.toggle("cozy", id === "#scr-title");
-  ["#scr-title","#scr-prologue","#scr-landing","#scr-intro","#scr-game","#scr-ending"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  ["#scr-title","#scr-prologue","#scr-landing","#scr-intro","#scr-game","#scr-ending","#scr-return","#scr-call","#scr-testimony","#scr-cross-bridge","#scr-cross"].forEach(s => $(s).classList.toggle("hidden", s !== id));
   $("#topbar").classList.toggle("hidden", !(id === "#scr-game" || id === "#scr-ending"));
 }
 function setBg(path){ $("#bgImg").style.backgroundImage = imgUrl(path); }
@@ -940,9 +1405,9 @@ function initLights(){
 function cancelDrop(){
   S.dropTimers.forEach(id => clearTimeout(id)); S.dropTimers = [];
   if (S.vortexRaf){ cancelAnimationFrame(S.vortexRaf); S.vortexRaf = null; }
-  S.dropBusy = false;
+  S.dropBusy = false; S.dropMode = null;
   $("#portalFx").classList.remove("go"); $("#stage").classList.remove("shake-hard");
-  $("#vortexLayer").classList.remove("on");
+  const layer = $("#vortexLayer"); layer.classList.remove("on"); layer.style.opacity = "";
 }
 function renderLanding(){
   const v = V();
@@ -1101,6 +1566,11 @@ function renderAll(anim){
   else if (S.screen === "intro"){ show("#scr-intro"); renderIntro(); }
   else if (S.screen === "game"){ show("#scr-game"); renderRound(anim); }
   else if (S.screen === "ending"){ show("#scr-ending"); renderEnding(anim); }
+  else if (S.screen === "return"){ show("#scr-return"); renderReturn(); }
+  else if (S.screen === "call"){ show("#scr-call"); renderCall(); }
+  else if (S.screen === "testimony"){ show("#scr-testimony"); renderTestimony(); }
+  else if (S.screen === "cross_bridge"){ show("#scr-cross-bridge"); renderCrossBridge(); }
+  else if (S.screen === "cross"){ show("#scr-cross"); OC.open(); }
   if (document.body.classList.contains("dark")) renderDark();
 }
 
@@ -1183,7 +1653,7 @@ function drawBoySilhouette(ctx, x, y, sc, rot, stretch, alpha){
   ctx.restore();
 }
 async function triggerVortexLanding(){
-  cancelDrop(); S.dropBusy = true;
+  cancelDrop(); S.dropBusy = true; S.dropMode = "forward";
   AU.vortexSuction();
   const layer = $("#vortexLayer"), cvs = $("#vortexCanvas");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1336,7 +1806,7 @@ async function triggerVortexLanding(){
     if (t < 1){
       S.vortexRaf = requestAnimationFrame(frame);
     } else {
-      S.vortexRaf = null; S.dropBusy = false;
+      S.vortexRaf = null; S.dropBusy = false; S.dropMode = null;
       layer.classList.remove("on"); layer.style.opacity = "";
       if (!landedSwitched){ S.screen = "landing"; show("#scr-landing"); renderLanding(); }
     }
@@ -1365,13 +1835,16 @@ function chooseLangStart(ver){
   startPrologue();
 }
 function skipPrologue(){
+  if (S.dropBusy && S.dropMode === "reverse"){
+    cancelDrop(); S.screen = "return"; show("#scr-return"); renderReturn(); return;
+  }
   if (S.screen !== "prologue" && S.screen !== "title" && S.screen !== "landing") return;
   cancelDrop(); AU.stopHum(); startGame();
 }
 function startIntro(){ AU.confirm(); clearSaved(); S.screen = "intro"; resetGame(); renderAll(); }
 function startGame(){ AU.confirm(); AU.stopHum(); cancelDrop(); clearSaved(); S.round = 0; enterRoundWithReveal(); }
 function exitToTitle(){
-  if (S.screen !== "game" && S.screen !== "ending" && S.screen !== "prologue" && S.screen !== "landing") return;
+  if (S.screen === "title") return;
   cancelPeek(); cancelDrop(); AU.stopHum(); timerPause();
   if (S.screen === "game" || S.screen === "ending") saveSession();
   S.screen = "title"; renderAll(); AU.confirm();
@@ -1435,6 +1908,10 @@ function next(){
   if (S.screen === "prologue") return prologueNext();
   if (S.screen === "landing") return startGame();
   if (S.screen === "intro") return startGame();
+  if (S.screen === "return") return openCallScreen();
+  if (S.screen === "testimony") return testimonyNext();
+  if (S.screen === "cross_bridge") return launchOneCutCross();
+  if (S.screen === "cross") return OC.stepNav(1);
   if (S.screen !== "game" || S.phase !== "result") return;
   clearFloaters(); timerReset();
   if (S.round < 6){ S.round++; AU.confirm(); enterRoundWithReveal(); }
@@ -1444,6 +1921,9 @@ function undo(){
   if (document.body.classList.contains("dark") || S.peeking || S.dropBusy) return;
   if (S.screen === "prologue") return prologuePrev();
   if (S.screen === "landing") return landingBack();
+  if (S.screen === "testimony") return testimonyPrev();
+  if (S.screen === "cross_bridge") return openCallScreen();
+  if (S.screen === "cross") return OC.stepNav(-1);
   if (S.screen !== "game" && S.screen !== "ending") return;
   const h = S.history.pop();
   if (!h){ toast(isBi() ? "Nothing to undo ・ 沒有可撤銷的步驟" : "沒有可撤銷的步驟"); return; }
@@ -1458,7 +1938,7 @@ function switchVersion(v){
   AU.confirm(); renderAll(false);
   toast(isBi() ? "版本二：Zero Second Chances（中英雙語）" : "版本一：平行香港版（繁中）");
 }
-function toggleMute(){ S.muted = !S.muted; AU.setMute(S.muted); const ic = S.muted ? "🔇" : "🔊"; $("#muteLbl").textContent = ic; $("#proMuteLbl").textContent = ic; $("#entryMuteLbl").textContent = ic; $("#landMuteLbl").textContent = ic; toast(S.muted ? "🔇 靜音 MUTED" : "🔊 聲音開啟 SOUND ON"); }
+function toggleMute(){ S.muted = !S.muted; AU.setMute(S.muted); const ic = S.muted ? "🔇" : "🔊"; $("#muteLbl").textContent = ic; $("#proMuteLbl").textContent = ic; $("#entryMuteLbl").textContent = ic; ["#landMuteLbl","#callMuteLbl","#testMuteLbl","#ocMuteLbl"].forEach(q => { const el = $(q); if (el) el.textContent = ic; }); toast(S.muted ? "🔇 靜音 MUTED" : "🔊 聲音開啟 SOUND ON"); }
 function toggleFS(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
 
 /* ================= TIMER ================= */
@@ -1512,13 +1992,16 @@ document.addEventListener("keydown", e => {
   if ((k === "r" || k === "R") && S.screen === "title" && S.saved){ resumeGame(); return; }
   if (k === "1" || k === "2"){
     if (S.screen === "title") chooseLangStart(k === "1" ? "local_zh" : "bilingual_inclusive");
+    else if (S.screen === "call") callVolunteer(k === "1" ? "billy" : "thomas");
+    else if (S.screen === "cross") OC.key(k);
     else choose(k === "1" ? "A" : "B");
     return;
   }
   if (k === "z" || k === "Z" || k === "ArrowLeft"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); undo(); return; }
-  if ((k === "s" || k === "S") && (S.screen === "prologue" || S.screen === "title" || S.screen === "landing")){ skipPrologue(); return; }
+  if ((k === "s" || k === "S") && (S.screen === "prologue" || S.screen === "title" || S.screen === "landing" || (S.dropBusy && S.dropMode === "reverse"))){ skipPrologue(); return; }
   if (k === "t" || k === "T"){ timerToggle(); return; }
   if (k === "v" || k === "V"){ switchVersion(); return; }
+  if (S.screen === "cross"){ OC.key(k); return; }
 });
 const blurThen = fn => e => { e.currentTarget.blur(); fn(e); };
 $$(".lang-btn").forEach(b => b.onclick = blurThen(() => chooseLangStart(b.dataset.ver)));
@@ -1550,7 +2033,637 @@ $("#restartEnd").onclick = blurThen(restart);
 $("#dkRestart").onclick = blurThen(restart);
 
 /* test hook for automated QA */
-window.__game = { S, choose, next, undo, enterDark, restart, switchVersion, timerToggle, evalEnding, exitToTitle, resumeGame, startPrologue, prologueNext, prologuePrev, skipPrologue };
+
+/* ================= ACT 2 & 3: RETURN TO REALITY, MYSTERY CALLS, TESTIMONIES, ONE-CUT CROSS ================= */
+const TESTIMONIES = {
+  billy: {
+    nameZh: "文仔 Billy", nameEn: "Billy",
+    mysteryZh: "神秘朋友 A", mysteryEn: "Mystery Friend A",
+    clueZh: "教會裡的開心果，每星期都和一班人報佳音、聚餐歡笑——有教會陪伴的人生，到底是怎樣的？",
+    clueEn: "Always surrounded by laughter, Christmas caroling & fellowship—what is life WITH a church really like?",
+    slides: [
+      {
+        layout: "duo",
+        tagZh: "有教會的生活", tagEn: "Life with a Church",
+        photos: [
+          { key: "billy_1", capZh: "聖誕夜一起外出報佳音", capEn: "Christmas caroling together" },
+          { key: "billy_2", capZh: "教會團契聚餐與歡笑", capEn: "Church fellowship & meals" }
+        ],
+        capZh: "有主耶穌與教會弟兄姊妹同行，生命不再孤單，充滿真實的喜樂與陪伴。",
+        capEn: "Walking with Jesus and a loving church community brings real joy and belonging."
+      }
+    ]
+  },
+  thomas: {
+    nameZh: "徐仔 Thomas", nameEn: "Thomas",
+    mysteryZh: "神秘朋友 B", mysteryEn: "Mystery Friend B",
+    clueZh: "小時候看起來細粒又斯文，心裡卻充滿仇恨、喜歡報仇……究竟是什麼徹底改變了他？",
+    clueEn: "Looked small and harmless as a kid, yet lived full of anger and revenge… What completely changed him?",
+    slides: [
+      {
+        layout: "trio",
+        tagZh: "認識耶穌之前（1/3）", tagEn: "Before Knowing Jesus (1/3)",
+        photos: [
+          { key: "thomas_1", capZh: "看起來很細粒、很可愛…", capEn: "Looked small & harmless…" },
+          { key: "thomas_01", cover: true },
+          { key: "thomas_02", cover: true }
+        ],
+        capZh: "小時候外表細粒看似容易被欺負，其實心裡充滿仇恨，常叫人杯葛報仇，連自己都麻木了。",
+        capEn: "Though tiny on the outside, my heart was full of hatred—boycotting and taking revenge on classmates."
+      },
+      {
+        layout: "single",
+        tagZh: "轉捩點：悔改信主與教會榜樣（2/3）", tagEn: "Turning Point: Repentance & Church Role Models (2/3)",
+        photos: [
+          { key: "thomas_3", capZh: "教會裡一群好榜樣，陪伴我生命改變", capEn: "Brothers & sisters in church who shaped my character" }
+        ],
+        capZh: "在教會認識主耶穌，明白犯罪的後果是地獄而決定悔改。中一班天天被訓導，我卻不再參與欺凌，反而在公開試前耐心幫同學溫習。",
+        capEn: "Hearing about Jesus and the consequence of hell led me to repent. Instead of joining bullying in S1, I learned to care for others and patiently tutor classmates."
+      },
+      {
+        layout: "single",
+        tagZh: "今日的改變：把快樂帶給學生（3/3）", tagEn: "Today: Sharing Joy & Love with Students (3/3)",
+        photos: [
+          { key: "thomas_4_blurred", capZh: "走進小學陪伴學生玩耍（已為學生模糊私隱）", capEn: "Serving & playing with students (faces blurred for privacy)" }
+        ],
+        capZh: "一個從前充滿仇恨的人，如今因為主耶穌的愛，能走進學校陪伴學生，希望把真實的快樂帶給大家。",
+        capEn: "Once full of hatred, Jesus' love changed me—today I get to serve students and share real joy with them."
+      }
+    ]
+  }
+};
+
+async function enterReturnToReality(){
+  if (document.body.classList.contains("dark")){
+    $("#stage").style.transition = "none"; $("#dark").style.transition = "none";
+    document.body.classList.remove("dark"); void document.body.offsetWidth;
+    setTimeout(() => { $("#stage").style.transition = ""; $("#dark").style.transition = ""; }, 50);
+  }
+  cancelDrop();
+  S.called = { billy: false, thomas: false }; S.curCaller = null; S.testSlide = 0;
+  S.dropBusy = true; S.dropMode = "reverse";
+  AU.reverseVortex();
+  const layer = $("#vortexLayer"), cvs = $("#vortexCanvas");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
+  cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+  const ctx = cvs.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  layer.style.opacity = ""; layer.classList.add("on");
+  const imRoom = await loadImg("prologue_room");
+  const maxR = Math.hypot(W, H) * 0.65;
+  const shards = Array.from({ length: 165 }, (_, i) => ({
+    ang: Math.random() * Math.PI * 2,
+    r: 18 + Math.random() * 75,
+    spd: 2.2 + Math.random() * 4.2,
+    push: 0.55 + Math.random() * 0.95,
+    sz: 2.4 + Math.random() * 5.8,
+    kind: i < 42 ? "shard" : "streak",
+    darkCol: i % 2 === 0 ? "#b91c1c" : "#4c1d95"
+  }));
+  const boyTrail = [];
+  const DUR = 2200, TURN = 1420, t0 = performance.now();
+  let switched = false;
+  function frame(now){
+    if (!S.dropBusy || S.dropMode !== "reverse") return;
+    const elapsed = now - t0, t = Math.min(1, elapsed / DUR);
+    ctx.save(); ctx.clearRect(0, 0, W, H);
+    if (elapsed < TURN){
+      const p = elapsed / TURN, easeOut = 1 - Math.pow(1 - p, 3);
+      ctx.fillStyle = "#040408"; ctx.fillRect(-30, -30, W + 60, H + 60);
+      if (imRoom){
+        const rScale = 0.28 + 0.80 * easeOut;
+        const rRot = -1.35 * Math.pow(1 - p, 2);
+        drawCoverImg(ctx, imRoom, W, H, rScale, rRot, Math.min(1, p * 1.15));
+      }
+      if (p < 0.48){
+        const stA = (1 - p / 0.48) * 0.55;
+        for (let y = 0; y < H; y += 14){
+          if (Math.random() < 0.42){
+            ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,40,80,${stA * 0.35})` : `rgba(18,16,28,${stA})`;
+            ctx.fillRect(0, y, W, 3 + Math.random() * 4);
+          }
+        }
+      }
+      const holeR = Math.min(W, H) * (0.08 + 0.14 * (1 - p));
+      ctx.save(); ctx.translate(cx, cy); ctx.globalCompositeOperation = "lighter";
+      ctx.rotate(-p * 3.8);
+      for (let i = 0; i < 40; i++){
+        const a = (i / 40) * Math.PI * 2;
+        const inner = maxR * (0.04 + p * 0.25);
+        ctx.strokeStyle = i % 3 === 0 ? `rgba(255,240,180,${0.25 + p * 0.55})` : `rgba(251,191,36,${0.2 + p * 0.45})`;
+        ctx.lineWidth = i % 4 === 0 ? 3.4 : 1.6;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner); ctx.lineTo(Math.cos(a) * maxR * 1.25, Math.sin(a) * maxR * 1.25); ctx.stroke();
+      }
+      for (let k = 0; k < 4; k++){
+        ctx.save(); ctx.rotate(-p * (4.2 + k * 1.8) * (k % 2 ? 1 : -1)); ctx.scale(1.5 - k * 0.14, 0.78 + k * 0.1);
+        const rg = ctx.createRadialGradient(0, 0, holeR * 0.25, 0, 0, holeR * (3.1 - k * 0.25));
+        rg.addColorStop(0, "rgba(255,252,230,0.92)"); rg.addColorStop(0.32, "rgba(255,209,102,0.72)"); rg.addColorStop(0.75, "rgba(245,158,11,0.22)"); rg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, holeR * (3.1 - k * 0.25), 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      shards.forEach(pt => {
+        const dt = 0.016 * (1.4 + p * 3.4);
+        pt.ang -= pt.spd * dt * 0.85;
+        pt.r += maxR * pt.push * dt * (0.45 + p * 1.35);
+        if (pt.r > maxR * 1.35){ pt.r = 16 + Math.random() * 48; pt.ang = Math.random() * Math.PI * 2; }
+        const px = Math.cos(pt.ang) * pt.r, py = Math.sin(pt.ang) * pt.r;
+        const tailAng = pt.ang + 0.16 + p * 0.14;
+        const tx = Math.cos(tailAng) * Math.max(4, pt.r - (22 + p * 36)), ty = Math.sin(tailAng) * Math.max(4, pt.r - (22 + p * 36));
+        const col = p < 0.28 && pt.kind === "shard" ? pt.darkCol : (pt.kind === "shard" ? "#fb8500" : "#fff3c4");
+        ctx.strokeStyle = col; ctx.fillStyle = col;
+        if (pt.kind === "shard"){
+          ctx.lineWidth = pt.sz * 0.85;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
+        } else {
+          ctx.lineWidth = pt.sz * 0.5;
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(px, py); ctx.stroke();
+        }
+      });
+      ctx.restore();
+
+      // Golden-white portal core illuminating center
+      ctx.save(); ctx.translate(cx, cy);
+      const cg = ctx.createRadialGradient(0, 0, 2, 0, 0, holeR * 1.4);
+      cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.55, "rgba(255,228,138,0.88)"); cg.addColorStop(1, "rgba(245,158,11,0)");
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, holeR * 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Elder brother ejected OUTWARD from core toward the viewer
+      const bp = Math.min(1, elapsed / 1360), bOut = 1 - Math.pow(1 - bp, 2.1);
+      const boyR = maxR * 0.58 * bOut;
+      const boyAng = -1.2 - bOut * Math.PI * 2.8;
+      const bx = cx + Math.cos(boyAng) * boyR, by = cy + Math.sin(boyAng) * boyR * 0.7;
+      const bScale = Math.max(0.08, (0.1 + bOut * 1.65) * (Math.min(W, H) / 720));
+      const bRot = boyAng - Math.PI / 2 - (1 - bOut) * 2.8;
+      boyTrail.push({ x: bx, y: by, sc: bScale, rot: bRot, stretch: 1 - bOut });
+      if (boyTrail.length > 7) boyTrail.shift();
+      boyTrail.forEach((tr, idx) => drawBoySilhouette(ctx, tr.x, tr.y, tr.sc, tr.rot, tr.stretch, ((idx + 1) / boyTrail.length) * 0.35));
+      drawBoySilhouette(ctx, bx, by, bScale, bRot, 1 - bOut, Math.min(1, bp * 2.4));
+
+      if (elapsed >= 1210){
+        const fp = (elapsed - 1210) / (TURN - 1210);
+        ctx.fillStyle = `rgba(255,248,225,${Math.min(1, fp * 1.1)})`;
+        ctx.fillRect(-30, -30, W + 60, H + 60);
+      }
+    } else {
+      if (!switched){
+        switched = true;
+        S.screen = "return"; show("#scr-return"); renderReturn();
+      }
+      const lp = (elapsed - TURN) / (DUR - TURN);
+      const rScale = 1.12 - (1 - Math.pow(1 - lp, 3)) * 0.12;
+      drawCoverImg(ctx, imRoom, W, H, rScale, 0, 1);
+      ctx.save(); ctx.translate(cx, cy); ctx.globalCompositeOperation = "lighter";
+      const ringR = lp * maxR * 1.45;
+      ctx.strokeStyle = `rgba(255,235,160,${Math.max(0, 0.9 - lp * 1.3)})`; ctx.lineWidth = Math.max(2, 24 * (1 - lp));
+      ctx.beginPath(); ctx.arc(0, 0, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      if (lp < 0.45){
+        const fa = 1 - lp / 0.45;
+        ctx.fillStyle = `rgba(255,249,232,${fa * 0.92})`; ctx.fillRect(-30, -30, W + 60, H + 60);
+      }
+      if (lp > 0.55) layer.style.opacity = String(Math.max(0, 1 - (lp - 0.55) / 0.45));
+    }
+    ctx.restore();
+    if (t < 1){
+      S.vortexRaf = requestAnimationFrame(frame);
+    } else {
+      S.vortexRaf = null; S.dropBusy = false; S.dropMode = null;
+      layer.classList.remove("on"); layer.style.opacity = "";
+      if (!switched){ S.screen = "return"; show("#scr-return"); renderReturn(); }
+    }
+  }
+  S.vortexRaf = requestAnimationFrame(frame);
+}
+function renderReturn(){
+  $("#retBg").style.backgroundImage = imgUrl("prologue_room");
+  setBg("prologue_room");
+  const card = $("#retCard");
+  const title = isBi()
+    ? `<span class="en">Suddenly, he wakes up back in the real world… That felt way too real! He grabs his phone to call his friends for help.</span><span class="zh">阿明突然跌回現實世界……剛才的一切太真實了！他急忙拿起手機，決定打電話向朋友求助。</span>`
+    : `<span class="zh">阿明突然跌回現實世界……剛才的一切太真實了！他急忙拿起手機，決定打電話向兩位神秘朋友求助。</span>`;
+  card.innerHTML = `<div class="ret-phone"><i></i><i></i><span>📱</span></div><div class="ret-kicker">☀️ BACK TO REALITY ・ 回到現實</div>
+    <div class="ret-title">${title}</div>
+    <button class="ret-btn" id="retOpenCallBtn">📱 ${isBi() ? "Pick Who to Call ▶" : "拿起手機撥號 ▶"}</button>`;
+  $("#retOpenCallBtn").onclick = e => { e.currentTarget.blur(); openCallScreen(); };
+}
+function openCallScreen(){
+  S.screen = "call"; S.curCaller = null;
+  show("#scr-call"); renderCall(); AU.confirm();
+}
+const SILHOUETTE_SVG = `<svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="12"/><path d="M12 56c0-11 9-18 20-18s20 7 20 18z"/></svg>`;
+function renderCall(){
+  $("#callBg").style.backgroundImage = imgUrl("prologue_room");
+  $("#callMuteLbl").textContent = S.muted ? "🔇" : "🔊";
+  const count = (S.called.billy ? 1 : 0) + (S.called.thomas ? 1 : 0);
+  $("#callTopLbl").textContent = isBi() ? `Help Call (${count}/2)` : `求助電話（已完成 ${count}/2）`;
+  const head = $("#callHead");
+  if (count === 0){
+    head.innerHTML = `${isBi() ? `<span class="en">Choose Mystery Friend 1 or 2 to hear their real story!</span><span class="zh">請選擇神秘朋友 1 或 2，聽聽他們的真實故事！</span>`
+               : `<span class="zh">請全班選擇第一位要撥打的神秘朋友！</span>`}`;
+  } else {
+    head.innerHTML = `${isBi() ? `<span class="en">That answered so many questions—now let's call the other friend!</span><span class="zh">聽完他的分享解開了不少疑問……阿明決定再打給另一位朋友！</span>`
+               : `<span class="zh">聽完他的分享解開了不少疑問……阿明決定再打給另一位神秘朋友！</span>`}`;
+  }
+  const grid = $("#callGrid");
+  const PHONE_SVG = `<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>`;
+  const phones = ["billy", "thomas"].map((id, i) => {
+    const t = TESTIMONIES[id], done = S.called[id];
+    const clue = isBi() ? `<span class="en">${esc(t.clueEn)}</span><span>${esc(t.clueZh)}</span>` : `<span>${esc(t.clueZh)}</span>`;
+    const name = done ? (isBi() ? `${t.nameEn} · ${t.nameZh}` : t.nameZh) : (isBi() ? `${t.mysteryEn} · ${t.mysteryZh}` : t.mysteryZh);
+    const label = done ? (isBi() ? "✅ CALL ENDED" : "✅ 通話完畢") : (isBi() ? "HELP LINE · 求助熱線" : "求助熱線 HELP LINE");
+    const cta = done ? `${isBi() ? "Called" : "已通話"}<small>${isBi() ? "THANK YOU" : "多謝分享"}</small>` : `${isBi() ? "Call now" : "立即撥號"}<small>${isBi() ? `PRESS ${i+1}` : `按 ${i+1} 撥號`}</small>`;
+    return `<button class="phone ${i ? "p-b" : "p-a"} ${done ? "done" : ""}" id="caller_${id}" ${done ? "disabled" : ""}>
+      <span class="ph-key">${i+1}</span><span class="ph-notch"></span>
+      <span class="ph-screen">
+        <span class="ph-status"><span>23:59</span><span>🎄 12·24</span><span>📶 🔋</span></span>
+        <span class="ph-label">${label}</span>
+        <span class="ph-avatar"><i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><span class="ph-face">${SILHOUETTE_SVG}<span class="caller-q">${done ? "✓" : "?"}</span></span></span>
+        <span class="ph-name">${esc(name)}</span>
+        <span class="ph-clue">${clue}</span>
+        <span class="ph-actions"><span class="ph-call">${PHONE_SVG}</span><span class="ph-cta">${cta}</span></span>
+      </span>
+    </button>`;
+  });
+  grid.innerHTML = `${phones[0]}<div class="call-or">OR<small>${isBi() ? "或" : "還是"}</small></div>${phones[1]}`;
+  ["billy", "thomas"].forEach(id => {
+    const btn = $("#caller_" + id);
+    if (btn && !S.called[id]) btn.onclick = e => { e.currentTarget.blur(); callVolunteer(id); };
+  });
+}
+function callVolunteer(id){
+  if (S.screen !== "call" || S.called[id] || S.dropBusy) return;
+  S.dropBusy = true;
+  const card = $("#caller_" + id);
+  if (card){
+    card.classList.add("ringing");
+    const lb = card.querySelector(".ph-label"); if (lb) lb.textContent = isBi() ? "CALLING… 撥號中" : "撥號中… CALLING";
+  }
+  S.callStart = Date.now();
+  AU.phoneRing();
+  setTimeout(() => {
+    S.dropBusy = false;
+    S.curCaller = id; S.testSlide = 0; S.screen = "testimony";
+    show("#scr-testimony"); renderTestimony();
+  }, 750);
+}
+function polaroidHTML(ph){
+  const src = IMAGES[ph.key] || "";
+  const cap = isBi() ? `${esc(ph.capEn)} · ${esc(ph.capZh)}` : esc(ph.capZh);
+  return `<div class="polaroid"><div class="pframe"><img src="${src}" alt=""${ph.cover ? ' class="cover"' : ""}></div>${ph.capZh ? `<div class="pcap">${cap}</div>` : ""}</div>`;
+}
+function renderTestimony(){
+  const t = TESTIMONIES[S.curCaller]; if (!t) return;
+  const sl = t.slides[S.testSlide];
+  $("#testMuteLbl").textContent = S.muted ? "🔇" : "🔊";
+  $("#testWho").innerHTML = `<b>${isBi() ? esc(t.nameEn) : esc(t.nameZh)}</b><span>${isBi() ? esc(sl.tagEn) + " · " + esc(sl.tagZh) : esc(sl.tagZh)}</span><span class="test-live"><i></i>${isBi() ? "ON CALL" : "通話中"} <b id="testTimer">${callClock()}</b></span>`;
+  const st = $("#testStage");
+  st.className = "test-stage test-" + sl.layout;
+  if (sl.layout === "trio"){
+    st.innerHTML = `${polaroidHTML(sl.photos[0])}<div class="test-trio-r">${polaroidHTML(sl.photos[1])}${polaroidHTML(sl.photos[2])}</div>`;
+  } else {
+    st.innerHTML = sl.photos.map((ph, i) => polaroidHTML(ph).replace('class="polaroid"', `class="polaroid ${sl.layout === "duo" ? (i === 0 ? "tilt-l" : "tilt-r") : ""}"`)).join("");
+  }
+  $("#testCap").innerHTML = isBi() ? `<span class="en">${esc(sl.capEn)}</span><span class="zh">${esc(sl.capZh)}</span>` : `<span class="zh">${esc(sl.capZh)}</span>`;
+  const lastSlide = S.testSlide === t.slides.length - 1;
+  const otherDone = S.called[S.curCaller === "billy" ? "thomas" : "billy"];
+  const nextLbl = !lastSlide ? (isBi() ? "NEXT SLIDE ▶" : "下一頁 ▶") : (otherDone ? (isBi() ? "FINAL MESSAGE ▶" : "進入終極思考 ▶") : (isBi() ? "CALL NEXT FRIEND ▶" : "致電另一位朋友 ▶"));
+  $("#testNextBtn").innerHTML = `${nextLbl}<small>SPACE / ENTER</small>`;
+}
+function callClock(){
+  const s = S.callStart ? Math.max(0, Math.floor((Date.now() - S.callStart) / 1000)) : 0;
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+}
+setInterval(() => { if (S.screen === "testimony"){ const el = $("#testTimer"); if (el) el.textContent = callClock(); } }, 500);
+function testimonyNext(){
+  const t = TESTIMONIES[S.curCaller]; if (!t) return;
+  AU.confirm();
+  if (S.testSlide < t.slides.length - 1){ S.testSlide++; renderTestimony(); return; }
+  S.called[S.curCaller] = true;
+  if (!S.called.billy || !S.called.thomas){ openCallScreen(); }
+  else { S.screen = "cross_bridge"; show("#scr-cross-bridge"); renderCrossBridge(); }
+}
+function testimonyPrev(){
+  if (S.testSlide > 0){ S.testSlide--; AU.confirm(); renderTestimony(); }
+  else openCallScreen();
+}
+function renderCrossBridge(){
+  const w = $("#cbWrap");
+  w.innerHTML = `
+    <svg class="cb-cross" viewBox="0 0 100 130"><path d="M38 4 H62 V38 H96 V62 H62 V126 H38 V62 H4 V38 H38 Z" fill="#e60012" stroke="#ffd166" stroke-width="5"/></svg>
+    <div class="cb-kicker">${isBi() ? "THE REAL PROBLEM WITHOUT JESUS" : "沒有耶穌，真正最大的問題"}</div>
+    <div class="cb-title">${isBi()
+      ? `<span class="en">Without Jesus, the real problem isn't just an unhappy life—it's Death & Hell.</span><span class="zh">沒有耶穌，真正的問題不只是不夠開心——而是死亡與地獄。</span>`
+      : `<span class="zh">沒有耶穌，真正的問題不只是「人生不夠開心」——<br>而是我們終究要面對「死亡與地獄」。</span>`}</div>
+    <div class="cb-sub">${isBi()
+      ? `<span class="en">One sheet of paper, one straight cut—how can a single cut turn DEATH & HELL into ETERNAL LIFE?</span><span>一張紙、一把剪刀、直直剪一刀——怎樣把「死亡」和「HELL」變成「永生」？</span>`
+      : `<span>一張紙、一把剪刀、只能直直剪「一刀」——到底怎樣把「死亡」和「HELL」變成「永生」？</span>`}</div>
+    <button class="cb-go" id="cbLaunchBtn">✂️ ${isBi() ? "Launch One-Cut Cross ▶" : "開始《一刀剪出十字架》互動體驗 ▶"}</button>`;
+  $("#cbLaunchBtn").onclick = e => { e.currentTarget.blur(); launchOneCutCross(); };
+}
+function launchOneCutCross(){
+  AU.slashCross();
+  replay($("#slashWipe"), "go");
+  setTimeout(() => { S.screen = "cross"; show("#scr-cross"); OC.open(); }, 340);
+}
+
+/* ================= REDESIGNED 100% OFFLINE ONE-CUT CROSS MODULE ================= */
+const OC = (() => {
+  const U = 36;
+  const PIECES = [
+    { id:"cross", color:"#E52421", symRot:360, flipInv:true, pts:[[-0.5,-3.5],[0.5,-3.5],[0.5,-1.5],[2.5,-1.5],[2.5,-0.5],[0.5,-0.5],[0.5,3.5],[-0.5,3.5],[-0.5,-0.5],[-2.5,-0.5],[-2.5,-1.5],[-0.5,-1.5]] },
+    { id:"sq_peach", color:"#F5B082", symRot:90, flipInv:true, pts:[[-0.5,-0.5],[0.5,-0.5],[0.5,0.5],[-0.5,0.5]] },
+    { id:"l_brown", color:"#8B4513", symRot:360, flipInv:false, pts:[[0,-1],[1,-1],[1,1],[-1,1],[-1,0],[0,0]] },
+    { id:"l_magenta", color:"#D1008F", symRot:360, flipInv:false, pts:[[-1,-1],[0,-1],[0,0],[1,0],[1,1],[-1,1]] },
+    { id:"sq_pink", color:"#F49AC1", symRot:90, flipInv:true, pts:[[-0.5,-0.5],[0.5,-0.5],[0.5,0.5],[-0.5,0.5]] },
+    { id:"l_blue", color:"#2E6DA4", symRot:360, flipInv:false, pts:[[-1,-2],[1,-2],[1,2],[0,2],[0,-1],[-1,-1]] },
+    { id:"bar_dgreen", color:"#4A7C38", symRot:180, flipInv:true, pts:[[-0.5,-1.5],[0.5,-1.5],[0.5,1.5],[-0.5,1.5]] },
+    { id:"l_lblue", color:"#9CC3E6", symRot:360, flipInv:false, pts:[[-1,-2],[1,-2],[1,-1],[0,-1],[0,2],[-1,2]] },
+    { id:"bar_lgreen", color:"#9CC57D", symRot:180, flipInv:true, pts:[[-0.5,-1.5],[0.5,-1.5],[0.5,1.5],[-0.5,1.5]] }
+  ];
+  const FORMS = {
+    unfold: { head:"一刀展開：正中央出現紅色十字架！", cap:"這 9 塊紙片原本拼成一張長方形紙，一刀剪開後，紅色十字架就在正中間。", th:"",
+      poses:{ cross:{x:0,y:0,rot:0,f:false}, sq_peach:{x:-2.05,y:-3.05,rot:0,f:false}, l_brown:{x:-1.55,y:-2.55,rot:0,f:false}, l_magenta:{x:1.55,y:-2.55,rot:0,f:false}, sq_pink:{x:2.05,y:-3.05,rot:0,f:false}, l_blue:{x:-1.55,y:1.55,rot:0,f:false}, bar_dgreen:{x:-2.05,y:2.05,rot:0,f:false}, l_lblue:{x:1.55,y:1.55,rot:0,f:false}, bar_lgreen:{x:2.05,y:2.05,rot:0,f:false} } },
+    death: { head:"沒有十字架 → 只能拼出「死亡」", cap:"把十字架擱置一旁，剩下的 8 塊碎紙一片不少，正好拼出「死亡」二字。", th:"th-death",
+      poses:{ cross:{x:-7.7,y:0.1,rot:0,f:false,dock:true,sc:0.58}, bar_dgreen:{x:-2.2,y:-2.8,rot:90,f:false}, l_blue:{x:-3.1,y:0.25,rot:45,f:false}, l_brown:{x:-3.9,y:-0.75,rot:135,f:false}, l_lblue:{x:-0.9,y:0.2,rot:180,f:true}, sq_peach:{x:0.25,y:-0.55,rot:45,f:false}, sq_pink:{x:3.1,y:-1.9,rot:0,f:false}, bar_lgreen:{x:3.1,y:-0.75,rot:90,f:false}, l_magenta:{x:3.1,y:1.0,rot:0,f:false} } },
+    hell: { head:"沒有十字架 → 也能拼出「HELL（地獄）」", cap:"同樣沒有十字架的 8 塊碎紙重新排列，竟拼出英文「HELL（地獄）」！", th:"th-hell",
+      poses:{ cross:{x:-7.7,y:0.1,rot:0,f:false,dock:true,sc:0.58}, bar_lgreen:{x:-4.2,y:0.4,rot:0,f:false}, sq_peach:{x:-3.15,y:0.4,rot:0,f:false}, bar_dgreen:{x:-2.1,y:0.4,rot:0,f:false}, l_brown:{x:-0.35,y:-1.05,rot:180,f:false}, l_magenta:{x:-0.35,y:1.05,rot:0,f:false}, sq_pink:{x:0.15,y:0,rot:0,f:false}, l_lblue:{x:2.15,y:0,rot:180,f:true}, l_blue:{x:4.45,y:0,rot:180,f:false} } },
+    eternal: { head:"放回十字架 → 就有「永生」！", cap:"把紅色十字架放回生命中，全部 9 塊紙片一片不差地化作「永生」！", th:"th-eternal",
+      poses:{ sq_peach:{x:-3.4,y:-2.25,rot:0,f:false}, l_blue:{x:-3.65,y:0.65,rot:0,f:false}, l_brown:{x:-5.3,y:0.6,rot:-45,f:false}, l_magenta:{x:-1.75,y:0.6,rot:45,f:false}, sq_pink:{x:-4.65,y:2.15,rot:0,f:false}, cross:{x:2.8,y:0,rot:180,f:false}, l_lblue:{x:2.45,y:-1.75,rot:-90,f:false}, bar_dgreen:{x:1.28,y:3.95,rot:90,f:false}, bar_lgreen:{x:4.32,y:3.95,rot:90,f:false} } }
+  };
+  const STEPS = [
+    { s:1, t:"1. 左上角向右下方斜摺", tip:"將長方形紙直放，把「左上角」向右下方 45° 斜摺，讓頂邊貼齊右邊並壓實摺痕。" },
+    { s:2, t:"2. 右上角向左下摺成「小屋」", tip:"把頂端尖角向左下方摺齊左邊轉角，整張紙變成一間對稱的「小房子」。" },
+    { s:3, t:"3. 沿中線由左向右對摺", tip:"沿著小屋中央垂直線，將左半邊向右對摺，左右完全重合。" },
+    { s:4, t:"4. 再次由左向右對摺成紙條", tip:"沿中央垂直線再由左向右對摺一次，變成厚實的細長紙條。" },
+    { s:5, t:"5. 關鍵一刀！直直剪開並展開", tip:"沿紅色虛線由下往上直直剪一刀！保留全部 9 塊紙片並展開見證奇蹟！" }
+  ];
+  const STORY_BEATS = [
+    {
+      img: "cross_story_prison",
+      badge: "故事 1 / 3",
+      kicker: "📖 監獄裡的挑戰",
+      title: "典獄長冷笑出的考題",
+      body: "相傳從前有一位基督徒被關在監獄裡。典獄長丟給他一張長方形紙和一把剪刀，冷笑挑戰：「如果你信的神是真的，祂就教你用直線<strong>一刀</strong>剪出一個十字架，我就放了你！」"
+    },
+    {
+      img: "cross_story_miracle",
+      badge: "故事 2 / 3",
+      kicker: "✂️ 靜心禱告後的一刀",
+      title: "對角摺成小屋，一刀見證奇蹟",
+      body: "他靜下心禱告，將紙對角摺出小屋形，再連續對摺兩次，最後直直剪下一刀——展開後，正中央竟然是一個工整的紅色十字架！"
+    },
+    {
+      img: "cross_story_miracle",
+      badge: "故事 3 / 3",
+      kicker: "✨ 八塊碎紙的秘密",
+      title: "有十字架與沒有十字架的結局",
+      body: "更奇妙的是剩下的 8 塊碎紙：拿走十字架，只能拼出「死亡」或「HELL（地獄）」；放回十字架，全部 9 塊一片不差地拼出「永生」！"
+    }
+  ];
+  const st = { tab:"story", beat:0, step:1, foldT:0, cutP:0, cutDone:false, unfT:0, unfolded:false, raf:null, auto:false, morph:"unfold", mTimer:null, inited:false };
+  const norm = a => ((a % 360) + 360) % 360;
+
+  function burstConfetti(){
+    const c = $("#ocConfetti"), ctx = c.getContext("2d");
+    c.width = innerWidth; c.height = innerHeight;
+    const cols = ["#ffd166","#f59e0b","#e60012","#ffffff","#3ef0ff"];
+    const ps = Array.from({length:95}, () => ({ x:c.width/2, y:c.height*0.52, vx:(Math.random()-.5)*18, vy:-6-Math.random()*14, s:5+Math.random()*7, r:Math.random()*6, vr:(Math.random()-.5)*0.25, col:cols[Math.floor(Math.random()*cols.length)] }));
+    const t0 = performance.now();
+    (function loop(now){
+      const el = now - t0; ctx.clearRect(0,0,c.width,c.height);
+      ps.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.38; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=Math.max(0,1-el/2100); ctx.fillStyle=p.col; ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); ctx.restore(); });
+      if (el < 2100) requestAnimationFrame(loop); else ctx.clearRect(0,0,c.width,c.height);
+    })(t0);
+  }
+
+  function resizeFold(){
+    const c = $("#ocFoldCanvas"), r = c.parentElement.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1,2);
+    c.width = Math.max(300, Math.floor(r.width*dpr)); c.height = Math.max(220, Math.floor(r.height*dpr));
+    c.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  }
+  function foldPt(px,py,ax,ay,bx,by,th){
+    const dx=bx-ax, dy=by-ay, t=((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy), fx=ax+t*dx, fy=ay+t*dy, vx=px-fx, vy=py-fy;
+    return [fx+vx*Math.cos(th), fy+vy*Math.cos(th)-Math.sin(th)*Math.hypot(vx,vy)*0.14];
+  }
+  function drawFold(){
+    const c = $("#ocFoldCanvas"), ctx = c.getContext("2d"), cw = c.clientWidth||500, ch = c.clientHeight||360;
+    ctx.clearRect(0,0,cw,ch);
+    const poly = (pts, fill, str="#94a3b8") => { ctx.save(); ctx.shadowColor="rgba(0,0,0,.22)"; ctx.shadowBlur=10; ctx.shadowOffsetY=4; ctx.beginPath(); pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.closePath(); ctx.fillStyle=fill; ctx.fill(); ctx.shadowColor="transparent"; ctx.strokeStyle=str; ctx.lineWidth=1.8; ctx.stroke(); ctx.restore(); };
+    const dash = (x1,y1,x2,y2,col="#f59e0b") => { ctx.save(); ctx.setLineDash([7,5]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.stroke(); ctx.restore(); };
+
+    if (st.step===5 && (st.unfT>0 || st.unfolded)){
+      const t = st.unfolded?1:st.unfT, sc = Math.min(cw/310, (ch-80)/275);
+      ctx.save(); ctx.translate(cw/2, ch/2-18); ctx.scale(sc*(0.28+0.72*t), sc*(0.88+0.12*t));
+      PIECES.forEach(p => { const po=FORMS.unfold.poses[p.id], sp=1+0.06*t; ctx.save(); ctx.translate(po.x*U*sp, po.y*U*sp); ctx.beginPath(); p.pts.forEach(([x,y],i)=>i?ctx.lineTo(x*U,y*U):ctx.moveTo(x*U,y*U)); ctx.closePath(); ctx.fillStyle=p.color; ctx.fill(); ctx.strokeStyle="#fff"; ctx.lineWidth=1.6; ctx.stroke(); ctx.restore(); });
+      ctx.restore(); return;
+    }
+    const maxH = ch*(st.step===5?0.64:0.76), W = Math.min(cw*0.4, maxH/1.4), H = W*1.4, x0=cw/2-W/2, y0=ch/2-H/2-(st.step===5?22:4);
+    const th = st.foldT*Math.PI, back = th > Math.PI/2, pf="#fff", pb="#fef3c7";
+    if (st.step===1){
+      poly([[x0,y0+W],[x0+W,y0],[x0+W,y0+H],[x0,y0+H]], pf);
+      poly([[x0,y0+W], foldPt(x0,y0,x0,y0+W,x0+W,y0,th), [x0+W,y0]], back?pb:pf, "#64748b");
+      dash(x0,y0+W,x0+W,y0);
+    } else if (st.step===2){
+      poly([[x0+W/2,y0+W/2],[x0+W,y0+W],[x0+W,y0+H],[x0,y0+H],[x0,y0+W]], pf);
+      poly([[x0+W/2,y0+W/2], foldPt(x0+W,y0,x0+W/2,y0+W/2,x0+W,y0+W,th), [x0+W,y0+W]], back?pb:"#f1f5f9", "#64748b");
+      dash(x0+W/2,y0+W/2,x0+W,y0+W);
+    } else if (st.step===3){
+      const mx=x0+W/2; poly([[mx,y0+W/2],[x0+W,y0+W],[x0+W,y0+H],[mx,y0+H]], pf);
+      poly([[mx,y0+W/2], foldPt(x0,y0+W,mx,y0+W/2,mx,y0+H,th), foldPt(x0,y0+H,mx,y0+W/2,mx,y0+H,th), [mx,y0+H]], back?pb:pf, "#64748b");
+      dash(mx,y0+W/2,mx,y0+H);
+    } else if (st.step===4){
+      const ox=cw/2-W/4, hw=W/2, mx=ox+hw/2;
+      poly([[mx,y0+W*0.75],[ox+hw,y0+W],[ox+hw,y0+H],[mx,y0+H]], pf);
+      poly([foldPt(ox,y0+W*0.5,mx,y0+W*0.75,mx,y0+H,th),[mx,y0+W*0.75],[mx,y0+H],foldPt(ox,y0+H,mx,y0+W*0.75,mx,y0+H,th)], back?pb:pf, "#64748b");
+      dash(mx,y0+W*0.75,mx,y0+H);
+    } else {
+      const sw=W*0.34, sx=cw/2-sw/2, ty=y0+W*0.45, my=y0+W*0.72, by=y0+H, cx=sx+sw*0.62, sep=st.cutDone?18:st.cutP*6;
+      poly([[sx-sep*0.3,my],[cx-sep*0.3,ty],[cx-sep*0.3,by],[sx-sep*0.3,by]], pf);
+      poly([[cx+sep,ty+(my-ty)*0.85],[sx+sw+sep,my+18],[sx+sw+sep,by],[cx+sep,by]], pb, "#64748b");
+      const cb=by+10, ct=ty-10, cy=cb-(cb-ct)*st.cutP;
+      if (st.cutP<1) dash(cx,ct,cx,cy,"#ef4444");
+      ctx.save(); ctx.font="26px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.translate(cx,cy); ctx.rotate(-Math.PI/2); ctx.fillText("✂️",0,0); ctx.restore();
+    }
+  }
+  function stopFold(){ if (st.raf){ cancelAnimationFrame(st.raf); st.raf=null; } st.auto=false; $("#ocAutoFoldBtn").textContent="▶ 自動示範"; }
+  function renderFoldUI(){
+    const inf = STEPS[st.step-1];
+    $("#ocFoldTitle").textContent = `步驟 ${inf.s} / 5：${inf.t.slice(3)}`;
+    $("#ocFoldTip").textContent = "💡 " + inf.tip;
+    $$(".oc-step-item").forEach(b => b.classList.toggle("active", Number(b.dataset.s)===st.step));
+    $("#ocFoldPrev").disabled = st.step===1;
+    const ready = st.step<5 && !st.played;
+    $("#ocFoldNext").textContent = ready ? `▶ 開始第 ${st.step} 步` : (st.step===5 ? "進入神奇拼字 ▶" : "下一步 ▶");
+    $("#ocFoldHint").textContent = `⌨️ 按 SPACE / ENTER 開始第 ${st.step} 步`;
+    $("#ocFoldHint").classList.toggle("hidden", !ready);
+    const cut = st.step===5;
+    $("#ocScrubRow").classList.toggle("hidden", cut);
+    $("#ocCutBar").classList.toggle("hidden", !cut || st.cutDone);
+    $("#ocUnfoldBar").classList.toggle("hidden", !cut || !st.cutDone);
+    $("#ocUnfoldBtn").classList.toggle("hidden", st.unfolded);
+    $("#ocGoMorphBtn").classList.toggle("hidden", !st.unfolded);
+    $("#ocUnfoldMsg").textContent = st.unfolded ? "奇蹟出現！正中央是紅色十字架，加上周圍 8 塊共 9 塊！" : "成功剪開！點擊「展開紙片」見證奇蹟！";
+    $("#ocFoldScrub").value = Math.round(st.foldT*100); $("#ocFoldPct").textContent = Math.round(st.foldT*100)+"%";
+    $("#ocCutSlider").value = Math.round(st.cutP*100);
+  }
+  function foldNext(){
+    if (st.step<5){ if (!st.played){ st.played=true; renderFoldUI(); animFold(); } else goStep(st.step+1, true); }
+    else if (!st.cutDone) animCut(); else if (!st.unfolded) animUnfold(); else switchTab("morph");
+  }
+  function goStep(n, anim){
+    stopFold(); st.step=Math.max(1,Math.min(5,n)); st.foldT=0; st.played=!!anim;
+    if (st.step<5){ st.cutP=0; st.cutDone=false; st.unfT=0; st.unfolded=false; }
+    renderFoldUI(); drawFold();
+    if (anim && st.step<5) animFold();
+  }
+  function animFold(cb){
+    AU.foldPaper(); const t0=performance.now(), dur=950;
+    (function f(now){ const p=Math.min(1,(now-t0)/dur); st.foldT=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; $("#ocFoldScrub").value=Math.round(st.foldT*100); $("#ocFoldPct").textContent=Math.round(st.foldT*100)+"%"; drawFold();
+      if (p<1) st.raf=requestAnimationFrame(f); else { st.raf=null; if (cb) cb(); } })(t0);
+  }
+  function animCut(cb){
+    if (st.cutDone) return; AU.snipPaper(); const t0=performance.now(), dur=750;
+    (function f(now){ const p=Math.min(1,(now-t0)/dur); st.cutP=p; $("#ocCutSlider").value=Math.round(p*100); drawFold();
+      if (p<1) st.raf=requestAnimationFrame(f); else { st.cutDone=true; AU.confirm(); renderFoldUI(); drawFold(); if (cb) cb(); } })(t0);
+  }
+  function animUnfold(cb){
+    if (st.unfolded) return; AU.gain(); const t0=performance.now(), dur=950;
+    (function f(now){ const p=Math.min(1,(now-t0)/dur); st.unfT=1-Math.pow(1-p,3); drawFold();
+      if (p<1) st.raf=requestAnimationFrame(f); else { st.unfolded=true; renderFoldUI(); drawFold(); burstConfetti(); if (cb) cb(); } })(t0);
+  }
+  function autoFoldAll(){
+    if (st.auto){ stopFold(); return; }
+    st.auto=true; $("#ocAutoFoldBtn").textContent="■ 停止示範";
+    let cur=1;
+    function nextS(){
+      if (!st.auto) return;
+      st.step=cur; st.played=true; st.foldT=0; st.cutP=0; st.cutDone=false; st.unfT=0; st.unfolded=false; renderFoldUI(); drawFold();
+      if (cur<5) animFold(() => { cur++; setTimeout(nextS, 380); });
+      else animCut(() => setTimeout(() => animUnfold(() => stopFold()), 380));
+    }
+    nextS();
+  }
+
+  function applyMorph(mode, sfx=true){
+    st.morph=mode; const f=FORMS[mode], scr=$("#scr-cross");
+    scr.classList.remove("th-death","th-hell","th-eternal"); if (f.th) scr.classList.add(f.th);
+    $$("[data-ocm]").forEach(b => b.classList.toggle("active", b.dataset.ocm===mode));
+    $("#ocMorphHead").textContent = f.head; $("#ocMorphCap").textContent = f.cap;
+    $("#ocHalo").setAttribute("opacity", mode==="eternal"?"1":"0");
+    $("#ocDock").setAttribute("opacity", (mode==="death"||mode==="hell")?"1":"0");
+    PIECES.forEach((p,i) => {
+      const po=f.poses[p.id], el=$("#ocmp-"+p.id); if (!el) return;
+      const sx=(po.f?-1:1)*(po.sc||1), sy=po.sc||1;
+      el.style.transitionDelay = (i*32)+"ms";
+      el.style.transform = `translate(${(po.x*U).toFixed(1)}px,${(po.y*U).toFixed(1)}px) rotate(${po.rot}deg) scale(${sx},${sy})`;
+      el.style.opacity = po.dock?"0.4":"1";
+      el.classList.toggle("glow", p.id==="cross" && (mode==="eternal"||mode==="unfold"));
+    });
+    if (sfx){ if (mode==="eternal"){ AU.gain(); burstConfetti(); } else if (mode==="death"||mode==="hell") AU.somber(); else AU.foldPaper(); }
+  }
+  function stopMorphAuto(){ if (st.mTimer){ clearTimeout(st.mTimer); st.mTimer=null; } $("#ocAutoMorphBtn").textContent="▶ 一鍵故事演繹"; }
+  function toggleMorphAuto(){
+    if (st.mTimer){ stopMorphAuto(); return; }
+    $("#ocAutoMorphBtn").textContent="■ 停止演繹";
+    const seq=["unfold","death","hell","eternal"]; let i=0;
+    (function run(){ applyMorph(seq[i++], true); if (i<seq.length) st.mTimer=setTimeout(run, 3000); else st.mTimer=setTimeout(stopMorphAuto, 2600); })();
+  }
+
+  function renderStory(){
+    const b = STORY_BEATS[st.beat];
+    $("#ocStoryPhoto").src = IMAGES[b.img] || "";
+    $("#ocStoryBadge").textContent = b.badge;
+    $("#ocStoryKicker").textContent = b.kicker;
+    $("#ocStoryTitle").textContent = b.title;
+    $("#ocStoryBody").innerHTML = b.body;
+    $$(".oc-story-dot").forEach(d => d.classList.toggle("active", Number(d.dataset.ocs) === st.beat));
+    $("#ocStoryPrev").disabled = st.beat === 0;
+    const isLast = st.beat === STORY_BEATS.length - 1;
+    $("#ocStoryNext").classList.toggle("hidden", isLast);
+    $("#ocStartFoldBtn").classList.toggle("hidden", !isLast);
+  }
+  function goBeat(idx){
+    st.beat = Math.max(0, Math.min(STORY_BEATS.length - 1, idx));
+    AU.foldPaper(); renderStory();
+  }
+  function switchTab(t){
+    st.tab=t; stopFold(); stopMorphAuto();
+    $$(".oc-tab").forEach(b=>b.classList.toggle("active", b.dataset.octab===t));
+    $("#ocPaneStory").classList.toggle("hidden", t!=="story");
+    $("#ocPaneFold").classList.toggle("hidden", t!=="fold");
+    $("#ocPaneMorph").classList.toggle("hidden", t!=="morph");
+    if (t==="story"){ $("#scr-cross").classList.remove("th-death","th-hell","th-eternal"); renderStory(); }
+    else if (t==="fold"){ $("#scr-cross").classList.remove("th-death","th-hell","th-eternal"); resizeFold(); renderFoldUI(); drawFold(); }
+    else { applyMorph(st.morph, false); }
+  }
+  function stepNav(dir){
+    if (st.tab==="story"){
+      if (dir>0){ if (st.beat < STORY_BEATS.length-1) goBeat(st.beat+1); else { AU.confirm(); switchTab("fold"); goStep(1, false); } }
+      else { if (st.beat > 0) goBeat(st.beat-1); }
+    } else if (st.tab==="fold"){
+      if (dir>0) foldNext();
+      else { if (st.step>1) goStep(st.step-1, true); else { AU.confirm(); switchTab("story"); } }
+    } else {
+      const seq=["unfold","death","hell","eternal"], i=seq.indexOf(st.morph);
+      if (dir>0 && i<seq.length-1) applyMorph(seq[i+1], true);
+      else if (dir<0){ if (i>0) applyMorph(seq[i-1], true); else switchTab("fold"); }
+    }
+  }
+  function initOnce(){
+    if (st.inited) return; st.inited=true;
+    $("#ocStepList").innerHTML = STEPS.map(x=>`<button class="oc-step-item" data-s="${x.s}"><span>${x.t}</span><span>Step ${x.s}</span></button>`).join("");
+    $$(".oc-step-item").forEach(b=>b.onclick=()=>goStep(Number(b.dataset.s), true));
+    const mp=$("#ocMorphPieces"); mp.innerHTML="";
+    PIECES.forEach(p=>{
+      const dStr=p.pts.map(([x,y],i)=>`${i?"L":"M"} ${(x*U).toFixed(1)},${(y*U).toFixed(1)}`).join(" ")+" Z";
+      const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.id="ocmp-"+p.id; g.setAttribute("class","oc-piece");
+      const pa=document.createElementNS("http://www.w3.org/2000/svg","path"); pa.setAttribute("d",dStr); pa.setAttribute("fill",p.color); pa.setAttribute("stroke","#fff"); pa.setAttribute("stroke-width","1.8");
+      g.appendChild(pa); mp.appendChild(g);
+    });
+    $$(".oc-tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.octab));
+    $$(".oc-story-dot").forEach(d=>d.onclick=()=>goBeat(Number(d.dataset.ocs)));
+    $("#ocStoryPrev").onclick=()=>goBeat(st.beat-1);
+    $("#ocStoryNext").onclick=()=>goBeat(st.beat+1);
+    $("#ocStartFoldBtn").onclick=()=>{ AU.confirm(); switchTab("fold"); goStep(1, false); };
+    $("#ocAutoFoldBtn").onclick=autoFoldAll;
+    $("#ocResetFoldBtn").onclick=()=>goStep(1,false);
+    $("#ocFoldPrev").onclick=()=>st.step>1&&goStep(st.step-1,true);
+    $("#ocFoldNext").onclick=()=>foldNext();
+    $("#ocFoldScrub").oninput=e=>{ stopFold(); if (!st.played){ st.played=true; renderFoldUI(); } st.foldT=Number(e.target.value)/100; $("#ocFoldPct").textContent=e.target.value+"%"; drawFold(); };
+    $("#ocCutSlider").oninput=e=>{ const v=Number(e.target.value)/100; st.cutP=v; if (v>=0.99&&!st.cutDone){ st.cutP=1; st.cutDone=true; AU.confirm(); renderFoldUI(); } drawFold(); };
+    $("#ocQuickCutBtn").onclick=()=>animCut();
+    $("#ocUnfoldBtn").onclick=()=>animUnfold();
+    $("#ocGoMorphBtn").onclick=()=>switchTab("morph");
+    $$("[data-ocm]").forEach(b=>b.onclick=()=>{ stopMorphAuto(); applyMorph(b.dataset.ocm, true); });
+    $("#ocAutoMorphBtn").onclick=toggleMorphAuto;
+    $("#ocMorphBackFoldBtn").onclick=()=>switchTab("fold");
+    window.addEventListener("resize",()=>{ if(S.screen==="cross"&&st.tab==="fold"){ resizeFold(); drawFold(); } });
+  }
+  return {
+    open(){ initOnce(); $("#ocMuteLbl").textContent = S.muted?"🔇":"🔊"; st.beat=0; switchTab("story"); goStep(1, false); },
+    stepNav,
+    getState(){ return { tab: st.tab, beat: st.beat, step: st.step, morph: st.morph, played: st.played, foldT: st.foldT }; },
+    key(k){
+      if (st.tab==="story"){ if(k==="1"||k==="2"||k==="3") goBeat(Number(k)-1); }
+      else if (st.tab==="morph"){ if(k==="1") applyMorph("unfold",true); if(k==="2") applyMorph("death",true); if(k==="3") applyMorph("hell",true); if(k==="4") applyMorph("eternal",true); }
+    }
+  };
+})();
+
+$("#endRealityBtn").onclick = blurThen(enterReturnToReality);
+$("#dkNextBtn").onclick = blurThen(enterReturnToReality);
+$("#callMuteBtn").onclick = blurThen(toggleMute);
+$("#callSkipCrossBtn").onclick = blurThen(launchOneCutCross);
+$("#callExitBtn").onclick = blurThen(exitToTitle);
+$("#testBackBtn").onclick = blurThen(testimonyPrev);
+$("#testNextBtn").onclick = blurThen(testimonyNext);
+$("#testMuteBtn").onclick = blurThen(toggleMute);
+$("#testExitBtn").onclick = blurThen(exitToTitle);
+$("#ocMuteBtn").onclick = blurThen(toggleMute);
+$("#ocRestartBtn").onclick = blurThen(restart);
+
+window.__game = { S, choose, next, undo, enterDark, restart, switchVersion, timerToggle, evalEnding, exitToTitle, resumeGame, startPrologue, prologueNext, prologuePrev, skipPrologue, enterReturnToReality, openCallScreen, callVolunteer, launchOneCutCross, ocState: () => OC.getState() };
 
 S.saved = readSaved();
 resetGame(); renderAll();

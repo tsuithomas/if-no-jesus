@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>神奇的一刀｜一刀剪出十字架 互動動感教學網</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-from: #fffdf7;
+      --bg-via: #f0f7ff;
+      --bg-to: #fef9ee;
+      --accent-glow: rgba(251, 191, 36, 0.22);
+    }
+    body {
+      font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 12%, var(--accent-glow), transparent 58%),
+                  linear-gradient(155deg, var(--bg-from), var(--bg-via), var(--bg-to));
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.9s ease;
+    }
+    body.theme-death {
+      --bg-from: #f1f5f9;
+      --bg-via: #fce7f3;
+      --bg-to: #e2e8f0;
+      --accent-glow: rgba(225, 29, 72, 0.14);
+    }
+    body.theme-hell {
+      --bg-from: #fff7ed;
+      --bg-via: #ffedd5;
+      --bg-to: #fee2e2;
+      --accent-glow: rgba(249, 115, 22, 0.18);
+    }
+    body.theme-eternal {
+      --bg-from: #fffbeb;
+      --bg-via: #fef3c7;
+      --bg-to: #fff7ed;
+      --accent-glow: rgba(245, 158, 11, 0.30);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .piece-group {
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.5s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .slow-mo .piece-group {
+      transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease, filter 0.9s ease;
+    }
+
+    .cross-glow {
+      filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.85)) drop-shadow(0 0 6px rgba(239, 68, 68, 0.9));
+    }
+
+    .puzzle-piece {
+      cursor: grab;
+      touch-action: none;
+      transition: filter 0.2s ease;
+    }
+    .puzzle-piece:active {
+      cursor: grabbing;
+    }
+    .puzzle-piece.locked {
+      cursor: default;
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.55));
+    }
+    .puzzle-piece.selected {
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95));
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    input[type="range"] {
+      accent-color: #f59e0b;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Ambient Floating Particles Canvas -->
+  <canvas id="bgParticles" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-red-500 flex items-center justify-center shadow-md shadow-amber-500/25">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="10" y="2" width="4" height="20" rx="1" fill="white" />
+            <rect x="4" y="7" width="16" height="4" rx="1" fill="white" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">神奇的一刀</h1>
+          <p class="text-[11px] text-slate-500 leading-none">一刀剪出十字架 · 互動教學網</p>
+        </div>
+      </div>
+
+      <!-- 4 Stage Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/90 overflow-x-auto max-w-full" aria-label="教學步驟">
+        <button data-tab="story" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="book-open" class="w-4 h-4"></i><span>1. 故事序幕</span>
+        </button>
+        <button data-tab="fold" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="scissors" class="w-4 h-4"></i><span>2. 動感摺剪</span>
+        </button>
+        <button data-tab="morph" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-4 h-4"></i><span>3. 魔術拼字</span>
+        </button>
+        <button data-tab="puzzle" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="puzzle" class="w-4 h-4"></i><span>4. 動手挑戰</span>
+        </button>
+      </nav>
+
+      <!-- Sound Toggle -->
+      <button id="soundToggle" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm" title="開關音效">
+        <i data-lucide="volume-2" id="soundIcon" class="w-4 h-4 text-amber-500"></i>
+        <span id="soundLabel" class="hidden sm:inline">音效開</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== STAGE 1: STORY ==================== -->
+    <section id="view-story" class="view-section">
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <!-- Left Story Card -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300/70 text-amber-800 text-xs font-bold tracking-wide">
+            <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-600"></i> 經典福音摺紙奇蹟
+          </div>
+          <h2 id="storyTitle" class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 leading-snug">
+            一張紙、一把剪刀，<br />只能直直剪<span class="text-amber-600">一刀</span>！
+          </h2>
+          <p id="storyBody" class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            相傳從前有一位基督徒被關在監獄裡。典獄長丟給他一張長方形紙和一把剪刀，冷笑著挑戰：「如果你信的神是真的，祂就教你用直線<strong class="text-slate-900">一刀</strong>剪出一個十字架，我就放了你！」
+          </p>
+
+          <!-- Story Beat Selector -->
+          <div class="flex items-center gap-2 pt-1">
+            <button data-beat="0" class="beat-dot h-2.5 rounded-full transition-all bg-amber-500 w-9" aria-label="第一幕"></button>
+            <button data-beat="1" class="beat-dot h-2.5 rounded-full transition-all bg-slate-300 w-2.5 hover:bg-slate-400" aria-label="第二幕"></button>
+            <button data-beat="2" class="beat-dot h-2.5 rounded-full transition-all bg-slate-300 w-2.5 hover:bg-slate-400" aria-label="第三幕"></button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="storyNextBeatBtn" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-sm transition flex items-center gap-2 shadow-sm">
+              <span>下一幕故事</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="startFoldingBtn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+              <i data-lucide="scissors" class="w-4 h-4"></i> <span>開始動感摺紙教學</span>
+            </button>
+          </div>
+
+          <!-- Quick Material Checklist -->
+          <div class="glass-panel rounded-2xl p-4 mt-4 grid grid-cols-3 gap-3 text-center">
+            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100">
+              <div class="text-xl mb-1">📄</div>
+              <div class="text-xs font-bold text-slate-800">1 張長方形紙</div>
+              <div class="text-[11px] text-slate-500">A4 或 A5 最理想</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-100">
+              <div class="text-xl mb-1">✂️</div>
+              <div class="text-xs font-bold text-slate-800">1 把剪刀</div>
+              <div class="text-[11px] text-slate-500">只需直直剪一刀</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+              <div class="text-xl mb-1">🧩</div>
+              <div class="text-xs font-bold text-slate-800">9 塊碎紙片</div>
+              <div class="text-[11px] text-slate-500">一片不少拼出奧秘</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase -->
+        <div class="lg:col-span-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-amber-300/30 blur-3xl pointer-events-none"></div>
+            <div class="relative flex flex-col items-center justify-center min-h-[340px]">
+              <svg id="storyPreviewSvg" viewBox="-160 -155 320 310" class="w-full max-w-[360px] h-auto animate-float"></svg>
+              <div id="storyCaptionBadge" class="mt-4 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs sm:text-sm font-semibold text-amber-800">
+                十字架有 12 條邊、8 個直角，真的能一刀剪出嗎？
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: FOLD & CUT ==================== -->
+    <section id="view-fold" class="view-section hidden">
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: 2.5D Interactive Paper Stage -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <span id="foldStepBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-1">步驟 1 / 5</span>
+              <h2 id="foldStepTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">左上角向右下方摺</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="foldAutoPlayBtn" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-md shadow-amber-500/20">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i><span>自動示範</span>
+              </button>
+              <button id="foldResetBtn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="重設摺紙">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="relative rounded-2xl bg-sky-50/90 border border-sky-200/80 overflow-hidden aspect-[4/3] w-full flex items-center justify-center shadow-inner">
+            <canvas id="foldCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Interactive Cut Overlay (Only visible on Step 5 before cut) -->
+            <div id="cutControlOverlay" class="hidden absolute bottom-3 inset-x-3 sm:inset-x-6 glass-panel rounded-2xl p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 w-full sm:w-auto flex-1">
+                <span class="text-lg">✂️</span>
+                <div class="flex-1">
+                  <div class="flex justify-between text-xs font-bold text-amber-800 mb-1">
+                    <span>向上拉動剪刀，直直剪一刀！</span>
+                    <span id="cutPercentLabel">0%</span>
+                  </div>
+                  <input id="cutSlider" type="range" min="0" max="100" value="0" class="w-full cursor-pointer" />
+                </div>
+              </div>
+              <button id="quickCutBtn" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 hover:from-red-400 hover:to-amber-400 text-white font-extrabold text-xs whitespace-nowrap transition shadow-md">
+                一刀剪下！
+              </button>
+            </div>
+
+            <!-- Unfold Overlay (After cut is complete) -->
+            <div id="unfoldOverlay" class="hidden absolute bottom-3 inset-x-3 sm:inset-x-6 glass-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span id="unfoldStatusText">成功剪開了！點擊展開見證奇蹟！</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="unfoldTriggerBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs transition shadow-sm">
+                  ✨ 展開紙片
+                </button>
+                <button id="goToMorphBtn" class="hidden px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-xs transition flex items-center gap-1 shadow-sm">
+                  <span>進入魔術拼字</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrubber Bar for Steps 1-4 -->
+          <div id="foldScrubberWrap" class="mt-4 bg-slate-50 rounded-2xl p-3 border border-slate-200">
+            <div class="flex items-center justify-between text-xs text-slate-600 mb-1.5">
+              <span class="font-semibold">慢速拖曳檢視本步摺法</span>
+              <span id="foldPercentLabel" class="font-mono font-bold text-amber-600">0%</span>
+            </div>
+            <input id="foldScrubber" type="range" min="0" max="100" value="0" class="w-full cursor-pointer" />
+          </div>
+
+          <!-- Prev / Next Step -->
+          <div class="flex items-center justify-between mt-4 gap-3">
+            <button id="foldPrevBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold flex items-center gap-1.5 transition disabled:opacity-40">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i><span>上一步</span>
+            </button>
+            <button id="foldNextBtn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold flex items-center gap-1.5 transition shadow-md shadow-sky-500/25">
+              <span>下一步</span><i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Step Guide Cards & Classroom Tips -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-panel rounded-3xl p-5">
+            <h3 class="text-sm font-extrabold text-amber-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4"></i> 摺剪步驟總覽（點擊跳轉）
+            </h3>
+            <div id="foldStepList" class="space-y-2"></div>
+          </div>
+
+          <!-- Instruction Detail Box -->
+          <div class="glass-panel rounded-3xl p-5 border-l-4 border-l-amber-500">
+            <h4 class="text-sm font-extrabold text-slate-900 mb-1.5 flex items-center gap-2">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i> 動作要訣
+            </h4>
+            <p id="foldTipText" class="text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <!-- Teacher Tips Accordion -->
+          <details class="glass-panel rounded-2xl p-4 group">
+            <summary class="text-xs sm:text-sm font-bold text-slate-800 cursor-pointer flex items-center justify-between list-none">
+              <span class="flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-sky-600"></i> 老師課堂帶領小貼士</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition"></i>
+            </summary>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
+              <li>使用標準 <strong class="text-slate-900">A4 或 A5 長方形白紙</strong> 效果最佳，比例剛好能拼出工整字型。</li>
+              <li>每摺一步請學生用指甲壓平摺痕，第 4 步紙張較厚，提醒學生對齊邊緣。</li>
+              <li>第 5 步剪開時，可先讓學生猜「會剪出什麼？」，再一起展開製造驚喜！</li>
+              <li>提醒學生保留<strong class="text-amber-700">全部 9 塊紙片</strong>（連最小的 2 塊小正方形都不要丟掉！）。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: KINETIC MORPHING ==================== -->
+    <section id="view-morph" class="view-section hidden">
+      <div class="space-y-5">
+        <!-- Control Ribbon -->
+        <div class="glass-panel rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-morph="unfold" class="morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              📐 9 塊原圖
+            </button>
+            <button data-morph="death" class="morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              🌑 沒有十字架 → 死亡
+            </button>
+            <button data-morph="hell" class="morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              🔥 沒有十字架 → HELL
+            </button>
+            <button data-morph="eternal" class="morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              ✨ 有十字架 → 永生
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="slowMoBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition border border-slate-200">
+              <span>🐢 慢動作</span>
+            </button>
+            <button id="autoStoryShowBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition shadow-md shadow-amber-500/20">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i><span id="autoShowLabel">一鍵故事演繹</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Kinetic Stage -->
+        <div class="glass-panel rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+          <!-- Mode Headline -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <span id="morphBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold mb-1 bg-amber-100 text-amber-800">全部 9 塊紙片</span>
+              <h2 id="morphHeading" class="text-xl sm:text-2xl font-black text-slate-900">一刀展開的 9 塊紙片</h2>
+            </div>
+            <div id="pieceCounterPill" class="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+              使用紙片：<span id="morphUsedCount" class="text-amber-600 text-sm">9</span> / 9 塊
+            </div>
+          </div>
+
+          <!-- SVG Morphing Stage -->
+          <div id="morphStageWrap" class="relative rounded-2xl bg-gradient-to-b from-white to-sky-50/70 border border-slate-200/90 overflow-hidden shadow-inner">
+            <svg id="morphSvg" viewBox="-340 -195 680 390" class="w-full h-[360px] sm:h-[440px] block select-none">
+              <defs>
+                <radialGradient id="eternalHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                  <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+                <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.18" />
+                </filter>
+              </defs>
+              <!-- Optional Golden Aura for Eternal Life -->
+              <circle id="morphHalo" cx="90" cy="0" r="195" fill="url(#eternalHalo)" opacity="0" style="transition: opacity 1s ease;" />
+
+              <!-- Side Dock Label when Cross is set aside -->
+              <g id="crossDock" opacity="0" style="transition: opacity 0.6s ease;">
+                <rect x="-325" y="-145" width="96" height="260" rx="14" fill="rgba(148,163,184,0.08)" stroke="rgba(148,163,184,0.45)" stroke-dasharray="6 5" />
+                <text x="-277" y="-122" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">擱置一旁</text>
+                <text x="-277" y="102" text-anchor="middle" fill="#e11d48" font-size="11" font-weight="700">沒有十字架</text>
+              </g>
+
+              <!-- Pieces Layer -->
+              <g id="morphPiecesLayer" filter="url(#softShadow)"></g>
+            </svg>
+
+            <!-- Cinema Caption Bar -->
+            <div class="px-4 py-3 bg-white/95 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+              <p id="morphCaption" class="text-sm sm:text-base font-semibold text-slate-800 text-center sm:text-left">
+                把剪開的紙片全部展開，正中央是一個完整的紅色十字架，周圍共有 8 塊碎紙。
+              </p>
+              <button id="morphToPuzzleBtn" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold whitespace-nowrap transition shadow-sm">
+                換我動手拼拼看 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Piece Hover Legend -->
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div id="pieceInspector" class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span>提示：將滑鼠移到任何一塊紙片上，可查看它的名稱與角色！</span>
+            </div>
+            <div class="text-slate-500">鍵盤快捷鍵：1 原圖 · 2 死亡 · 3 HELL · 4 永生</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: INTERACTIVE PUZZLE LAB ==================== -->
+    <section id="view-puzzle" class="view-section hidden">
+      <div class="space-y-4">
+        <!-- Challenge Selector & Tools -->
+        <div class="glass-panel rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-puzzle="death" class="puzzle-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              挑戰 1：拼出「死亡」(8塊)
+            </button>
+            <button data-puzzle="hell" class="puzzle-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              挑戰 2：拼出「HELL」(8塊)
+            </button>
+            <button data-puzzle="eternal" class="puzzle-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border">
+              挑戰 3：拼出「永生」(9塊)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="puzzleGhostToggle" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition">
+              👁️ 輪廓提示：開
+            </button>
+            <button id="puzzleHintBtn" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition">
+              💡 幫我拼一塊
+            </button>
+            <button id="puzzleResetBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition">
+              ↺ 重新洗牌
+            </button>
+          </div>
+        </div>
+
+        <!-- Puzzle Workspace -->
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-sm font-extrabold text-slate-900" id="puzzleStatusTitle">拖曳紙片到正確位置！</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold" id="puzzleProgressBadge">0 / 8 已歸位</span>
+              <span id="puzzleLiveHint" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold"></span>
+            </div>
+
+            <!-- Selected Piece Action Controls -->
+            <div class="flex items-center gap-2">
+              <button id="rotatePieceBtn" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold flex items-center gap-1 transition disabled:opacity-40">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>旋轉 45° (R)</span>
+              </button>
+              <button id="flipPieceBtn" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-bold flex items-center gap-1 transition disabled:opacity-40">
+                <i data-lucide="flip-horizontal-2" class="w-3.5 h-3.5"></i><span>翻面 (F)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl bg-gradient-to-b from-white to-amber-50/40 border border-slate-200/90 overflow-hidden shadow-inner">
+            <svg id="puzzleSvg" viewBox="-340 -205 680 410" class="w-full h-[390px] sm:h-[470px] block select-none">
+              <!-- Target Ghost Outlines -->
+              <g id="puzzleGhostLayer"></g>
+              <!-- Draggable Pieces -->
+              <g id="puzzlePiecesLayer"></g>
+            </svg>
+
+            <!-- Completion Banner Overlay -->
+            <div id="puzzleCompleteModal" class="hidden absolute inset-0 bg-white/75 backdrop-blur-sm flex items-center justify-center p-4">
+              <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center space-y-4 border border-amber-300 shadow-2xl">
+                <div class="text-4xl" id="puzzleWinEmoji">🎉</div>
+                <h3 class="text-2xl font-black text-amber-600" id="puzzleWinTitle">挑戰成功！</h3>
+                <p class="text-sm text-slate-700 leading-relaxed" id="puzzleWinDesc"></p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <button id="puzzleNextChallengeBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-sm transition shadow-md">
+                    下一個挑戰 →
+                  </button>
+                  <button id="puzzleCloseModalBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    留在畫面
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs text-slate-500 text-center">
+            操作方式：拖曳紙片移近對應輪廓即可自動磁吸歸位！點選紙片後可按「旋轉 45°」或鍵盤 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">R</kbd> 旋轉、<kbd class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">F</kbd> 翻面。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SYNTHESIZED SOUND ENGINE (Zero external audio files)
+    // =========================================================================
+    const Sound = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', gainVal = 0.12, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playNoise(duration = 0.14, gainVal = 0.07, filterFreq = 1800) {
+        const c = ensureCtx();
+        if (!c) return;
+        const bufferSize = Math.floor(c.sampleRate * duration);
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = filterFreq;
+        const g = c.createGain();
+        g.gain.setValueAtTime(gainVal, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + duration);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(c.destination);
+        src.start();
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() { enabled = !enabled; return enabled; },
+        click() { playTone(560, 0.07, 'triangle', 0.08); },
+        fold() { playNoise(0.18, 0.06, 950); playTone(320, 0.12, 'sine', 0.05); },
+        snip() { playNoise(0.11, 0.11, 3400); playTone(1200, 0.06, 'sawtooth', 0.04); },
+        snap() { playTone(660, 0.12, 'triangle', 0.11); playTone(990, 0.16, 'sine', 0.09, 0.05); },
+        somber() {
+          playTone(220, 0.7, 'sine', 0.09, 0);
+          playTone(261.6, 0.7, 'sine', 0.08, 0.08);
+          playTone(311.1, 0.85, 'triangle', 0.06, 0.16);
+        },
+        triumph() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => playTone(n, 0.55, 'triangle', 0.1, i * 0.09));
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. SINGLE SOURCE OF TRUTH: 9 EXACT PAPER PIECES & 4 WORD FORMATIONS
+    // =========================================================================
+    // Unit scale: 1 unit = 36 px in SVG coordinate space
+    const U = 36;
+
+    const PIECES = [
+      {
+        id: 'cross',
+        name: '紅色十字架',
+        color: '#E52421',
+        stroke: '#7f1d1d',
+        role: '核心主角！沒有它只能拼出「死亡」與「HELL」，加上它立即化為「永生」。',
+        symRot: 360,
+        flipInv: true,
+        // 5u wide x 7u tall, centered at (0,0)
+        pts: [
+          [-0.5, -3.5], [0.5, -3.5], [0.5, -1.5], [2.5, -1.5],
+          [2.5, -0.5], [0.5, -0.5], [0.5, 3.5], [-0.5, 3.5],
+          [-0.5, -0.5], [-2.5, -0.5], [-2.5, -1.5], [-0.5, -1.5]
+        ]
+      },
+      {
+        id: 'sq_peach',
+        name: '淺橙小方塊',
+        color: '#F5B082',
+        stroke: '#9a3412',
+        role: '原位於紙張左上角 → 組成「死」的點、「H」的中橫、「永」的頂點。',
+        symRot: 90,
+        flipInv: true,
+        pts: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]
+      },
+      {
+        id: 'l_brown',
+        name: '深啡小角塊',
+        color: '#8B4513',
+        stroke: '#431407',
+        role: '原包圍左上小方塊 → 組成「死」的內筆、「E」的上半、「永」的左翼。',
+        symRot: 360,
+        flipInv: false,
+        // 2x2 L-bracket (outer corner at +1,+1 => ┘)
+        pts: [[0, -1], [1, -1], [1, 1], [-1, 1], [-1, 0], [0, 0]]
+      },
+      {
+        id: 'l_magenta',
+        name: '桃紅小角塊',
+        color: '#D1008F',
+        stroke: '#701a75',
+        role: '原包圍右上小方塊 → 組成「亡」的彎鉤、「E」的下半、「永」的右翼。',
+        symRot: 360,
+        flipInv: false,
+        // 2x2 L-bracket (outer corner at -1,+1 => └)
+        pts: [[-1, -1], [0, -1], [0, 0], [1, 0], [1, 1], [-1, 1]]
+      },
+      {
+        id: 'sq_pink',
+        name: '粉紅小方塊',
+        color: '#F49AC1',
+        stroke: '#9d174d',
+        role: '原位於紙張右上角 → 組成「亡」的頂點、「E」的中橫、「永」的左小點。',
+        symRot: 90,
+        flipInv: true,
+        pts: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]
+      },
+      {
+        id: 'l_blue',
+        name: '深藍長角塊',
+        color: '#2E6DA4',
+        stroke: '#1e3a8a',
+        role: '原緊貼十字架左下 → 組成「死」的斜撇、「L」字母、「永」的中央豎鉤。',
+        symRot: 360,
+        flipInv: false,
+        // 2x4 inverted L (┐)
+        pts: [[-1, -2], [1, -2], [1, 2], [0, 2], [0, -1], [-1, -1]]
+      },
+      {
+        id: 'bar_dgreen',
+        name: '深綠長條',
+        color: '#4A7C38',
+        stroke: '#14532d',
+        role: '原在紙張左下邊 → 組成「死」的頂橫、「H」的右豎、「生」的左下底座。',
+        symRot: 180,
+        flipInv: true,
+        pts: [[-0.5, -1.5], [0.5, -1.5], [0.5, 1.5], [-0.5, 1.5]]
+      },
+      {
+        id: 'l_lblue',
+        name: '淺藍長角塊',
+        color: '#9CC3E6',
+        stroke: '#1d4ed8',
+        role: '原緊貼十字架右下 → 組成「死」的右匕、「L」字母、「生」的上橫撇。',
+        symRot: 360,
+        flipInv: false,
+        // 2x4 inverted L (┌)
+        pts: [[-1, -2], [1, -2], [1, -1], [0, -1], [0, 2], [-1, 2]]
+      },
+      {
+        id: 'bar_lgreen',
+        name: '淺綠長條',
+        color: '#9CC57D',
+        stroke: '#365314',
+        role: '原在紙張右下邊 → 組成「亡」的橫筆、「H」的左豎、「生」的右下底座。',
+        symRot: 180,
+        flipInv: true,
+        pts: [[-0.5, -1.5], [0.5, -1.5], [0.5, 1.5], [-0.5, 1.5]]
+      }
+    ];
+
+    function piecePathD(piece, shrink = 0.04) {
+      return piece.pts
+        .map(([px, py], i) => `${i === 0 ? 'M' : 'L'} ${(px * U).toFixed(1)},${(py * U).toFixed(1)}`)
+        .join(' ') + ' Z';
+    }
+
+    // Target poses in grid units (x, y, rot in deg, flipX boolean, docked boolean)
+    // Carefully verified to match the uploaded diagram!
+    const FORMATIONS = {
+      unfold: {
+        badge: '全部 9 塊紙片 · 原始長方形',
+        heading: '一刀展開：正中央出現紅色十字架！',
+        caption: '這 9 塊紙片原本嚴絲合縫地拼成一張長方形紙，一刀剪開後，十字架就在正中間。',
+        theme: '',
+        used: 9,
+        poses: {
+          cross:      { x: 0,    y: 0,    rot: 0, flipX: false },
+          sq_peach:   { x: -2.05, y: -3.05, rot: 0, flipX: false },
+          l_brown:    { x: -1.55, y: -2.55, rot: 0, flipX: false },
+          l_magenta:  { x: 1.55,  y: -2.55, rot: 0, flipX: false },
+          sq_pink:    { x: 2.05,  y: -3.05, rot: 0, flipX: false },
+          l_blue:     { x: -1.55, y: 1.55,  rot: 0, flipX: false },
+          bar_dgreen: { x: -2.05, y: 2.05,  rot: 0, flipX: false },
+          l_lblue:    { x: 1.55,  y: 1.55,  rot: 0, flipX: false },
+          bar_lgreen: { x: 2.05,  y: 2.05,  rot: 0, flipX: false }
+        }
+      },
+      death: {
+        badge: '沒有十字架 · 僅餘 8 塊碎紙',
+        heading: '沒有十字架 → 只能拼出「死亡」',
+        caption: '把十字架擱置一旁，剩下的 8 塊碎紙一片不多、一片不少，正好拼出「死亡」二字。',
+        theme: 'theme-death',
+        used: 8,
+        poses: {
+          cross:      { x: -7.7, y: 0.1, rot: 0, flipX: false, docked: true, scale: 0.58 },
+          // 「死」 (left character around x = -1.6)
+          bar_dgreen: { x: -2.2, y: -2.8, rot: 90, flipX: false },
+          l_blue:     { x: -3.1, y: 0.25, rot: 45, flipX: false },
+          l_brown:    { x: -3.9, y: -0.75, rot: 135, flipX: false },
+          l_lblue:    { x: -0.9, y: 0.2,  rot: 180, flipX: true }, // flipped ┌ rotated 180° = └ (vertical left + bottom right)
+          sq_peach:   { x: 0.25, y: -0.55, rot: 45, flipX: false },
+          // 「亡」 (right character around x = +3.3)
+          sq_pink:    { x: 3.1,  y: -1.9, rot: 0, flipX: false },
+          bar_lgreen: { x: 3.1,  y: -0.75, rot: 90, flipX: false },
+          l_magenta:  { x: 3.1,  y: 1.0,  rot: 0, flipX: false }
+        }
+      },
+      hell: {
+        badge: '沒有十字架 · 僅餘 8 塊碎紙',
+        heading: '沒有十字架 → 也能拼出「HELL（地獄）」',
+        caption: '同樣沒有十字架的 8 塊紙片重新排列，竟拼出英文「HELL（地獄）」！',
+        theme: 'theme-hell',
+        used: 8,
+        poses: {
+          cross:      { x: -7.7, y: 0.1, rot: 0, flipX: false, docked: true, scale: 0.58 },
+          // H
+          bar_lgreen: { x: -4.2, y: 0.4,  rot: 0, flipX: false },
+          sq_peach:   { x: -3.15, y: 0.4, rot: 0, flipX: false },
+          bar_dgreen: { x: -2.1, y: 0.4,  rot: 0, flipX: false },
+          // E
+          l_brown:    { x: -0.35, y: -1.05, rot: 180, flipX: false }, // ┌
+          l_magenta:  { x: -0.35, y: 1.05,  rot: 0,   flipX: false }, // └
+          sq_pink:    { x: 0.15,  y: 0.0,   rot: 0,   flipX: false },
+          // L (light blue)
+          l_lblue:    { x: 2.15,  y: 0.0,   rot: 180, flipX: true },  // └
+          // L (dark blue)
+          l_blue:     { x: 4.45,  y: 0.0,   rot: 180, flipX: false }  // └
+        }
+      },
+      eternal: {
+        badge: '有十字架 · 全部 9 塊圓滿拼合！',
+        heading: '放回十字架 → 就有「永生」！',
+        caption: '只要把十字架放回生命中，原本拼出死亡與地獄的 8 塊碎紙，加上十字架竟然一片不差地拼出「永生」！',
+        theme: 'theme-eternal',
+        used: 9,
+        poses: {
+          // 「永」 (left character around x = -3.4)
+          sq_peach:   { x: -3.4, y: -2.25, rot: 0,   flipX: false },
+          l_blue:     { x: -3.65, y: 0.65, rot: 0,   flipX: false }, // ┐
+          l_brown:    { x: -5.3, y: 0.6,   rot: -45, flipX: false }, // >
+          l_magenta:  { x: -1.75, y: 0.6,  rot: 45,  flipX: false }, // <
+          sq_pink:    { x: -4.65, y: 2.15, rot: 0,   flipX: false },
+          // 「生」 (right character around x = +2.8, centered on inverted Red Cross!)
+          cross:      { x: 2.8,  y: 0.0,   rot: 180, flipX: false },
+          l_lblue:    { x: 2.45, y: -1.75, rot: -90, flipX: false }, // upper 撇 + upper horizontal
+          bar_dgreen: { x: 1.28, y: 3.95,  rot: 90,  flipX: false },
+          bar_lgreen: { x: 4.32, y: 3.95,  rot: 90,  flipX: false }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. APP STATE & NAVIGATION
+    // =========================================================================
+    const state = {
+      activeTab: 'story',
+      storyBeat: 0,
+      foldStep: 1, // 1..5
+      foldT: 0,    // 0..1
+      foldAnimId: null,
+      foldAutoPlaying: false,
+      cutProgress: 0, // 0..1
+      cutDone: false,
+      unfoldT: 0,
+      unfolded: false,
+      morphMode: 'unfold',
+      slowMo: false,
+      morphAutoTimer: null,
+      puzzleMode: 'death',
+      showGhost: true,
+      selectedPieceId: null,
+      puzzleItems: {} // id -> { x, y, rot, flipX, locked }
+    };
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      stopFoldAnim();
+      stopAutoStoryShow();
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-amber-500 text-white shadow-sm'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-white';
+      });
+
+      if (tab === 'story') {
+        document.body.className = 'antialiased selection:bg-amber-400/30 selection:text-amber-100';
+        renderStoryBeat();
+      } else if (tab === 'fold') {
+        document.body.className = 'antialiased selection:bg-amber-400/30 selection:text-amber-100';
+        resizeFoldCanvas();
+        renderFoldStepUI();
+        drawFoldCanvas();
+      } else if (tab === 'morph') {
+        applyMorphMode(state.morphMode, false);
+      } else if (tab === 'puzzle') {
+        document.body.className = 'antialiased selection:bg-amber-400/30 selection:text-amber-100';
+        renderPuzzle();
+      }
+      Sound.click();
+    }
+
+    // =========================================================================
+    // 4. STAGE 1: STORY PREVIEW
+    // =========================================================================
+    const STORY_BEATS = [
+      {
+        title: '一張紙、一把剪刀，<br />只能直直剪<span class="text-amber-600">一刀</span>！',
+        body: '相傳從前有一位基督徒被關在監獄裡。典獄長丟給他一張長方形紙和一把剪刀，冷笑著挑戰：「如果你信的神是真的，祂就教你用直線<strong class="text-slate-900">一刀</strong>剪出一個十字架，我就放了你！」',
+        caption: '十字架有 12 條邊、8 個直角，真的能一刀剪出嗎？',
+        mode: 'paper'
+      },
+      {
+        title: '摺疊 4 次，直直剪下<span class="text-red-600">關鍵一刀</span>！',
+        body: '他靜下心來禱告，接著將紙對角摺出小屋形，再連續對摺兩次，最後毫不猶豫地拿起剪刀<strong class="text-slate-900">直直剪下一刀</strong>——展開之後，正中央竟然是一個工整的十字架！',
+        caption: '透過對稱摺疊，12 條邊全部重疊在同一條直線上！',
+        mode: 'cross'
+      },
+      {
+        title: '更奇妙的是剩下的 <span class="text-emerald-600">8 塊碎紙</span>…',
+        body: '如果把十字架拿走，剩下的 8 塊紙片只能拼出<strong class="text-rose-600">「死亡」</strong>或<strong class="text-orange-600">「HELL（地獄）」</strong>；但只要把十字架放回來，全部 9 塊紙片一片不差地拼出<strong class="text-amber-600">「永生」</strong>！',
+        caption: '沒有十字架：死亡 / HELL　｜　有十字架：永生',
+        mode: 'eternal'
+      }
+    ];
+
+    function renderStoryBeat() {
+      const b = STORY_BEATS[state.storyBeat];
+      document.getElementById('storyTitle').innerHTML = b.title;
+      document.getElementById('storyBody').innerHTML = b.body;
+      document.getElementById('storyCaptionBadge').textContent = b.caption;
+
+      document.querySelectorAll('.beat-dot').forEach((d, idx) => {
+        d.className = idx === state.storyBeat
+          ? 'beat-dot h-2.5 rounded-full transition-all bg-amber-500 w-9'
+          : 'beat-dot h-2.5 rounded-full transition-all bg-slate-300 w-2.5 hover:bg-slate-400';
+      });
+
+      const svg = document.getElementById('storyPreviewSvg');
+      if (b.mode === 'paper') {
+        svg.innerHTML = `
+          <rect x="-85" y="-118" width="170" height="236" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+          <line x1="-85" y1="52" x2="85" y2="-118" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6" />
+          <circle cx="0" cy="-33" r="24" fill="rgba(245,158,11,0.18)" />
+          <text x="0" y="-27" text-anchor="middle" fill="#b45309" font-size="14" font-weight="900">摺 1</text>
+          <text x="0" y="95" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">A4 / A5 長方形紙</text>
+        `;
+      } else if (b.mode === 'cross') {
+        const crossP = PIECES[0];
+        svg.innerHTML = `
+          <circle cx="0" cy="0" r="125" fill="rgba(239,68,68,0.16)" />
+          <g transform="scale(0.95)">
+            <path d="${piecePathD(crossP)}" fill="#E52421" stroke="#fecaca" stroke-width="2.5" class="cross-glow" />
+          </g>
+        `;
+      } else {
+        svg.innerHTML = `
+          <circle cx="0" cy="0" r="135" fill="rgba(251,191,36,0.22)" />
+          <text x="-66" y="18" text-anchor="middle" fill="#0284c7" font-size="78" font-weight="900">永</text>
+          <text x="66" y="18" text-anchor="middle" fill="#d97706" font-size="78" font-weight="900">生</text>
+          <text x="0" y="92" text-anchor="middle" fill="#92400e" font-size="16" font-weight="700">9 塊紙片 · 一片不少</text>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. STAGE 2: 2.5D INTERACTIVE PAPER FOLDING & SCISSOR CUT CANVAS
+    // =========================================================================
+    const FOLD_STEPS = [
+      {
+        step: 1,
+        title: '左上角向右下方摺',
+        short: '1. 左上角對齊右邊',
+        tip: '將長方形紙直放，把「左上角」向右下方斜摺（45°），讓原本的頂邊完全貼齊右邊，壓實斜摺痕。'
+      },
+      {
+        step: 2,
+        title: '右上角向左下方摺成「小屋」',
+        short: '2. 右上角摺成小屋形',
+        tip: '把頂端尖尖的「右上角」向左下方摺，讓右上角對齊左邊的轉角處，整張紙就會變成一間對稱的「小房子」！'
+      },
+      {
+        step: 3,
+        title: '沿中線由左向右對摺',
+        short: '3. 左右對摺成半間屋',
+        tip: '沿著小屋正中央的垂直中線，把左半邊向右對摺，使左右兩邊完全重合。'
+      },
+      {
+        step: 4,
+        title: '再次由左向右對摺',
+        short: '4. 再對摺成細長條',
+        tip: '把剛才摺好的半間小屋，沿著中央垂直線再由左向右對摺一次，變成一條厚實的長紙條。'
+      },
+      {
+        step: 5,
+        title: '關鍵一刀！直直剪開並展開',
+        short: '5. 剪刀直直剪一刀',
+        tip: '拿起剪刀，沿著紅色的虛線從下往上直直剪一刀！剪開後不要丟掉任何碎紙，全部展開就能看見十字架！'
+      }
+    ];
+
+    const foldCanvas = document.getElementById('foldCanvas');
+    const fctx = foldCanvas.getContext('2d');
+
+    function resizeFoldCanvas() {
+      const rect = foldCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      foldCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      foldCanvas.height = Math.max(225, Math.floor(rect.height * dpr));
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function buildFoldStepList() {
+      const container = document.getElementById('foldStepList');
+      container.innerHTML = FOLD_STEPS.map(s => `
+        <button data-fstep="${s.step}" class="fstep-item w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold">${s.short}</span>
+          <span class="text-[11px] opacity-75">Step ${s.step}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.fstep-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToFoldStep(Number(btn.dataset.fstep), true);
+        });
+      });
+    }
+
+    function renderFoldStepUI() {
+      const info = FOLD_STEPS[state.foldStep - 1];
+      document.getElementById('foldStepBadge').textContent = `步驟 ${info.step} / 5`;
+      document.getElementById('foldStepTitle').textContent = info.title;
+      document.getElementById('foldTipText').textContent = info.tip;
+
+      document.querySelectorAll('.fstep-item').forEach(btn => {
+        const active = Number(btn.dataset.fstep) === state.foldStep;
+        btn.className = active
+          ? 'fstep-item w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-center justify-between gap-2 bg-amber-50 border-amber-400 text-amber-900 shadow-sm'
+          : 'fstep-item w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-center justify-between gap-2 bg-white border-slate-200 text-slate-700 hover:bg-slate-50';
+      });
+
+      document.getElementById('foldPrevBtn').disabled = state.foldStep === 1;
+      document.getElementById('foldNextBtn').innerHTML = state.foldStep === 5
+        ? '<span>前往魔術拼字</span><i data-lucide="sparkles" class="w-4 h-4"></i>'
+        : '<span>下一步</span><i data-lucide="chevron-right" class="w-4 h-4"></i>';
+      lucide.createIcons();
+
+      const isCutStep = state.foldStep === 5;
+      document.getElementById('foldScrubberWrap').classList.toggle('hidden', isCutStep);
+      document.getElementById('cutControlOverlay').classList.toggle('hidden', !isCutStep || state.cutDone);
+      document.getElementById('unfoldOverlay').classList.toggle('hidden', !isCutStep || !state.cutDone);
+
+      if (isCutStep && state.cutDone) {
+        document.getElementById('unfoldTriggerBtn').classList.toggle('hidden', state.unfolded);
+        document.getElementById('goToMorphBtn').classList.toggle('hidden', !state.unfolded);
+        document.getElementById('unfoldStatusText').textContent = state.unfolded
+          ? '奇蹟出現！正中央是紅色十字架，加上周圍 8 塊共 9 塊紙片！'
+          : '成功剪開了！點擊「展開紙片」見證奇蹟！';
+      }
+
+      document.getElementById('foldScrubber').value = Math.round(state.foldT * 100);
+      document.getElementById('foldPercentLabel').textContent = `${Math.round(state.foldT * 100)}%`;
+      document.getElementById('cutSlider').value = Math.round(state.cutProgress * 100);
+      document.getElementById('cutPercentLabel').textContent = `${Math.round(state.cutProgress * 100)}%`;
+    }
+
+    function stopFoldAnim() {
+      if (state.foldAnimId) {
+        cancelAnimationFrame(state.foldAnimId);
+        state.foldAnimId = null;
+      }
+      state.foldAutoPlaying = false;
+      document.getElementById('foldAutoPlayBtn').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i><span>自動示範</span>';
+      lucide.createIcons();
+    }
+
+    function goToFoldStep(step, animateNow = false) {
+      stopFoldAnim();
+      state.foldStep = Math.max(1, Math.min(5, step));
+      state.foldT = 0;
+      if (state.foldStep < 5) {
+        state.cutProgress = 0;
+        state.cutDone = false;
+        state.unfoldT = 0;
+        state.unfolded = false;
+      }
+      renderFoldStepUI();
+      drawFoldCanvas();
+      if (animateNow && state.foldStep < 5) {
+        animateCurrentFoldStep();
+      }
+    }
+
+    function animateCurrentFoldStep(onDone) {
+      stopFoldAnim();
+      Sound.fold();
+      const start = performance.now();
+      const dur = 1150;
+      function frame(now) {
+        const p = Math.min(1, (now - start) / dur);
+        // Smooth easeInOutCubic
+        state.foldT = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        document.getElementById('foldScrubber').value = Math.round(state.foldT * 100);
+        document.getElementById('foldPercentLabel').textContent = `${Math.round(state.foldT * 100)}%`;
+        drawFoldCanvas();
+        if (p < 1) {
+          state.foldAnimId = requestAnimationFrame(frame);
+        } else {
+          state.foldAnimId = null;
+          if (onDone) onDone();
+        }
+      }
+      state.foldAnimId = requestAnimationFrame(frame);
+    }
+
+    function runAutoPlayAllFolds() {
+      if (state.foldAutoPlaying) {
+        stopFoldAnim();
+        return;
+      }
+      state.foldAutoPlaying = true;
+      document.getElementById('foldAutoPlayBtn').innerHTML = '<i data-lucide="square" class="w-3.5 h-3.5"></i><span>停止示範</span>';
+      lucide.createIcons();
+
+      let cur = 1;
+      function next() {
+        if (!state.foldAutoPlaying) return;
+        state.foldStep = cur;
+        state.foldT = 0;
+        state.cutProgress = 0;
+        state.cutDone = false;
+        state.unfoldT = 0;
+        state.unfolded = false;
+        renderFoldStepUI();
+        drawFoldCanvas();
+
+        if (cur < 5) {
+          Sound.fold();
+          const start = performance.now();
+          const dur = 1150;
+          function tick(now) {
+            if (!state.foldAutoPlaying) return;
+            const p = Math.min(1, (now - start) / dur);
+            state.foldT = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            document.getElementById('foldScrubber').value = Math.round(state.foldT * 100);
+            document.getElementById('foldPercentLabel').textContent = `${Math.round(state.foldT * 100)}%`;
+            drawFoldCanvas();
+            if (p < 1) {
+              state.foldAnimId = requestAnimationFrame(tick);
+            } else {
+              cur++;
+              setTimeout(next, 500);
+            }
+          }
+          state.foldAnimId = requestAnimationFrame(tick);
+        } else {
+          // Step 5: auto snip then unfold!
+          animateCut(() => {
+            if (!state.foldAutoPlaying) return;
+            setTimeout(() => {
+              animateUnfold(() => {
+                stopFoldAnim();
+              });
+            }, 450);
+          });
+        }
+      }
+      next();
+    }
+
+    function animateCut(onDone) {
+      if (state.cutDone) return;
+      Sound.snip();
+      const start = performance.now();
+      const dur = 850;
+      function frame(now) {
+        const p = Math.min(1, (now - start) / dur);
+        state.cutProgress = p;
+        document.getElementById('cutSlider').value = Math.round(p * 100);
+        document.getElementById('cutPercentLabel').textContent = `${Math.round(p * 100)}%`;
+        drawFoldCanvas();
+        if (p < 1) {
+          state.foldAnimId = requestAnimationFrame(frame);
+        } else {
+          state.cutDone = true;
+          Sound.snap();
+          renderFoldStepUI();
+          drawFoldCanvas();
+          if (onDone) onDone();
+        }
+      }
+      state.foldAnimId = requestAnimationFrame(frame);
+    }
+
+    function animateUnfold(onDone) {
+      if (state.unfolded) return;
+      Sound.triumph();
+      const start = performance.now();
+      const dur = 1100;
+      function frame(now) {
+        const p = Math.min(1, (now - start) / dur);
+        state.unfoldT = 1 - Math.pow(1 - p, 3);
+        drawFoldCanvas();
+        if (p < 1) {
+          state.foldAnimId = requestAnimationFrame(frame);
+        } else {
+          state.unfolded = true;
+          renderFoldStepUI();
+          drawFoldCanvas();
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 55, spread: 70, origin: { y: 0.6 }, colors: ['#ef4444', '#fbbf24', '#38bdf8', '#34d399'] });
+          }
+          if (onDone) onDone();
+        }
+      }
+      state.foldAnimId = requestAnimationFrame(frame);
+    }
+
+    // Helper: reflect a 2D point across a line (ax,ay)->(bx,by) with 3D fold angle theta in [0, PI]
+    function foldPoint(px, py, ax, ay, bx, by, theta) {
+      const dx = bx - ax, dy = by - ay;
+      const len2 = dx * dx + dy * dy;
+      const t = ((px - ax) * dx + (py - ay) * dy) / len2;
+      const fx = ax + t * dx, fy = ay + t * dy; // foot of perpendicular
+      const vx = px - fx, vy = py - fy;
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      // Slight perspective lift along y for 2.5D depth feel
+      const lift = sinT * Math.hypot(vx, vy) * 0.14;
+      return [fx + vx * cosT, fy + vy * cosT - lift];
+    }
+
+    function drawPoly(pts, fill, stroke = '#94a3b8', lineWidth = 1.6, shadow = false) {
+      fctx.save();
+      if (shadow) {
+        fctx.shadowColor = 'rgba(0,0,0,0.45)';
+        fctx.shadowBlur = 14;
+        fctx.shadowOffsetY = 6;
+      }
+      fctx.beginPath();
+      pts.forEach(([x, y], i) => i === 0 ? fctx.moveTo(x, y) : fctx.lineTo(x, y));
+      fctx.closePath();
+      fctx.fillStyle = fill;
+      fctx.fill();
+      fctx.shadowColor = 'transparent';
+      fctx.strokeStyle = stroke;
+      fctx.lineWidth = lineWidth;
+      fctx.lineJoin = 'round';
+      fctx.stroke();
+      fctx.restore();
+    }
+
+    function drawDashedCrease(x1, y1, x2, y2, color = '#f59e0b', width = 2.5) {
+      fctx.save();
+      fctx.beginPath();
+      fctx.setLineDash([7, 5]);
+      fctx.moveTo(x1, y1);
+      fctx.lineTo(x2, y2);
+      fctx.strokeStyle = color;
+      fctx.lineWidth = width;
+      fctx.stroke();
+      fctx.restore();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color = '#f59e0b') {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      fctx.save();
+      fctx.strokeStyle = color;
+      fctx.fillStyle = color;
+      fctx.lineWidth = 3;
+      fctx.beginPath();
+      fctx.moveTo(x1, y1);
+      fctx.lineTo(x2, y2);
+      fctx.stroke();
+      fctx.beginPath();
+      fctx.moveTo(x2, y2);
+      fctx.lineTo(x2 - 11 * Math.cos(ang - 0.45), y2 - 11 * Math.sin(ang - 0.45));
+      fctx.lineTo(x2 - 11 * Math.cos(ang + 0.45), y2 - 11 * Math.sin(ang + 0.45));
+      fctx.closePath();
+      fctx.fill();
+      fctx.restore();
+    }
+
+    function drawFoldCanvas() {
+      const cw = foldCanvas.clientWidth || 500;
+      const ch = foldCanvas.clientHeight || 375;
+      fctx.clearRect(0, 0, cw, ch);
+
+      // Subtle sunlit blueprint grid
+      fctx.save();
+      fctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      fctx.lineWidth = 1;
+      for (let gx = 0; gx < cw; gx += 28) {
+        fctx.beginPath(); fctx.moveTo(gx, 0); fctx.lineTo(gx, ch); fctx.stroke();
+      }
+      for (let gy = 0; gy < ch; gy += 28) {
+        fctx.beginPath(); fctx.moveTo(0, gy); fctx.lineTo(cw, gy); fctx.stroke();
+      }
+      fctx.restore();
+
+      // If Step 5 and unfolding is active/done, render the 9 colorful pieces blooming open!
+      if (state.foldStep === 5 && (state.unfoldT > 0 || state.unfolded)) {
+        const t = state.unfolded ? 1 : state.unfoldT;
+        const scale = Math.min(cw / 320, (ch - 80) / 280);
+        const cx = cw / 2;
+        const cy = ch / 2 - 22;
+
+        fctx.save();
+        fctx.translate(cx, cy);
+        // Scale horizontally from narrow folded strip (0.25) to full open (1.0)
+        fctx.scale(scale * (0.28 + 0.72 * t), scale * (0.88 + 0.12 * t));
+
+        const unfoldPoses = FORMATIONS.unfold.poses;
+        PIECES.forEach(p => {
+          const pose = unfoldPoses[p.id];
+          const spread = 1 + (1 - t) * 0.02 + t * 0.06;
+          fctx.save();
+          fctx.translate(pose.x * U * spread, pose.y * U * spread);
+          if (p.id === 'cross') {
+            fctx.shadowColor = 'rgba(251, 191, 36, 0.7)';
+            fctx.shadowBlur = 18 * t;
+          }
+          fctx.beginPath();
+          p.pts.forEach(([px, py], i) => {
+            if (i === 0) fctx.moveTo(px * U, py * U);
+            else fctx.lineTo(px * U, py * U);
+          });
+          fctx.closePath();
+          fctx.fillStyle = p.color;
+          fctx.fill();
+          fctx.strokeStyle = '#ffffff';
+          fctx.lineWidth = 1.6;
+          fctx.stroke();
+          fctx.restore();
+        });
+        fctx.restore();
+        return;
+      }
+
+      // Paper geometry: 5:7 portrait sheet centered in canvas
+      const maxH = ch * (state.foldStep === 5 ? 0.66 : 0.76);
+      const W = Math.min(cw * 0.42, maxH / 1.4);
+      const H = W * 1.4;
+      const x0 = cw / 2 - W / 2;
+      const y0 = ch / 2 - H / 2 - (state.foldStep === 5 ? 24 : 4);
+
+      const paperFront = '#ffffff';
+      const paperBack = '#fef3c7';
+      const paperShadowFill = '#f1f5f9';
+      const theta = state.foldT * Math.PI;
+      const isBack = theta > Math.PI / 2;
+
+      if (state.foldStep === 1) {
+        // Base pentagon (stays flat): (x0, y0+W), (x0+W, y0), (x0+W, y0+H), (x0, y0+H)
+        drawPoly([[x0, y0 + W], [x0 + W, y0], [x0 + W, y0 + H], [x0, y0 + H]], paperFront, '#94a3b8', 1.8, true);
+        // Moving flap: top-left triangle (x0, y0), (x0+W, y0), (x0, y0+W) folding over crease (x0, y0+W)-(x0+W, y0)
+        const pTopLeft = foldPoint(x0, y0, x0, y0 + W, x0 + W, y0, theta);
+        drawPoly([[x0, y0 + W], pTopLeft, [x0 + W, y0]], isBack ? paperBack : paperFront, '#64748b', 1.8, true);
+        drawDashedCrease(x0, y0 + W, x0 + W, y0, '#f59e0b', 2.6);
+        if (state.foldT < 0.25) {
+          drawArrow(x0 + W * 0.28, y0 + W * 0.28, x0 + W * 0.56, y0 + W * 0.56, '#f59e0b');
+        }
+      } else if (state.foldStep === 2) {
+        // After Step 1: pentagon (x0, y0+W)-(x0+W, y0)-(x0+W, y0+H)-(x0, y0+H)
+        // Base that stays flat during Step 2: house shape!
+        // Peak (x0+W/2, y0+W/2), right corner (x0+W, y0+W), bottom-right (x0+W, y0+H), bottom-left (x0, y0+H), left corner (x0, y0+W)
+        drawPoly([
+          [x0 + W / 2, y0 + W / 2],
+          [x0 + W, y0 + W],
+          [x0 + W, y0 + H],
+          [x0, y0 + H],
+          [x0, y0 + W]
+        ], paperFront, '#94a3b8', 1.8, true);
+        // Horizontal crease line across house base
+        drawDashedCrease(x0, y0 + W, x0 + W, y0 + W, 'rgba(148,163,184,0.55)', 1.2);
+        // Moving flap: top-right triangle (x0+W/2, y0+W/2), (x0+W, y0), (x0+W, y0+W) folding over (x0+W/2, y0+W/2)-(x0+W, y0+W)
+        const pTopRight = foldPoint(x0 + W, y0, x0 + W / 2, y0 + W / 2, x0 + W, y0 + W, theta);
+        drawPoly([[x0 + W / 2, y0 + W / 2], pTopRight, [x0 + W, y0 + W]], isBack ? paperBack : paperShadowFill, '#64748b', 1.8, true);
+        drawDashedCrease(x0 + W / 2, y0 + W / 2, x0 + W, y0 + W, '#f59e0b', 2.6);
+        if (state.foldT < 0.25) {
+          drawArrow(x0 + W * 0.88, y0 + W * 0.32, x0 + W * 0.62, y0 + W * 0.62, '#f59e0b');
+        }
+      } else if (state.foldStep === 3) {
+        // House shape folding left half onto right half along x = x0 + W/2
+        const mx = x0 + W / 2;
+        // Right half (stays flat)
+        drawPoly([
+          [mx, y0 + W / 2], [x0 + W, y0 + W], [x0 + W, y0 + H], [mx, y0 + H]
+        ], paperFront, '#94a3b8', 1.8, true);
+        // Moving left half
+        const pL1 = foldPoint(x0, y0 + W, mx, y0 + W / 2, mx, y0 + H, theta);
+        const pL2 = foldPoint(x0, y0 + H, mx, y0 + W / 2, mx, y0 + H, theta);
+        drawPoly([
+          [mx, y0 + W / 2], pL1, pL2, [mx, y0 + H]
+        ], isBack ? paperBack : paperFront, '#64748b', 1.8, true);
+        drawDashedCrease(mx, y0 + W / 2, mx, y0 + H, '#f59e0b', 2.6);
+        if (state.foldT < 0.25) {
+          drawArrow(x0 + W * 0.18, y0 + H * 0.62, x0 + W * 0.44, y0 + H * 0.62, '#f59e0b');
+        }
+      } else if (state.foldStep === 4) {
+        // Half-house centered nicely: shift left by W/4
+        const ox = cw / 2 - W / 4;
+        const hw = W / 2;
+        const midX = ox + hw * 0.5;
+        // Right half of the half-house (stays flat)
+        drawPoly([
+          [midX, y0 + W * 0.75], [ox + hw, y0 + W], [ox + hw, y0 + H], [midX, y0 + H]
+        ], paperFront, '#94a3b8', 1.8, true);
+        // Moving left half (taller spine on left!)
+        const pTop = foldPoint(ox, y0 + W * 0.5, midX, y0 + W * 0.75, midX, y0 + H, theta);
+        const pBot = foldPoint(ox, y0 + H, midX, y0 + W * 0.75, midX, y0 + H, theta);
+        drawPoly([
+          pTop, [midX, y0 + W * 0.75], [midX, y0 + H], pBot
+        ], isBack ? paperBack : paperFront, '#64748b', 1.8, true);
+        drawDashedCrease(midX, y0 + W * 0.75, midX, y0 + H, '#f59e0b', 2.6);
+        if (state.foldT < 0.25) {
+          drawArrow(ox + hw * 0.14, y0 + H * 0.75, ox + hw * 0.44, y0 + H * 0.75, '#f59e0b');
+        }
+      } else if (state.foldStep === 5) {
+        // Final folded narrow strip centered, with interactive vertical cut line!
+        const stripW = W * 0.34;
+        const sx = cw / 2 - stripW / 2;
+        const topY = y0 + W * 0.45;
+        const midSlopeY = y0 + W * 0.72;
+        const botY = y0 + H;
+        const cutX = sx + stripW * 0.62;
+        const sep = state.cutDone ? 18 : state.cutProgress * 6;
+
+        // Left main part (contains the Cross!)
+        drawPoly([
+          [sx - sep * 0.3, midSlopeY],
+          [cutX - sep * 0.3, topY],
+          [cutX - sep * 0.3, botY],
+          [sx - sep * 0.3, botY]
+        ], paperFront, '#94a3b8', 2, true);
+
+        // Right cut-off flap (contains the 8 surrounding pieces!)
+        drawPoly([
+          [cutX + sep, topY + (midSlopeY - topY) * 0.85],
+          [sx + stripW + sep, midSlopeY + 18],
+          [sx + stripW + sep, botY],
+          [cutX + sep, botY]
+        ], paperBack, '#64748b', 2, true);
+
+        // Cut line
+        const cutBottom = botY + 12;
+        const cutTop = topY - 12;
+        const curY = cutBottom - (cutBottom - cutTop) * state.cutProgress;
+
+        // Remaining dashed red line above scissors
+        if (state.cutProgress < 1) {
+          drawDashedCrease(cutX, cutTop, cutX, curY, '#ef4444', 3);
+        }
+        // Already cut glowing trail below scissors
+        if (state.cutProgress > 0) {
+          fctx.save();
+          fctx.beginPath();
+          fctx.moveTo(cutX, cutBottom);
+          fctx.lineTo(cutX, curY);
+          fctx.strokeStyle = '#fbbf24';
+          fctx.lineWidth = 3;
+          fctx.shadowColor = '#fbbf24';
+          fctx.shadowBlur = 10;
+          fctx.stroke();
+          fctx.restore();
+        }
+
+        // Scissors Icon at curY
+        fctx.save();
+        fctx.font = '28px sans-serif';
+        fctx.textAlign = 'center';
+        fctx.textBaseline = 'middle';
+        fctx.translate(cutX, curY);
+        fctx.rotate(-Math.PI / 2);
+        fctx.fillText('✂️', 0, 0);
+        fctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 6. STAGE 3: KINETIC WORD MORPHING SHOWCASE
+    // =========================================================================
+    function initMorphSvg() {
+      const layer = document.getElementById('morphPiecesLayer');
+      layer.innerHTML = '';
+      PIECES.forEach(p => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('id', `morph-piece-${p.id}`);
+        g.setAttribute('class', 'piece-group cursor-pointer');
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', piecePathD(p));
+        path.setAttribute('fill', p.color);
+        path.setAttribute('stroke', '#ffffff');
+        path.setAttribute('stroke-width', '1.8');
+        path.setAttribute('stroke-linejoin', 'round');
+
+        g.appendChild(path);
+
+        g.addEventListener('mouseenter', () => {
+          document.getElementById('pieceInspector').innerHTML = `
+            <span class="inline-block w-3 h-3 rounded-sm border border-slate-400" style="background:${p.color}"></span>
+            <strong class="text-slate-900">${p.name}</strong>：<span class="text-amber-800">${p.role}</span>
+          `;
+        });
+        g.addEventListener('click', () => {
+          Sound.click();
+          document.getElementById('pieceInspector').innerHTML = `
+            <span class="inline-block w-3 h-3 rounded-sm border border-slate-400" style="background:${p.color}"></span>
+            <strong class="text-slate-900">${p.name}</strong>：<span class="text-amber-800">${p.role}</span>
+          `;
+        });
+
+        layer.appendChild(g);
+      });
+    }
+
+    function applyMorphMode(mode, withSound = true) {
+      state.morphMode = mode;
+      const f = FORMATIONS[mode];
+
+      // Body ambient theme shift
+      document.body.className = `antialiased selection:bg-amber-400/30 selection:text-amber-100 ${f.theme}`;
+
+      // Update buttons
+      document.querySelectorAll('.morph-btn').forEach(btn => {
+        const active = btn.dataset.morph === mode;
+        btn.className = active
+          ? 'morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-500/25'
+          : 'morph-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-white hover:bg-amber-50 text-slate-700 border-slate-200';
+      });
+
+      document.getElementById('morphBadge').textContent = f.badge;
+      document.getElementById('morphHeading').textContent = f.heading;
+      document.getElementById('morphCaption').textContent = f.caption;
+      document.getElementById('morphUsedCount').textContent = String(f.used);
+
+      // Show golden halo on Eternal Life, show side dock when Cross is excluded
+      document.getElementById('morphHalo').setAttribute('opacity', mode === 'eternal' ? '1' : '0');
+      document.getElementById('crossDock').setAttribute('opacity', (mode === 'death' || mode === 'hell') ? '1' : '0');
+
+      // Animate every piece!
+      PIECES.forEach((p, idx) => {
+        const pose = f.poses[p.id];
+        const el = document.getElementById(`morph-piece-${p.id}`);
+        if (!el) return;
+        const tx = pose.x * U;
+        const ty = pose.y * U;
+        const sx = (pose.flipX ? -1 : 1) * (pose.scale || 1);
+        const sy = (pose.scale || 1);
+
+        el.style.transitionDelay = `${idx * (state.slowMo ? 90 : 35)}ms`;
+        el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${pose.rot}deg) scale(${sx}, ${sy})`;
+        el.style.opacity = pose.docked ? '0.42' : '1';
+        el.classList.toggle('cross-glow', p.id === 'cross' && (mode === 'eternal' || mode === 'unfold'));
+      });
+
+      if (withSound) {
+        if (mode === 'eternal') {
+          Sound.triumph();
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: 75,
+              spread: 85,
+              origin: { y: 0.55 },
+              colors: ['#fbbf24', '#f59e0b', '#ef4444', '#ffffff']
+            });
+          }
+        } else if (mode === 'death' || mode === 'hell') {
+          Sound.somber();
+        } else {
+          Sound.fold();
+        }
+      }
+    }
+
+    function stopAutoStoryShow() {
+      if (state.morphAutoTimer) {
+        clearTimeout(state.morphAutoTimer);
+        state.morphAutoTimer = null;
+      }
+      document.getElementById('autoShowLabel').textContent = '一鍵故事演繹';
+    }
+
+    function toggleAutoStoryShow() {
+      if (state.morphAutoTimer) {
+        stopAutoStoryShow();
+        return;
+      }
+      document.getElementById('autoShowLabel').textContent = '停止自動演繹';
+      const sequence = ['unfold', 'death', 'hell', 'eternal'];
+      let stepIdx = 0;
+
+      function runNext() {
+        applyMorphMode(sequence[stepIdx], true);
+        stepIdx++;
+        if (stepIdx < sequence.length) {
+          state.morphAutoTimer = setTimeout(runNext, state.slowMo ? 4400 : 3200);
+        } else {
+          state.morphAutoTimer = setTimeout(() => {
+            stopAutoStoryShow();
+          }, 3000);
+        }
+      }
+      runNext();
+    }
+
+    // =========================================================================
+    // 7. STAGE 4: INTERACTIVE STUDENT PUZZLE LAB
+    // =========================================================================
+    const PUZZLE_META = {
+      death: {
+        title: '挑戰 1：用 8 塊碎紙拼出「死亡」',
+        winTitle: '成功拼出「死亡」！',
+        winDesc: '你看，拿走十字架後，剩下的 8 塊紙片正好拼出「死亡」。接下來試試看同樣的 8 塊紙片怎樣拼出「HELL」！',
+        next: 'hell'
+      },
+      hell: {
+        title: '挑戰 2：用 8 塊碎紙拼出「HELL」',
+        winTitle: '成功拼出「HELL」！',
+        winDesc: '太厲害了！沒有十字架時，結局只有死亡與地獄。現在進入最終挑戰：放回紅色十字架，親手拼出「永生」！',
+        next: 'eternal'
+      },
+      eternal: {
+        title: '最終挑戰：用全部 9 塊拼出「永生」',
+        winTitle: '奇蹟完成！你拼出了「永生」！',
+        winDesc: '全部 9 塊紙片一片不少！正如「一刀剪出十字架」的奧秘：有十字架，就有永生！',
+        next: 'death'
+      }
+    };
+
+    function normAngle(deg) {
+      let a = deg % 360;
+      if (a < 0) a += 360;
+      return a;
+    }
+
+    function isAngleMatch(piece, curRot, curFlipX, targetRot, targetFlipX) {
+      if (!piece.flipInv && Boolean(curFlipX) !== Boolean(targetFlipX)) return false;
+      const diff = Math.abs(normAngle(curRot) - normAngle(targetRot));
+      const modDiff = diff % piece.symRot;
+      const dist = Math.min(modDiff, piece.symRot - modDiff);
+      return dist <= 36; // super friendly snap window
+    }
+
+    function setPuzzleLiveHint(msg) {
+      const el = document.getElementById('puzzleLiveHint');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function initPuzzleMode(mode) {
+      state.puzzleMode = mode;
+      state.selectedPieceId = null;
+      setPuzzleLiveHint('');
+      document.getElementById('puzzleCompleteModal').classList.add('hidden');
+
+      const f = FORMATIONS[mode];
+      const activePieces = PIECES.filter(p => !f.poses[p.id].docked);
+
+      // Scatter pieces neatly along the bottom & left trays so they never overlap target awkwardly
+      state.puzzleItems = {};
+      const traySlots = [
+        [-265, -135], [-265, -35], [-265, 70], [-265, 150],
+        [265, -135],  [265, -35],  [265, 70],  [265, 150],
+        [0, 165]
+      ];
+      const angles = [0, 45, 90, 135, 180, 270];
+
+      activePieces.forEach((p, i) => {
+        const pose = f.poses[p.id];
+        const [sx, sy] = traySlots[i % traySlots.length];
+        // Give students a fun but friendly starting rotation (not too far)
+        const randOffset = angles[(i * 2 + 1) % angles.length];
+        state.puzzleItems[p.id] = {
+          x: sx,
+          y: sy,
+          rot: p.id === 'cross' ? 0 : normAngle(pose.rot + randOffset),
+          flipX: pose.flipX, // keep flip friendly by default, students can still flip anytime
+          locked: false
+        };
+      });
+
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      const mode = state.puzzleMode;
+      const f = FORMATIONS[mode];
+      const meta = PUZZLE_META[mode];
+      const activePieces = PIECES.filter(p => !f.poses[p.id].docked);
+
+      // Update mode buttons
+      document.querySelectorAll('.puzzle-mode-btn').forEach(btn => {
+        const active = btn.dataset.puzzle === mode;
+        btn.className = active
+          ? 'puzzle-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border bg-amber-500 text-white border-amber-500 shadow-md'
+          : 'puzzle-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border bg-white hover:bg-amber-50 text-slate-700 border-slate-200';
+      });
+
+      document.getElementById('puzzleStatusTitle').textContent = meta.title;
+      document.getElementById('puzzleGhostToggle').textContent = `👁️ 輪廓提示：${state.showGhost ? '開' : '關'}`;
+
+      const lockedCount = activePieces.filter(p => state.puzzleItems[p.id]?.locked).length;
+      document.getElementById('puzzleProgressBadge').textContent = `${lockedCount} / ${activePieces.length} 已歸位`;
+
+      const canAct = Boolean(state.selectedPieceId && !state.puzzleItems[state.selectedPieceId]?.locked);
+      document.getElementById('rotatePieceBtn').disabled = !canAct;
+      document.getElementById('flipPieceBtn').disabled = !canAct;
+
+      // Render Ghost Layer
+      const ghostLayer = document.getElementById('puzzleGhostLayer');
+      ghostLayer.innerHTML = '';
+      if (state.showGhost) {
+        activePieces.forEach(p => {
+          const pose = f.poses[p.id];
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          const tx = pose.x * U;
+          const ty = pose.y * U;
+          const sx = pose.flipX ? -1 : 1;
+          g.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) rotate(${pose.rot}) scale(${sx}, 1)`);
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', piecePathD(p));
+          path.setAttribute('fill', p.color);
+          path.setAttribute('fill-opacity', '0.13');
+          path.setAttribute('stroke', p.color);
+          path.setAttribute('stroke-opacity', '0.55');
+          path.setAttribute('stroke-width', '1.8');
+          path.setAttribute('stroke-dasharray', '5 4');
+          g.appendChild(path);
+          ghostLayer.appendChild(g);
+        });
+      }
+
+      // Render Draggable Pieces (locked underneath, selected on top)
+      const piecesLayer = document.getElementById('puzzlePiecesLayer');
+      piecesLayer.innerHTML = '';
+
+      const ordered = [...activePieces].sort((a, b) => {
+        const la = state.puzzleItems[a.id].locked ? 0 : (state.selectedPieceId === a.id ? 2 : 1);
+        const lb = state.puzzleItems[b.id].locked ? 0 : (state.selectedPieceId === b.id ? 2 : 1);
+        return la - lb;
+      });
+
+      ordered.forEach(p => {
+        const item = state.puzzleItems[p.id];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('data-pid', p.id);
+        g.setAttribute('class', `puzzle-piece ${item.locked ? 'locked' : ''} ${state.selectedPieceId === p.id ? 'selected' : ''}`);
+        const sx = item.flipX ? -1 : 1;
+        g.setAttribute('transform', `translate(${item.x.toFixed(1)}, ${item.y.toFixed(1)}) rotate(${item.rot}) scale(${sx}, 1)`);
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', piecePathD(p));
+        path.setAttribute('fill', p.color);
+        path.setAttribute('stroke', item.locked ? '#059669' : (state.selectedPieceId === p.id ? '#f59e0b' : '#334155'));
+        path.setAttribute('stroke-width', state.selectedPieceId === p.id ? '2.8' : '1.8');
+        path.setAttribute('stroke-linejoin', 'round');
+
+        g.appendChild(path);
+        piecesLayer.appendChild(g);
+      });
+    }
+
+    function checkPuzzleSnap(pid) {
+      const item = state.puzzleItems[pid];
+      if (!item || item.locked) return false;
+      const piece = PIECES.find(p => p.id === pid);
+      const pose = FORMATIONS[state.puzzleMode].poses[pid];
+      const tx = pose.x * U;
+      const ty = pose.y * U;
+      const dist = Math.hypot(item.x - tx, item.y - ty);
+
+      const SNAP_RADIUS = 62;
+      if (dist <= SNAP_RADIUS) {
+        if (isAngleMatch(piece, item.rot, item.flipX, pose.rot, pose.flipX)) {
+          item.x = tx;
+          item.y = ty;
+          item.rot = pose.rot;
+          item.flipX = pose.flipX;
+          item.locked = true;
+          state.selectedPieceId = null;
+          setPuzzleLiveHint('');
+          Sound.snap();
+          renderPuzzle();
+          checkPuzzleCompletion();
+          return true;
+        } else if (!piece.flipInv && Boolean(item.flipX) !== Boolean(pose.flipX)) {
+          setPuzzleLiveHint('位置對了！按「翻面 (F)」即可磁吸歸位');
+        } else {
+          setPuzzleLiveHint('位置很接近了！按「旋轉 45° (R)」轉正即可歸位');
+        }
+      } else {
+        setPuzzleLiveHint('');
+      }
+      return false;
+    }
+
+    function checkPuzzleCompletion() {
+      const f = FORMATIONS[state.puzzleMode];
+      const activePieces = PIECES.filter(p => !f.poses[p.id].docked);
+      const allLocked = activePieces.every(p => state.puzzleItems[p.id]?.locked);
+      if (allLocked) {
+        const meta = PUZZLE_META[state.puzzleMode];
+        document.getElementById('puzzleWinTitle').textContent = meta.winTitle;
+        document.getElementById('puzzleWinDesc').textContent = meta.winDesc;
+        document.getElementById('puzzleWinEmoji').textContent = state.puzzleMode === 'eternal' ? '✨✝️🎉' : '🏆';
+        document.getElementById('puzzleCompleteModal').classList.remove('hidden');
+        Sound.triumph();
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 90, spread: 95, origin: { y: 0.55 } });
+        }
+      }
+    }
+
+    // Pointer Dragging for SVG Puzzle
+    (() => {
+      const svg = document.getElementById('puzzleSvg');
+      let draggingId = null;
+      let offsetX = 0, offsetY = 0;
+
+      function clientToSvg(e) {
+        const pt = svg.createSVGPoint();
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+      }
+
+      svg.addEventListener('pointerdown', (e) => {
+        const targetG = e.target.closest('.puzzle-piece');
+        if (!targetG) {
+          state.selectedPieceId = null;
+          renderPuzzle();
+          return;
+        }
+        const pid = targetG.dataset.pid;
+        const item = state.puzzleItems[pid];
+        if (!item || item.locked) return;
+
+        state.selectedPieceId = pid;
+        draggingId = pid;
+        const p = clientToSvg(e);
+        offsetX = item.x - p.x;
+        offsetY = item.y - p.y;
+        svg.setPointerCapture(e.pointerId);
+        renderPuzzle();
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!draggingId) return;
+        const item = state.puzzleItems[draggingId];
+        if (!item) return;
+        const p = clientToSvg(e);
+        item.x = Math.max(-310, Math.min(310, p.x + offsetX));
+        item.y = Math.max(-180, Math.min(180, p.y + offsetY));
+
+        const g = svg.querySelector(`[data-pid="${draggingId}"]`);
+        if (g) {
+          const sx = item.flipX ? -1 : 1;
+          g.setAttribute('transform', `translate(${item.x.toFixed(1)}, ${item.y.toFixed(1)}) rotate(${item.rot}) scale(${sx}, 1)`);
+        }
+      });
+
+      function endDrag() {
+        if (!draggingId) return;
+        const pid = draggingId;
+        draggingId = null;
+        if (!checkPuzzleSnap(pid)) {
+          renderPuzzle();
+        }
+      }
+
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    })();
+
+    // =========================================================================
+    // 8. AMBIENT FLOATING PARTICLES BACKGROUND
+    // =========================================================================
+    (() => {
+      const c = document.getElementById('bgParticles');
+      const ctx = c.getContext('2d');
+      let pts = [];
+
+      function resize() {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        pts = Array.from({ length: 34 }, () => ({
+          x: Math.random() * c.width,
+          y: Math.random() * c.height,
+          r: Math.random() * 2 + 0.7,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.1,
+          a: Math.random() * 0.5 + 0.15
+        }));
+      }
+      window.addEventListener('resize', () => {
+        resize();
+        if (state.activeTab === 'fold') {
+          resizeFoldCanvas();
+          drawFoldCanvas();
+        }
+      });
+      resize();
+
+      function loop() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        const isGolden = document.body.classList.contains('theme-eternal');
+        const isRed = document.body.classList.contains('theme-death') || document.body.classList.contains('theme-hell');
+        const fill = isGolden ? '245, 158, 11' : (isRed ? '244, 63, 94' : '56, 189, 248');
+
+        pts.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = c.height + 10; p.x = Math.random() * c.width; }
+          if (p.x < -10) p.x = c.width + 10;
+          if (p.x > c.width + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${fill}, ${p.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // =========================================================================
+    // 9. WIRE UP ALL EVENT LISTENERS & INITIALIZE
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      const on = Sound.toggle();
+      document.getElementById('soundLabel').textContent = on ? '音效開' : '靜音';
+      document.getElementById('soundIcon').setAttribute('data-lucide', on ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+      if (on) Sound.click();
+    });
+
+    // Story controls
+    document.querySelectorAll('.beat-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        state.storyBeat = Number(dot.dataset.beat);
+        renderStoryBeat();
+        Sound.click();
+      });
+    });
+    document.getElementById('storyNextBeatBtn').addEventListener('click', () => {
+      state.storyBeat = (state.storyBeat + 1) % STORY_BEATS.length;
+      renderStoryBeat();
+      Sound.click();
+    });
+    document.getElementById('startFoldingBtn').addEventListener('click', () => {
+      switchTab('fold');
+      goToFoldStep(1, true);
+    });
+
+    // Fold controls
+    document.getElementById('foldScrubber').addEventListener('input', (e) => {
+      stopFoldAnim();
+      state.foldT = Number(e.target.value) / 100;
+      document.getElementById('foldPercentLabel').textContent = `${e.target.value}%`;
+      drawFoldCanvas();
+    });
+    document.getElementById('foldPrevBtn').addEventListener('click', () => {
+      if (state.foldStep > 1) goToFoldStep(state.foldStep - 1, true);
+    });
+    document.getElementById('foldNextBtn').addEventListener('click', () => {
+      if (state.foldStep < 5) goToFoldStep(state.foldStep + 1, true);
+      else switchTab('morph');
+    });
+    document.getElementById('foldAutoPlayBtn').addEventListener('click', runAutoPlayAllFolds);
+    document.getElementById('foldResetBtn').addEventListener('click', () => goToFoldStep(1, false));
+
+    document.getElementById('cutSlider').addEventListener('input', (e) => {
+      const val = Number(e.target.value) / 100;
+      if (val > state.cutProgress + 0.08) Sound.snip();
+      state.cutProgress = val;
+      document.getElementById('cutPercentLabel').textContent = `${e.target.value}%`;
+      if (val >= 0.99 && !state.cutDone) {
+        state.cutProgress = 1;
+        state.cutDone = true;
+        Sound.snap();
+        renderFoldStepUI();
+      }
+      drawFoldCanvas();
+    });
+    document.getElementById('quickCutBtn').addEventListener('click', () => animateCut());
+    document.getElementById('unfoldTriggerBtn').addEventListener('click', () => animateUnfold());
+    document.getElementById('goToMorphBtn').addEventListener('click', () => switchTab('morph'));
+
+    // Morph controls
+    document.querySelectorAll('.morph-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAutoStoryShow();
+        applyMorphMode(btn.dataset.morph, true);
+      });
+    });
+    document.getElementById('slowMoBtn').addEventListener('click', () => {
+      state.slowMo = !state.slowMo;
+      document.getElementById('morphStageWrap').classList.toggle('slow-mo', state.slowMo);
+      document.getElementById('slowMoBtn').className = state.slowMo
+        ? 'px-3 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold flex items-center gap-1.5 transition border border-sky-500 shadow-sm'
+        : 'px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition border border-slate-200';
+      Sound.click();
+    });
+    document.getElementById('autoStoryShowBtn').addEventListener('click', toggleAutoStoryShow);
+    document.getElementById('morphToPuzzleBtn').addEventListener('click', () => {
+      switchTab('puzzle');
+      initPuzzleMode('death');
+    });
+
+    // Puzzle controls
+    document.querySelectorAll('.puzzle-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        Sound.click();
+        initPuzzleMode(btn.dataset.puzzle);
+      });
+    });
+    document.getElementById('puzzleGhostToggle').addEventListener('click', () => {
+      state.showGhost = !state.showGhost;
+      Sound.click();
+      renderPuzzle();
+    });
+    document.getElementById('puzzleResetBtn').addEventListener('click', () => {
+      Sound.click();
+      initPuzzleMode(state.puzzleMode);
+    });
+    document.getElementById('puzzleHintBtn').addEventListener('click', () => {
+      const f = FORMATIONS[state.puzzleMode];
+      const nextUnplaced = PIECES.find(p => !f.poses[p.id].docked && !state.puzzleItems[p.id]?.locked);
+      if (!nextUnplaced) return;
+      const pose = f.poses[nextUnplaced.id];
+      state.puzzleItems[nextUnplaced.id] = {
+        x: pose.x * U,
+        y: pose.y * U,
+        rot: pose.rot,
+        flipX: pose.flipX,
+        locked: true
+      };
+      state.selectedPieceId = null;
+      Sound.snap();
+      renderPuzzle();
+      checkPuzzleCompletion();
+    });
+    document.getElementById('rotatePieceBtn').addEventListener('click', () => {
+      if (!state.selectedPieceId) return;
+      const item = state.puzzleItems[state.selectedPieceId];
+      if (!item || item.locked) return;
+      item.rot = normAngle(item.rot + 45);
+      Sound.click();
+      if (!checkPuzzleSnap(state.selectedPieceId)) renderPuzzle();
+    });
+    document.getElementById('flipPieceBtn').addEventListener('click', () => {
+      if (!state.selectedPieceId) return;
+      const item = state.puzzleItems[state.selectedPieceId];
+      if (!item || item.locked) return;
+      item.flipX = !item.flipX;
+      Sound.click();
+      if (!checkPuzzleSnap(state.selectedPieceId)) renderPuzzle();
+    });
+    document.getElementById('puzzleNextChallengeBtn').addEventListener('click', () => {
+      initPuzzleMode(PUZZLE_META[state.puzzleMode].next);
+      Sound.click();
+    });
+    document.getElementById('puzzleCloseModalBtn').addEventListener('click', () => {
+      document.getElementById('puzzleCompleteModal').classList.add('hidden');
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (state.activeTab === 'morph') {
+        if (e.key === '1') { stopAutoStoryShow(); applyMorphMode('unfold', true); }
+        if (e.key === '2') { stopAutoStoryShow(); applyMorphMode('death', true); }
+        if (e.key === '3') { stopAutoStoryShow(); applyMorphMode('hell', true); }
+        if (e.key === '4') { stopAutoStoryShow(); applyMorphMode('eternal', true); }
+      } else if (state.activeTab === 'puzzle' && state.selectedPieceId) {
+        const item = state.puzzleItems[state.selectedPieceId];
+        if (!item || item.locked) return;
+        if (e.key.toLowerCase() === 'r') {
+          item.rot = normAngle(item.rot + 45);
+          Sound.click();
+          if (!checkPuzzleSnap(state.selectedPieceId)) renderPuzzle();
+        } else if (e.key.toLowerCase() === 'f') {
+          item.flipX = !item.flipX;
+          Sound.click();
+          if (!checkPuzzleSnap(state.selectedPieceId)) renderPuzzle();
+        }
+      }
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      buildFoldStepList();
+      initMorphSvg();
+      initPuzzleMode('death');
+      switchTab('story');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
