@@ -373,7 +373,7 @@ body.bi .prompt .zh{font-size:clamp(15px,calc(var(--u)*1.68),40px);line-height:1
   background:var(--paper);color:#000;border:calc(var(--u)*.35) solid #000;box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 #000;transform:skewX(-8deg);
   transition:transform .2s cubic-bezier(.3,1.8,.5,1),box-shadow .2s,background .2s,opacity .3s,filter .3s}
 .opt > *{transform:skewX(8deg)}
-.opt:hover:not([disabled]){transform:skewX(-8deg) rotate(-1.8deg) translate(calc(var(--u)*-.5),calc(var(--u)*-.5)) scale(1.035);
+.opt:hover:not([disabled]){transform:skewX(-8deg) rotate(-1deg) translate(calc(var(--u)*-.4),calc(var(--u)*-.3)) scale(1.025);
   box-shadow:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 var(--red);background:var(--yellow)}
 .opt[disabled]{cursor:default}
 .opt .key{flex:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);display:grid;place-items:center;background:#000;color:#fff;
@@ -770,6 +770,30 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
 .oc-cap small{display:block;font:700 calc(var(--u)*1.15)/1.3 var(--font);color:#ffe49e}
 #ocConfetti{position:fixed;inset:0;z-index:65;pointer-events:none}
 
+/* Secret Presenter Jump Menu (M key) */
+.jump-menu{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*2.5);
+  background:rgba(6,8,14,.76);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:capIn .18s ease-out both}
+.jump-menu.hidden{display:none}
+.jm-panel{width:min(calc(var(--u)*88),94vw);max-height:90vh;overflow-y:auto;padding:calc(var(--u)*2) calc(var(--u)*2.4);
+  background:linear-gradient(155deg,rgba(16,20,30,.96),rgba(30,12,18,.96));border:calc(var(--u)*.26) solid rgba(255,209,102,.78);
+  border-radius:calc(var(--u)*1.4);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*4.2) rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08);color:#f8fafc}
+.jm-head{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.2);padding-bottom:calc(var(--u)*1);border-bottom:1px solid rgba(255,255,255,.14)}
+.jm-title b{display:block;font:900 calc(var(--u)*1.55)/1.2 var(--font);color:#ffe49e}
+.jm-title small{display:block;margin-top:calc(var(--u)*.2);font:700 calc(var(--u)*.95)/1.2 var(--font);color:#94a3b8}
+.jm-close{padding:calc(var(--u)*.55) calc(var(--u)*1.1);border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  color:#f8fafc;font:800 calc(var(--u)*.95)/1 var(--font);transition:background .15s,color .15s}
+.jm-close:hover{background:#ffd166;color:#140c04;border-color:#fff}
+.jm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*.85);margin-top:calc(var(--u)*1.3)}
+.jm-item{display:flex;align-items:flex-start;gap:calc(var(--u)*.8);text-align:left;padding:calc(var(--u)*.95) calc(var(--u)*1.1);border-radius:calc(var(--u)*.85);
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);color:#f8fafc;transition:background .15s,border-color .15s,transform .15s}
+.jm-item:hover{background:rgba(255,209,102,.18);border-color:#ffd166;transform:translateY(-2px)}
+.jm-item.active{background:linear-gradient(135deg,rgba(230,0,18,.34),rgba(251,133,0,.28));border-color:#ffd166;box-shadow:0 0 calc(var(--u)*1.2) rgba(255,209,102,.28)}
+.jm-idx{flex:0 0 auto;min-width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:calc(var(--u)*.5);display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,209,102,.16);border:1px solid rgba(255,209,102,.5);color:#ffd166;font:900 calc(var(--u)*.98)/1 var(--impact)}
+.jm-item.active .jm-idx{background:#ffd166;color:#140c04;border-color:#fff}
+.jm-lbl b{display:block;font:800 calc(var(--u)*1.08)/1.3 var(--font);color:#fff}
+.jm-lbl small{display:block;margin-top:calc(var(--u)*.2);font:600 calc(var(--u)*.85)/1.25 var(--font);color:#cbd5e1}
+
 </style>
 </head>
 <body>
@@ -783,7 +807,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
     <div class="entry-top">
       <button class="resume-btn hidden" id="resumeBtn"></button>
       <div class="entry-tools">
-        <button class="entry-pill" id="entryMuteBtn" title="M：靜音"><span id="entryMuteLbl">🔊</span></button>
+        <button class="entry-pill" id="entryMuteBtn" title="U：靜音"><span id="entryMuteLbl">🔊</span></button>
         <button class="entry-pill" id="entrySkipBtn" title="S：跳過話劇，直接進入第 1 關"><span>⏭ 跳過話劇 / Skip Intro</span></button>
       </div>
     </div>
@@ -805,7 +829,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
         </button>
       </div>
     </div>
-    <div class="keyhint"><kbd>1</kbd> 繁體中文　<kbd>2</kbd> English / 中英雙語　<kbd>S</kbd> 跳過話劇　<kbd>M</kbd> 靜音　<kbd>F</kbd> 全螢幕</div>
+    <div class="keyhint"><kbd>1</kbd> 繁體中文　<kbd>2</kbd> English / 中英雙語　<kbd>S</kbd> 跳過話劇　<kbd>U</kbd> 靜音　<kbd>F</kbd> 全螢幕</div>
   </section>
 
   <!-- PROLOGUE (ACT 0 LIVE DRAMA) -->
@@ -820,7 +844,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
       <div class="pro-cue" id="proCue"></div>
       <div class="pro-tools">
         <button class="pro-btn" id="proBackBtn" title="Z：上一頁"><span>↶ 上一頁</span></button>
-        <button class="pro-btn" id="proMuteBtn" title="M：靜音"><span id="proMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="proMuteBtn" title="U：靜音"><span id="proMuteLbl">🔊</span></button>
         <button class="pro-btn" id="proVerBtn" title="V：切換版本"><span id="proVerLbl">⇄ 版本二</span></button>
         <button class="pro-btn" id="skipPrologueBtn" title="S：跳過開場"><span>⏭ 跳過開場</span></button>
         <button class="pro-btn" id="proExitBtn" title="ESC：主頁"><span>🏠</span></button>
@@ -842,7 +866,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
       <div class="land-badge"><span id="landBadgeTxt">PARALLEL UNIVERSE // 平行宇宙</span></div>
       <div class="pro-tools">
         <button class="pro-btn" id="landBackBtn" title="Z：返回第 6 頁"><span>↶ 上一頁</span></button>
-        <button class="pro-btn" id="landMuteBtn" title="M：靜音"><span id="landMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="landMuteBtn" title="U：靜音"><span id="landMuteLbl">🔊</span></button>
         <button class="pro-btn" id="landVerBtn" title="V：切換版本"><span id="landVerLbl">⇄ 版本二</span></button>
         <button class="pro-btn" id="landExitBtn" title="ESC：主頁"><span>🏠</span></button>
       </div>
@@ -863,7 +887,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
       <button class="tbtn" id="plusBtn" title="加時 10 秒"><span>+10s</span></button>
       <div class="sep"></div>
       <button class="tbtn icon" id="undoBtn" title="Z：撤銷上一步"><span>↶</span></button>
-      <button class="tbtn icon" id="muteBtn" title="M：靜音"><span id="muteLbl">🔊</span></button>
+      <button class="tbtn icon" id="muteBtn" title="U：靜音"><span id="muteLbl">🔊</span></button>
       <button class="tbtn" id="verBtn" title="切換版本"><span id="verLbl">⇄ 版本二</span></button>
       <button class="tbtn icon" id="fsBtn" title="F：全螢幕"><span>⛶</span></button>
       <button class="tbtn" id="exitBtn" title="ESC：返回主頁（保留進度）"><span id="exitLbl">🏠 主頁</span></button>
@@ -917,7 +941,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
     <div class="call-top">
       <div class="pro-cue"><span class="pstep">CALL</span><span class="pcue-txt" id="callTopLbl">求助電話</span></div>
       <div class="pro-tools">
-        <button class="pro-btn" id="callMuteBtn" title="M：靜音"><span id="callMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="callMuteBtn" title="U：靜音"><span id="callMuteLbl">🔊</span></button>
         <button class="pro-btn" id="callSkipCrossBtn" title="直接進入《一刀剪出十字架》"><span>✂️ 一刀剪出十字架</span></button>
         <button class="pro-btn" id="callExitBtn" title="ESC：主頁"><span>🏠</span></button>
       </div>
@@ -934,7 +958,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
       <div class="test-who" id="testWho"></div>
       <div class="pro-tools">
         <button class="pro-btn" id="testBackBtn" title="Z：上一頁"><span>↶ 上一頁</span></button>
-        <button class="pro-btn" id="testMuteBtn" title="M：靜音"><span id="testMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="testMuteBtn" title="U：靜音"><span id="testMuteLbl">🔊</span></button>
         <button class="pro-btn" id="testExitBtn" title="ESC：主頁"><span>🏠</span></button>
       </div>
     </div>
@@ -960,7 +984,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
         <button class="oc-tab" data-octab="morph">✨ 3. 神奇拼字</button>
       </div>
       <div class="pro-tools">
-        <button class="pro-btn" id="ocMuteBtn" title="M：靜音"><span id="ocMuteLbl">🔊</span></button>
+        <button class="pro-btn" id="ocMuteBtn" title="U：靜音"><span id="ocMuteLbl">🔊</span></button>
         <button class="pro-btn" id="ocRestartBtn" title="返回主頁"><span>🏠 主頁</span></button>
       </div>
     </div>
@@ -1087,6 +1111,7 @@ body.bi .ph-clue{font-size:clamp(11px,calc(var(--u)*1.42),28px);line-height:1.42
 <div id="wakeFlash"></div>
 <div id="slashWipe"></div>
 <div id="toast"></div>
+<div id="jumpMenu" class="jump-menu hidden" aria-hidden="true"></div>
 
 <script>
 /* ===== Embedded data (injected by scripts/build.py) ===== */
@@ -1108,6 +1133,7 @@ const SAVE_KEY = "if_no_jesus_save_v1";
 const S = {
   ver: "local_zh", screen: "title", round: 0, phase: "choose", choice: null,
   prologueSlide: 0, dropBusy: false, dropMode: null, dropTimers: [], vortexRaf: null,
+  returnFromDark: false, jumpOpen: false,
   called: { billy: false, thomas: false }, curCaller: null, testSlide: 0,
   stats: Object.assign({}, META.startingStats), history: [], muted: false,
   timer: { left: META.timerDefaultSeconds || 15, state: "idle", id: null },
@@ -1407,6 +1433,7 @@ function cancelDrop(){
   if (S.vortexRaf){ cancelAnimationFrame(S.vortexRaf); S.vortexRaf = null; }
   S.dropBusy = false; S.dropMode = null;
   $("#portalFx").classList.remove("go"); $("#stage").classList.remove("shake-hard");
+  $$("#callGrid .phone.ringing").forEach(el => el.classList.remove("ringing"));
   const layer = $("#vortexLayer"); layer.classList.remove("on"); layer.style.opacity = "";
 }
 function renderLanding(){
@@ -1446,8 +1473,8 @@ function renderPrologue(playSfx){
   $("#proVerLbl").textContent = isBi() ? "⇄ 版本一" : "⇄ 版本二";
   $("#skipPrologueBtn").innerHTML = `<span>⏭ ${isBi() ? "Skip Intro" : "跳過開場"}</span>`;
   $("#proBackBtn").innerHTML = `<span>↶ ${isBi() ? "Back" : "上一頁"}</span>`;
-  $("#proBackBtn").style.opacity = S.prologueSlide === 0 ? ".35" : "1";
-  $("#proBackBtn").disabled = S.prologueSlide === 0;
+  $("#proBackBtn").style.opacity = "1";
+  $("#proBackBtn").disabled = false;
   const v = V(), worldHTML = isDrop
     ? `<div class="pro-world">${isBi() ? `<span class="en">${esc(v.worldIntroEn)}</span><span>${esc(v.worldIntroZh)}</span>` : `<span>${esc(v.worldIntro)}</span>`}</div>`
     : "";
@@ -1822,8 +1849,12 @@ function prologueNext(){
   else triggerVortexLanding();
 }
 function prologuePrev(){
-  if (S.screen !== "prologue" || S.dropBusy || S.prologueSlide <= 0) return;
-  S.prologueSlide--; AU.stopHum(); AU.confirm(); renderPrologue(true);
+  if (S.screen !== "prologue" || S.dropBusy) return;
+  AU.stopHum();
+  if (S.prologueSlide <= 0){
+    S.screen = "title"; renderAll(); AU.confirm(); return;
+  }
+  S.prologueSlide--; AU.confirm(); renderPrologue(true);
 }
 function landingBack(){
   if (S.screen !== "landing" || S.dropBusy) return;
@@ -1917,16 +1948,60 @@ function next(){
   if (S.round < 6){ S.round++; AU.confirm(); enterRoundWithReveal(); }
   else { S.screen = "ending"; saveSession(); renderAll(true); AU.reveal(); }
 }
+function exitDarkMode(){
+  if (!document.body.classList.contains("dark")) return;
+  document.body.classList.remove("dark");
+  S.screen = "ending"; show("#scr-ending"); renderEnding(false);
+}
 function undo(){
-  if (document.body.classList.contains("dark") || S.peeking || S.dropBusy) return;
+  if (document.body.classList.contains("dark")){
+    exitDarkMode(); AU.confirm(); return;
+  }
+  const wasReversePreTurn = S.dropBusy && S.dropMode === "reverse" && S.screen === "ending";
+  if (S.peeking) cancelPeek();
+  if (S.dropBusy){ cancelDrop(); AU.stopHum(); }
+  if (wasReversePreTurn){
+    if (S.returnFromDark){ S.screen = "ending"; show("#scr-ending"); renderEnding(false); renderDark(); document.body.classList.add("dark"); }
+    else { S.screen = "ending"; show("#scr-ending"); renderEnding(false); }
+    AU.confirm(); return;
+  }
   if (S.screen === "prologue") return prologuePrev();
   if (S.screen === "landing") return landingBack();
+  if (S.screen === "intro"){ S.screen = "landing"; show("#scr-landing"); renderLanding(); AU.confirm(); return; }
+  if (S.screen === "return"){
+    if (S.returnFromDark){ S.screen = "ending"; show("#scr-ending"); renderEnding(false); renderDark(); document.body.classList.add("dark"); }
+    else { S.screen = "ending"; show("#scr-ending"); renderEnding(false); }
+    AU.confirm(); return;
+  }
+  if (S.screen === "call"){ S.screen = "return"; show("#scr-return"); renderReturn(); AU.confirm(); return; }
   if (S.screen === "testimony") return testimonyPrev();
-  if (S.screen === "cross_bridge") return openCallScreen();
+  if (S.screen === "cross_bridge"){ openCallScreen(); return; }
   if (S.screen === "cross") return OC.stepNav(-1);
-  if (S.screen !== "game" && S.screen !== "ending") return;
+  if (S.screen === "ending"){
+    const h = S.history.pop();
+    clearFloaters();
+    if (h){
+      S.stats = h.stats; S.round = h.round; S.phase = "choose"; S.choice = null; S.screen = "game";
+      timerReset(); saveSession(); renderAll(true); setStatsInstant();
+      toast(`↶ ${isBi() ? "Undo" : "已撤銷"}：${isBi() ? "Round" : "返回第"} ${h.round + 1} ${isBi() ? "" : "回合"}`);
+    } else {
+      S.screen = "game"; S.round = 6; S.phase = "choose"; S.choice = null;
+      timerReset(); renderAll(true); setStatsInstant(); AU.confirm();
+    }
+    return;
+  }
+  if (S.screen !== "game") return;
   const h = S.history.pop();
-  if (!h){ toast(isBi() ? "Nothing to undo ・ 沒有可撤銷的步驟" : "沒有可撤銷的步驟"); return; }
+  if (!h){
+    clearFloaters(); timerReset();
+    if (S.round === 0 && S.phase === "choose"){
+      S.screen = "landing"; show("#scr-landing"); renderLanding(); AU.confirm();
+    } else if (S.round > 0){
+      S.round--; S.phase = "choose"; S.choice = null;
+      saveSession(); renderAll(true); setStatsInstant(); AU.confirm();
+    }
+    return;
+  }
   clearFloaters();
   S.stats = h.stats; S.round = h.round; S.phase = "choose"; S.choice = null; S.screen = "game";
   timerReset(); saveSession(); renderAll(true); setStatsInstant();
@@ -1975,7 +2050,114 @@ function restart(){
     b.classList.remove("dark"); void b.offsetWidth;
     setTimeout(() => { $("#stage").style.transition = ""; $("#dark").style.transition = ""; }, 50);
   }
+  S.returnFromDark = false; closeJumpMenu();
   clearSaved(); resetGame(); S.screen = "title"; renderAll(); AU.confirm();
+}
+
+/* ================= SECRET PRESENTER JUMP MENU (M) ================= */
+const JUMP_PARTS = [
+  { id: "title", n: "01", zh: "主頁 / 語言選擇", zhSub: "開始畫面", en: "Title / Language", enSub: "Entry screen" },
+  { id: "prologue", n: "02", zh: "Act 0：聖誕夜話劇（第 1 頁）", zhSub: "平安夜開場故事", en: "Act 0: Drama (Slide 1)", enSub: "Christmas Eve story" },
+  { id: "landing", n: "03", zh: "平行宇宙降落", zhSub: "進入沒有耶穌的世界", en: "Parallel Universe", enSub: "World landing" },
+  { id: "game", n: "04", zh: "7 回合模擬遊戲（第 1 關）", zhSub: "重置數值 50 / 50 / 50", en: "7-Round Sim (Round 1)", enSub: "Fresh stats 50/50/50" },
+  { id: "ending", n: "05", zh: "遊戲結局（結局頁）", zhSub: "結算畫面", en: "Game Ending", enSub: "Outcome screen" },
+  { id: "dark", n: "06", zh: "見證暗場模式", zhSub: "最後 20% 反思", en: "Dark Witness Mode", enSub: "Final 20% reflection" },
+  { id: "return", n: "07", zh: "回到現實（第 1 頁）", zhSub: "跳過漩渦過場", en: "Back to Reality", enSub: "Skip vortex cutscene" },
+  { id: "call", n: "08", zh: "求助電話／見證選擇", zhSub: "重置 2 位朋友撥號", en: "Help Call / Testimonies", enSub: "Both callers ready" },
+  { id: "cross_bridge", n: "09", zh: "一刀剪出十字架：過場頁", zhSub: "福音核心提問", en: "One-Cut Cross: Bridge", enSub: "Gospel intro bridge" },
+  { id: "cross_story", n: "10", zh: "一刀剪出十字架：1. 故事背景", zhSub: "第 1 頁", en: "Cross: 1. Story (Beat 1)", enSub: "Opening story beat" },
+  { id: "cross_fold", n: "11", zh: "一刀剪出十字架：2. 摺剪示範", zhSub: "第 1 步（待命）", en: "Cross: 2. Fold (Step 1)", enSub: "Ready to fold" },
+  { id: "cross_morph", n: "12", zh: "一刀剪出十字架：3. 神奇拼字", zhSub: "第 1 頁（9 塊原圖）", en: "Cross: 3. Morph (Page 1)", enSub: "9-piece unfold" }
+];
+function getCurrentPartId(){
+  if (document.body.classList.contains("dark")) return "dark";
+  if (S.screen === "cross"){
+    const tab = OC.getState().tab;
+    return tab === "fold" ? "cross_fold" : tab === "morph" ? "cross_morph" : "cross_story";
+  }
+  if (S.screen === "intro") return "landing";
+  if (S.screen === "testimony") return "call";
+  return S.screen || "title";
+}
+function renderJumpMenu(){
+  const host = $("#jumpMenu"), bi = isBi(), cur = getCurrentPartId();
+  host.innerHTML = `<div class="jm-panel" role="dialog" aria-modal="true">
+    <div class="jm-head">
+      <div class="jm-title">
+        <b>${bi ? "⚡ PRESENTER JUMP MENU · 快速跳轉章節" : "⚡ 快速跳轉章節（各部分第 1 頁）"}</b>
+        <small>${bi ? "Jump directly to Page 1 of any section · M / ESC to close" : "直接跳至任何部分的第一頁 · 按 M 或 ESC 關閉"}</small>
+      </div>
+      <button class="jm-close" id="jmCloseBtn">✕ ${bi ? "Close" : "關閉"} (ESC)</button>
+    </div>
+    <div class="jm-grid">${JUMP_PARTS.map(p => `
+      <button class="jm-item ${cur === p.id ? "active" : ""}" data-jmp="${p.id}">
+        <span class="jm-idx">${p.n}</span>
+        <span class="jm-lbl"><b>${esc(bi ? p.en : p.zh)}</b><small>${esc(bi ? p.enSub : p.zhSub)}</small></span>
+      </button>`).join("")}</div>
+  </div>`;
+  $("#jmCloseBtn").onclick = blurThen(closeJumpMenu);
+  $$("#jumpMenu [data-jmp]").forEach(b => b.onclick = blurThen(() => jumpToPart(b.dataset.jmp)));
+}
+function openJumpMenu(){
+  S.jumpOpen = true;
+  renderJumpMenu();
+  const el = $("#jumpMenu");
+  el.classList.remove("hidden"); el.setAttribute("aria-hidden", "false");
+}
+function closeJumpMenu(){
+  if (!S.jumpOpen) return;
+  S.jumpOpen = false;
+  const el = $("#jumpMenu");
+  el.classList.add("hidden"); el.setAttribute("aria-hidden", "true");
+}
+function toggleJumpMenu(){
+  if (S.jumpOpen) closeJumpMenu(); else openJumpMenu();
+}
+function jumpToPart(partId){
+  closeJumpMenu();
+  cancelPeek(); cancelDrop(); AU.stopHum(); timerReset(); clearFloaters();
+  $("#noteHost").innerHTML = "";
+  $("#slashWipe").classList.remove("go"); $("#wakeFlash").classList.remove("go");
+  OC.stopAll();
+  if (document.body.classList.contains("dark")){
+    $("#stage").style.transition = "none"; $("#dark").style.transition = "none";
+    document.body.classList.remove("dark"); void document.body.offsetWidth;
+    setTimeout(() => { $("#stage").style.transition = ""; $("#dark").style.transition = ""; }, 50);
+  }
+  document.body.classList.toggle("bi", isBi());
+  S.returnFromDark = false;
+  if (partId === "title"){
+    S.screen = "title"; renderAll();
+  } else if (partId === "prologue"){
+    clearSaved(); resetGame(); S.screen = "prologue"; S.prologueSlide = 0; renderAll(true);
+  } else if (partId === "landing"){
+    clearSaved(); resetGame(); S.screen = "landing"; renderAll(true);
+  } else if (partId === "game"){
+    clearSaved(); resetGame(); S.screen = "game"; S.round = 0; S.phase = "choose"; S.choice = null;
+    renderTopbar(); show("#scr-game"); renderRound(true); setStatsInstant(); saveSession();
+  } else if (partId === "ending"){
+    buildStats($("#stats"), "st_"); renderTopbar();
+    S.screen = "ending"; show("#scr-ending"); renderEnding(true);
+  } else if (partId === "dark"){
+    buildStats($("#stats"), "st_"); renderTopbar();
+    S.screen = "ending"; show("#scr-ending"); renderEnding(false);
+    renderDark(); document.body.classList.add("dark");
+  } else if (partId === "return"){
+    S.called = { billy: false, thomas: false }; S.curCaller = null; S.testSlide = 0;
+    S.screen = "return"; show("#scr-return"); renderReturn();
+  } else if (partId === "call"){
+    S.called = { billy: false, thomas: false }; S.curCaller = null; S.testSlide = 0;
+    openCallScreen();
+  } else if (partId === "cross_bridge"){
+    S.screen = "cross_bridge"; show("#scr-cross-bridge"); renderCrossBridge();
+  } else if (partId === "cross_story"){
+    S.screen = "cross"; show("#scr-cross"); OC.openAt("story");
+  } else if (partId === "cross_fold"){
+    S.screen = "cross"; show("#scr-cross"); OC.openAt("fold");
+  } else if (partId === "cross_morph"){
+    S.screen = "cross"; show("#scr-cross"); OC.openAt("morph");
+  }
+  AU.confirm();
 }
 
 /* ================= INPUT ================= */
@@ -1984,9 +2166,15 @@ document.addEventListener("keydown", e => {
   AU.init();
   if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key, dark = document.body.classList.contains("dark");
-  if (k === " " || k === "Enter" || k === "ArrowRight"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!dark) next(); return; }
-  if (k === "m" || k === "M"){ toggleMute(); return; }
+  if (k === "m" || k === "M"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); toggleJumpMenu(); return; }
+  if (S.jumpOpen){
+    if (k === "Escape"){ e.preventDefault(); closeJumpMenu(); }
+    return;
+  }
+  if (k === "u" || k === "U"){ toggleMute(); return; }
   if (k === "f" || k === "F"){ toggleFS(); return; }
+  if (k === "z" || k === "Z" || k === "ArrowLeft"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); undo(); return; }
+  if (k === " " || k === "Enter" || k === "ArrowRight"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (!dark) next(); return; }
   if (dark) return;
   if (k === "Escape"){ exitToTitle(); return; }
   if ((k === "r" || k === "R") && S.screen === "title" && S.saved){ resumeGame(); return; }
@@ -1997,7 +2185,6 @@ document.addEventListener("keydown", e => {
     else choose(k === "1" ? "A" : "B");
     return;
   }
-  if (k === "z" || k === "Z" || k === "ArrowLeft"){ e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); undo(); return; }
   if ((k === "s" || k === "S") && (S.screen === "prologue" || S.screen === "title" || S.screen === "landing" || (S.dropBusy && S.dropMode === "reverse"))){ skipPrologue(); return; }
   if (k === "t" || k === "T"){ timerToggle(); return; }
   if (k === "v" || k === "V"){ switchVersion(); return; }
@@ -2094,7 +2281,8 @@ const TESTIMONIES = {
 };
 
 async function enterReturnToReality(){
-  if (document.body.classList.contains("dark")){
+  S.returnFromDark = document.body.classList.contains("dark");
+  if (S.returnFromDark){
     $("#stage").style.transition = "none"; $("#dark").style.transition = "none";
     document.body.classList.remove("dark"); void document.body.offsetWidth;
     setTimeout(() => { $("#stage").style.transition = ""; $("#dark").style.transition = ""; }, 50);
@@ -2301,11 +2489,11 @@ function callVolunteer(id){
   }
   S.callStart = Date.now();
   AU.phoneRing();
-  setTimeout(() => {
+  S.dropTimers.push(setTimeout(() => {
     S.dropBusy = false;
     S.curCaller = id; S.testSlide = 0; S.screen = "testimony";
     show("#scr-testimony"); renderTestimony();
-  }, 750);
+  }, 750));
 }
 function polaroidHTML(ph){
   const src = IMAGES[ph.key] || "";
@@ -2492,7 +2680,7 @@ const OC = (() => {
     $("#ocFoldTitle").textContent = `步驟 ${inf.s} / 5：${inf.t.slice(3)}`;
     $("#ocFoldTip").textContent = "💡 " + inf.tip;
     $$(".oc-step-item").forEach(b => b.classList.toggle("active", Number(b.dataset.s)===st.step));
-    $("#ocFoldPrev").disabled = st.step===1;
+    $("#ocFoldPrev").disabled = false;
     const ready = st.step<5 && !st.played;
     $("#ocFoldNext").textContent = ready ? `▶ 開始第 ${st.step} 步` : (st.step===5 ? "進入神奇拼字 ▶" : "下一步 ▶");
     $("#ocFoldHint").textContent = `⌨️ 按 SPACE / ENTER 開始第 ${st.step} 步`;
@@ -2578,7 +2766,7 @@ const OC = (() => {
     $("#ocStoryTitle").textContent = b.title;
     $("#ocStoryBody").innerHTML = b.body;
     $$(".oc-story-dot").forEach(d => d.classList.toggle("active", Number(d.dataset.ocs) === st.beat));
-    $("#ocStoryPrev").disabled = st.beat === 0;
+    $("#ocStoryPrev").disabled = false;
     const isLast = st.beat === STORY_BEATS.length - 1;
     $("#ocStoryNext").classList.toggle("hidden", isLast);
     $("#ocStartFoldBtn").classList.toggle("hidden", !isLast);
@@ -2600,14 +2788,23 @@ const OC = (() => {
   function stepNav(dir){
     if (st.tab==="story"){
       if (dir>0){ if (st.beat < STORY_BEATS.length-1) goBeat(st.beat+1); else { AU.confirm(); switchTab("fold"); goStep(1, false); } }
-      else { if (st.beat > 0) goBeat(st.beat-1); }
+      else {
+        if (st.beat > 0) goBeat(st.beat-1);
+        else { stopFold(); stopMorphAuto(); AU.confirm(); S.screen = "cross_bridge"; show("#scr-cross-bridge"); renderCrossBridge(); }
+      }
     } else if (st.tab==="fold"){
       if (dir>0) foldNext();
-      else { if (st.step>1) goStep(st.step-1, true); else { AU.confirm(); switchTab("story"); } }
+      else {
+        if (st.step>1) goStep(st.step-1, true);
+        else { AU.confirm(); st.beat = STORY_BEATS.length - 1; switchTab("story"); }
+      }
     } else {
       const seq=["unfold","death","hell","eternal"], i=seq.indexOf(st.morph);
       if (dir>0 && i<seq.length-1) applyMorph(seq[i+1], true);
-      else if (dir<0){ if (i>0) applyMorph(seq[i-1], true); else switchTab("fold"); }
+      else if (dir<0){
+        if (i>0) applyMorph(seq[i-1], true);
+        else { AU.confirm(); switchTab("fold"); goStep(5, false); }
+      }
     }
   }
   function initOnce(){
@@ -2623,13 +2820,13 @@ const OC = (() => {
     });
     $$(".oc-tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.octab));
     $$(".oc-story-dot").forEach(d=>d.onclick=()=>goBeat(Number(d.dataset.ocs)));
-    $("#ocStoryPrev").onclick=()=>goBeat(st.beat-1);
-    $("#ocStoryNext").onclick=()=>goBeat(st.beat+1);
-    $("#ocStartFoldBtn").onclick=()=>{ AU.confirm(); switchTab("fold"); goStep(1, false); };
-    $("#ocAutoFoldBtn").onclick=autoFoldAll;
-    $("#ocResetFoldBtn").onclick=()=>goStep(1,false);
-    $("#ocFoldPrev").onclick=()=>st.step>1&&goStep(st.step-1,true);
-    $("#ocFoldNext").onclick=()=>foldNext();
+    $("#ocStoryPrev").onclick=blurThen(()=>stepNav(-1));
+    $("#ocStoryNext").onclick=blurThen(()=>goBeat(st.beat+1));
+    $("#ocStartFoldBtn").onclick=blurThen(()=>{ AU.confirm(); switchTab("fold"); goStep(1, false); });
+    $("#ocAutoFoldBtn").onclick=blurThen(autoFoldAll);
+    $("#ocResetFoldBtn").onclick=blurThen(()=>goStep(1,false));
+    $("#ocFoldPrev").onclick=blurThen(()=>stepNav(-1));
+    $("#ocFoldNext").onclick=blurThen(()=>foldNext());
     $("#ocFoldScrub").oninput=e=>{ stopFold(); if (!st.played){ st.played=true; renderFoldUI(); } st.foldT=Number(e.target.value)/100; $("#ocFoldPct").textContent=e.target.value+"%"; drawFold(); };
     $("#ocCutSlider").oninput=e=>{ const v=Number(e.target.value)/100; st.cutP=v; if (v>=0.99&&!st.cutDone){ st.cutP=1; st.cutDone=true; AU.confirm(); renderFoldUI(); } drawFold(); };
     $("#ocQuickCutBtn").onclick=()=>animCut();
@@ -2640,8 +2837,21 @@ const OC = (() => {
     $("#ocMorphBackFoldBtn").onclick=()=>switchTab("fold");
     window.addEventListener("resize",()=>{ if(S.screen==="cross"&&st.tab==="fold"){ resizeFold(); drawFold(); } });
   }
+  function stopAll(){
+    stopFold(); stopMorphAuto();
+    const cc = $("#ocConfetti");
+    if (cc && cc.getContext) cc.getContext("2d").clearRect(0, 0, cc.width, cc.height);
+  }
   return {
     open(){ initOnce(); $("#ocMuteLbl").textContent = S.muted?"🔇":"🔊"; st.beat=0; switchTab("story"); goStep(1, false); },
+    openAt(tab){
+      initOnce(); stopAll(); $("#ocMuteLbl").textContent = S.muted?"🔇":"🔊";
+      st.beat = 0; st.morph = "unfold";
+      if (tab === "fold"){ switchTab("fold"); goStep(1, false); }
+      else if (tab === "morph"){ switchTab("morph"); applyMorph("unfold", false); }
+      else { goStep(1, false); switchTab("story"); }
+    },
+    stopAll,
     stepNav,
     getState(){ return { tab: st.tab, beat: st.beat, step: st.step, morph: st.morph, played: st.played, foldT: st.foldT }; },
     key(k){
@@ -2663,7 +2873,9 @@ $("#testExitBtn").onclick = blurThen(exitToTitle);
 $("#ocMuteBtn").onclick = blurThen(toggleMute);
 $("#ocRestartBtn").onclick = blurThen(restart);
 
-window.__game = { S, choose, next, undo, enterDark, restart, switchVersion, timerToggle, evalEnding, exitToTitle, resumeGame, startPrologue, prologueNext, prologuePrev, skipPrologue, enterReturnToReality, openCallScreen, callVolunteer, launchOneCutCross, ocState: () => OC.getState() };
+$("#jumpMenu").onclick = e => { if (e.target === $("#jumpMenu")) closeJumpMenu(); };
+
+window.__game = { S, choose, next, undo, enterDark, restart, switchVersion, timerToggle, evalEnding, exitToTitle, resumeGame, startPrologue, prologueNext, prologuePrev, skipPrologue, enterReturnToReality, openCallScreen, callVolunteer, launchOneCutCross, jumpToPart, toggleJumpMenu, ocState: () => OC.getState() };
 
 S.saved = readSaved();
 resetGame(); renderAll();
