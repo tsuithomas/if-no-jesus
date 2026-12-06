@@ -1512,7 +1512,7 @@ function renderFeedback(){
     } else nh.innerHTML = "";
   } else {
     nh.innerHTML = "";
-    bp.innerHTML = `<div class="feedback hint" id="feedback"><span class="tag">VOTE</span><div class="ftxt">${L("全班表決：舉左手＝A ・ 舉右手＝B ｜ 話事人拍板後按 1 或 2 ｜ T：15 秒討論計時", "Class vote: LEFT hand = A · RIGHT hand = B | Press 1 or 2 | T: 15s timer")}</div></div>`;
+    bp.innerHTML = `<div class="feedback hint" id="feedback"><span class="tag">VOTE</span><div class="ftxt">${L("話事人拍板後按 1 或 2 ｜ T：15 秒討論計時", "Press 1 or 2 | T: 15s timer")}</div></div>`;
   }
 }
 function evalEnding(){
@@ -2270,7 +2270,7 @@ function renderCall(){
   const phones = ["billy", "thomas"].map((id, i) => {
     const t = TESTIMONIES[id], done = S.called[id];
     const clue = isBi() ? `<span class="en">${esc(t.clueEn)}</span><span>${esc(t.clueZh)}</span>` : `<span>${esc(t.clueZh)}</span>`;
-    const name = done ? (isBi() ? `${t.nameEn} · ${t.nameZh}` : t.nameZh) : (isBi() ? `${t.mysteryEn} · ${t.mysteryZh}` : t.mysteryZh);
+    const name = done ? (`${t.nameZh}`) : (`${t.mysteryEn} · ${t.mysteryZh}`);
     const label = done ? (isBi() ? "✅ CALL ENDED" : "✅ 通話完畢") : (isBi() ? "HELP LINE · 求助熱線" : "求助熱線 HELP LINE");
     const cta = done ? `${isBi() ? "Called" : "已通話"}<small>${isBi() ? "THANK YOU" : "多謝分享"}</small>` : `${isBi() ? "Call now" : "立即撥號"}<small>${isBi() ? `PRESS ${i+1}` : `按 ${i+1} 撥號`}</small>`;
     return `<button class="phone ${i ? "p-b" : "p-a"} ${done ? "done" : ""}" id="caller_${id}" ${done ? "disabled" : ""}>
